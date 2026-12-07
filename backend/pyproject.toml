@@ -1,0 +1,28 @@
+[project]
+name = "mga-suggestor"
+version = "0.1.0"
+description = "Carga de guidelines a MongoDB y servidor MCP con las tools del agente MGA Suggestor."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pymongo>=4.10",
+    "jsonschema>=4.23",
+    "mcp>=2.3,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mga-load = "mga_suggestor.loader.cli:main"
+mga-mcp = "mga_suggestor.server:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

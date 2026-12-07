@@ -1,0 +1,49 @@
+{
+  "$comment": "FUENTE ÚNICA de vocabularios cerrados. La leen schema/*.js (Mongoose), los JSON Schema generados y el código Python. No duplicar estos valores en otro lugar.",
+  "_doc": {
+    "DISPOSITION": {
+      "case_by_case": "submit / refer / UW approval / 'considerar'",
+      "accepted_without_coverage": "p.ej. Progressive TX: agrega licencia MX pero no cubre claim",
+      "suspended": "p.ej. AOR Maryland suspendido",
+      "preferred": "soft preference, no requisito duro"
+    },
+    "COVERAGE_TYPES": "AI / WOS / PNC (blanket o no) y los filings (CPUC, MCS-90, BMC-91X, Form E/H…) NO son coberturas: viven en additionalContracts.items (ADDITIONAL_CONTRACT_TYPES).",
+    "TRAILER_TYPES": "Subconjunto de VEHICLE_TYPES para vehicles.acceptedTrailerTypes. TANKER, REEFER, FLATBED y DRY_VAN pueden ser straight truck o trailer: el campo donde se listen define el rol.",
+    "ENDORSEMENT_TYPES": {
+      "GENERAL": "regla que aplica a cualquier endoso"
+    },
+    "ADDITIONAL_CONTRACT_TYPES": {
+      "STATE_FILING": "filing estatal (CPUC, TxDMV, etc.): usar label",
+      "FEDERAL_FILING": "filing federal sin forma especificada",
+      "CARGO_FILING": "filing de cargo sin forma especificada",
+      "OTHER": "usar label (p.ej. 'Blanket Package')"
+    },
+    "MONEY_PER": "Money.per (fees, primas mínimas, cargos de endosos).",
+    "CONTRACT_PRICE_PER": "additionalContracts.items[].pricing[].per."
+  },
+  "US_STATES": ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"],
+  "DISPOSITION": ["accepted", "excluded", "case_by_case", "not_applicable", "accepted_without_coverage", "suspended", "preferred"],
+  "COVERAGE_TYPES": ["AL", "APD", "MTC", "NTL", "GL", "WC", "TI", "UM_UIM", "PIP", "POLLUTION", "EXCESS", "UMBRELLA", "DRIVE_AWAY", "GARAGE_DEALERS", "GARAGE_LIABILITY", "DEALERS_OPEN_LOT", "GARAGE_KEEPERS", "OCCUPATIONAL_ACCIDENT", "BPP", "EMPLOYERS_LIABILITY", "CONTINGENT_CARGO", "CONTINGENT_AUTO", "HIRED_PHYSICAL_DAMAGE", "GAP", "WATER_DAMAGE_EXCLUSION", "RENTAL_REIMBURSEMENT", "DOWNTIME_RENTAL", "ROADSIDE_ASSISTANCE", "CARGO", "EXCESS_CARGO", "ENVIRONMENTAL_LIABILITY", "OTHER"],
+  "OPERATION_TYPES": ["FOR_HIRE", "PRIVATE_CARRIER", "OWNER_OPERATOR", "LOCAL", "INTERMEDIATE", "LONG_HAUL", "INTRASTATE", "INTERSTATE", "EXPEDITER", "HOTSHOT", "DUMP", "AUTO_HAULER", "TOWING", "REPOSSESSION", "HOUSEHOLD_GOODS", "MOBILE_HOME", "LIVESTOCK", "HAZMAT", "LOGGING", "CONSTRUCTION_DEBRIS", "GARBAGE_WASTE", "SAND_GRAVEL", "READY_MIX", "FRAC_SAND", "OILFIELD", "WATER_HAULING", "FUEL_HAULING", "MIXERS", "GRAIN", "INTERMODAL", "TANKER", "NON_HAZMAT_TANKER", "PASSENGERS", "PUBLIC_AUTO", "BUSES", "CHARTER_BUS", "SCHOOL_BUS", "NEMT", "LAST_MILE", "COURIER", "AMAZON_DELIVERY", "APP_BASED", "DRIVEAWAY", "RENTAL_LEASING", "CRANE", "ESCORT", "OVERSIZE_OVERWEIGHT", "SNOW_REMOVAL", "STREET_CLEANING", "US_MAIL", "DRIVING_SCHOOL", "TEAM_DRIVING", "SLIP_SEAT", "BOAT_HAULING", "RV_TRAVEL_TRAILER", "RECYCLE_METAL", "SCRAP_METAL", "CANNABIS", "LANDFILL_EXPOSURE", "QUARRY_EXPOSURE", "RESIDENTIAL_DELIVERY", "FRACKING", "WELL_DRILLING", "OTHER"],
+  "COMMODITIES": ["GENERAL_FREIGHT", "GRAIN", "FEED_HAY", "SAND_GRAVEL", "DIRT", "STONE", "READY_MIX", "FRAC_SAND", "HAZMAT", "DIESEL", "FUEL", "PROPANE", "BULK_GASES", "BULK_LIQUIDS", "LIVESTOCK", "GARBAGE_REFUSE", "MOBILE_HOMES", "RV_TRAVEL_TRAILER", "BOATS", "TIMBER_LOGS", "PULPWOOD", "HAY", "WATER", "BRINE", "CEMENT", "ASPHALT", "SCRAP_METAL", "RECYCLE_METAL", "AMAZON_PACKAGES", "REEFER_GOODS", "DRY_VAN", "FLATBED_FREIGHT", "AUTOS_NEW", "AUTOS_USED", "AUTOS_SCRAP", "HOUSEHOLD_GOODS", "DEBRIS", "DSG", "MILK", "CHEMICALS", "EXPLOSIVES", "CONTAMINATED_SOIL", "PETROLEUM", "FERTILIZER", "USED_OIL", "AGGREGATES", "AGRICULTURAL", "OVERSIZE_OVERWEIGHT", "OTHER"],
+  "VEHICLE_TYPES": ["TRACTOR", "TRAILER", "BOX_TRUCK", "STRAIGHT_TRUCK", "PICKUP", "DUALLY", "CARGO_VAN", "VAN", "HOTSHOT_RIG", "DUMP_TRUCK", "TANKER", "MIXER", "FLATBED", "REEFER", "DRY_VAN", "HOPPER_BOTTOM", "PNEUMATIC_TRAILER", "TOW_FLATBED", "TOW_ROLLBACK", "TOW_HOOK_CHAIN", "TOW_TILT_BED", "WRECKER", "BUS", "MOBILE_HOME_TOTTER", "FIFTH_WHEEL_HITCH", "BUMPER_PULL", "TRIPLE_TRACTOR_TRAILER", "DOUBLES_TRIPLES", "CRANE_BOOM", "BELLY_DUMP", "OTHER"],
+  "TRAILER_TYPES": ["TRAILER", "DRY_VAN", "REEFER", "FLATBED", "HOPPER_BOTTOM", "PNEUMATIC_TRAILER", "BELLY_DUMP", "TANKER", "DOUBLES_TRIPLES", "TRIPLE_TRACTOR_TRAILER"],
+  "ENTITY_TYPES": ["INDIVIDUAL", "SOLE_PROPRIETORSHIP", "CORPORATION", "LLC", "PARTNERSHIP", "OTHER"],
+  "ADMITTED_STATUS": ["admitted", "non_admitted", "non_rated", "rated_non_standard", "unknown"],
+  "ORG_TYPES": ["carrier", "mga", "wholesale_broker", "internal_team", "referral_broker"],
+  "SET_SCOPES": ["mga_general", "carrier", "program", "coverage_line"],
+  "LIST_MODES": ["allow_list", "exclude_list", "all", "all_except"],
+  "STATE_MODES": ["listed", "all_except", "all_licensed"],
+  "GEO_LEVELS": ["state", "county", "city", "zip"],
+  "GEO_RULES": ["excluded", "only", "mileage_cap", "program_only", "garaging_distance"],
+  "VIOLATION_TYPES": ["minor", "major", "accident", "dui_commercial", "dui_personal", "suspension", "other"],
+  "NEW_BUSINESS": ["accepted", "excluded", "case_by_case"],
+  "ENDORSEMENT_TYPES": ["GENERAL", "ADD_VEHICLE", "REMOVE_VEHICLE", "REPLACE_VEHICLE", "ADD_DRIVER", "REMOVE_DRIVER", "EXCLUDE_DRIVER", "ADD_COVERAGE", "REMOVE_COVERAGE", "CHANGE_LIMIT", "CHANGE_DEDUCTIBLE", "CHANGE_GARAGING", "CHANGE_MAILING_ADDRESS", "CHANGE_RADIUS", "CHANGE_COMMODITY", "CHANGE_OPERATION", "CHANGE_NAMED_INSURED", "CHANGE_ENTITY_TYPE", "ADD_ADDITIONAL_INTEREST", "REMOVE_ADDITIONAL_INTEREST", "CHANGE_PAYMENT_METHOD", "OTHER"],
+  "ADDITIONAL_CONTRACT_TYPES": ["ADDITIONAL_INSURED", "WAIVER_OF_SUBROGATION", "PRIMARY_NON_CONTRIBUTORY", "LOSS_PAYEE", "LENDERS_LOSS_PAYABLE", "ADDITIONAL_INTEREST", "CERTIFICATE_HOLDER", "NOTICE_OF_CANCELLATION_THIRD_PARTY", "MCS_90", "BMC_91X", "BMC_34", "FORM_E", "FORM_H", "STATE_FILING", "FEDERAL_FILING", "CARGO_FILING", "UIIA", "OTHER"],
+  "ISSUANCE_MODES": ["blanket", "scheduled", "both", "unknown"],
+  "REFUND_BASIS": ["pro_rata", "short_rate", "fully_earned", "minimum_earned", "unknown"],
+  "MONEY_PER": ["unit", "policy", "year", "occurrence", "aggregate", "driver"],
+  "CONTRACT_PRICE_PER": ["each", "policy", "year", "unit"],
+  "GUIDELINE_SET_STATUS": ["active", "deprecated", "draft"],
+  "MARKET_STATUS": ["active", "inactive", "suspended"]
+}

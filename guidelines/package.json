@@ -1,0 +1,11 @@
+{
+  "name": "mga-suggestor-guidelines-schema",
+  "private": true,
+  "description": "Esquema Mongoose de guidelines + generador de JSON Schema (fuente de estructura para Python y validadores de MongoDB).",
+  "scripts": {
+    "gen:schema": "node scripts/generate-json-schema.js"
+  },
+  "devDependencies": {
+    "mongoose": "^9.13.2"
+  }
+}

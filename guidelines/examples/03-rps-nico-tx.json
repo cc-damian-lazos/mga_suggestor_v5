@@ -1,0 +1,136 @@
+{
+  "organizations": [
+    { "slug": "rps", "name": "Risk Placement Services (RPS)", "type": "mga", "aliases": ["LSR", "Litchfield Special Risks, Inc"], "sameEntityAs": null, "notes": ["RPS y LSR son la misma entidad: no usar esta MGA si se envía LSR"] },
+    { "slug": "nico", "name": "NICO", "type": "carrier", "amBestRating": "A++" }
+  ],
+  "guidelineSets": [
+    {
+      "slug": "rps-mga-general",
+      "scope": "mga_general",
+      "ownerOrg": "rps",
+      "carrierOrg": null,
+      "displayName": "RPS/LSR — Generalidades de la MGA",
+      "accessStates": {
+        "stateRules": [ { "states": ["CA"], "note": "sin AL para cuentas <10 unidades; APD y MTC monoline sí" } ],
+        "raw": [ { "file": "rps_1.png", "rawText": "-No tienen mercados para la AL en CA para cuentas con menos de 10 unidades, sin embargo, pueden hacer APD y MTC monoline" } ]
+      },
+      "businessExperience": {
+        "newBusiness": "case_by_case",
+        "newBusinessConditions": [ "new ventures solo aplican con Canal", "no disponible en LA, MS, NV, NJ, NY, IL, DC", "EXC new ventures para hotshots, dumps, auto hauling, heavy equipment, hazmat, livestock, home haulers", "new ventures solo millas ilimitadas", "owner debe ser el driver principal", "EXC Owner/Operators para New Ventures", "acepta 2 violaciones menores, 1 mayor y 1 accidente con culpa" ],
+        "raw": [ { "file": "rps_1.png", "rawText": "-No aceptan new ventures solo aplican con Canal, no disponible en Louisiana (LA), Mississippi (MS), Nevada (NV), New Jersey (NJ), New York (NY), Illinois (IL), Washington DC (WA)", "needsReview": true, "ambiguityNote": "'Washington DC (WA)': DC no es WA. Pendiente." } ]
+      },
+      "operationRadius": { "unlimitedAllowed": true, "notes": ["new ventures solo millas ilimitadas"] },
+      "drivers": { "notes": ["IFTAS requeridos para todo tipo de cuentas"] },
+      "lossHistory": { "lossRunsYears": 4 },
+      "financing": { "faDownPaymentPct": 15, "dpUpfront": true, "ownFinancing": true },
+      "pricing": { "minPremiumByContext": [ { "when": { "note": "charter bus" }, "then": { "minPremium": 60000, "note": "$60-$80K por unidad, confirmar cliente antes de someter" } }, { "when": { "note": "Dump Operations New Ventures" }, "then": { "minPremium": 35000, "note": "$35K-$40K, confirmar cliente" } } ] },
+      "crossMarketRules": [ { "kind": "duplicate_entity", "target": "LSR", "rule": "No utilizar esta MGA si se envía LSR, son lo mismo", "disposition": "excluded" } ],
+      "others": { "notes": ["Hazmat Haulers: no tienen mercados en CA; forms New venture Questionnaire Hazmat + Full Application for Hazmat Risks", "Hired Physical Damage ACC pero junto con AL", "NTL en algunos estados según riesgo (preguntar antes); no Bobtail"] },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02"
+    },
+    {
+      "slug": "rps-nico",
+      "scope": "carrier",
+      "ownerOrg": "rps",
+      "carrierOrg": "nico",
+      "displayName": "RPS — NICO (A++) base",
+      "accessStates": {
+        "states": { "mode": "listed", "states": ["AR","AZ","CA","CO","IL","KS","NE","NV","TN","UT","WY","OR","ID","OK","SD","ND","MN","IA","MO","MS","WI","IN","OH","PA","DE","NC","SC","GA","AL","KY","TX"] }
+      },
+      "coverages": { "offered": { "mode": "allow_list", "accepted": ["AL","APD","MTC"] } },
+      "businessExperience": { "newBusiness": "accepted", "lossRunsYears": 5, "notes": ["Requiere 5 años de pérdidas o el tiempo que han estado en el negocio"] },
+      "commodities": {
+        "list": { "mode": "exclude_list", "excluded": ["FRAC_SAND", "WATER"], "note": "No Frac / Oil & Gas / Water Hauling" },
+        "hazmatClassesAllowed": ["Alcohol","Asbestos","Bulk Tank","Chemicals","Ethanol","Gas/Diesel","Líquido de asfalto","Gases comprimidos","Tierra contaminada","Productos petroleros","Líquido fertilizante","Aceite usado","Agua usada","Explosive class 1.4","Explosive class 1.5","Explosive class 1.6"],
+        "raw": [ { "file": "rps_4.png", "rawText": "-Pueden hacer los siguientes Hazardous Materials (Hazmat): Alcohol, Asbestos, Bulk Tank, Chemicals, Ethanol, Gas/Diesel, Líquido de asfalto, Gases comprimidos, Tierra contaminada, Productos petroleros, Líquido fertilizante, Aceite usado, Agua usada, Explosive class 1.4, 1.5, 1.6" } ]
+      },
+      "drivers": {
+        "mexicanDrivers": "case_by_case",
+        "maxMexicanPct": 50,
+        "outOfStateLicense": "case_by_case",
+        "outOfStateSwitchDays": 30,
+        "minCdlYears": null,
+        "notes": ["drivers <2 años experiencia CBC sobrecargo alto"]
+      },
+      "submission": { "excelColumns": { "vehicles": [], "drivers": [] }, "documents": ["Lista de drivers y vehículos en Excel", "IFTAs actualizados de los últimos 4 trimestres"] },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "needsReview": true,
+      "reviewNotes": ["Esta versión (rps_4, new ventures/hazmat) difiere de rps_18 (1-9 units, ELD obligatorio, no Sand&Gravel). Confirmar si son programas distintos."]
+    },
+    {
+      "slug": "rps-nico-tx",
+      "scope": "program",
+      "ownerOrg": "rps",
+      "carrierOrg": "nico",
+      "program": { "name": "NICO Texas (programa diferente)", "code": "nico-tx" },
+      "displayName": "RPS — NICO Texas override",
+      "accessStates": {
+        "states": { "mode": "listed", "states": ["TX"] },
+        "geoRestrictions": [ { "level": "state", "state": "NM", "rule": "excluded", "note": "negocio en Texas con parqueo en Nuevo México no lo toman; NICO no es opción para NM" } ],
+        "raw": [ { "file": "rps_4.png", "rawText": "-Si tiene el negocio en Texas y parquea en Nuevo México no lo van a tomar. NICO no es una opción para NM." } ]
+      },
+      "businessExperience": {
+        "newBusiness": "accepted",
+        "newBusinessConditions": [ "Pickups y Arena y Grava desde nuevo negocio", "owner no podrá ser excluido en riesgos de Pick ups" ],
+        "raw": [ { "file": "rps_4.png", "rawText": "-Aceptarán Pickups y Arena y Grava desde nuevo negocio." } ]
+      },
+      "commodities": {
+        "list": { "mode": "exclude_list", "accepted": ["SAND_GRAVEL", "DIESEL", "LIVESTOCK", "DEBRIS", "FRAC_SAND", "TIMBER_LOGS"], "note": "único livestock new venture; único mixers new venture; todo tipo debris; único Frac Sand (trailer no dump, solo Pneumatic); Logs ACC", "caseByCase": [] },
+        "raw": [ { "file": "rps_4.png", "rawText": "-Es el único mercado que tiene LSR para Frac Sand, el trailer no puede ser dump, solamente Pneumatic Trailers" } ]
+      },
+      "drivers": {
+        "maxAlerts": null,
+        "notes": ["Aceptan cualquier número de alertas", "driver fuera del estado no in-house, someter a aprobación", "1-2 años experiencia con recargo", "CDL Permit no cuenta experiencia"],
+        "cdlPermitCounts": false,
+        "raw": [ { "file": "rps_4.png", "rawText": "-Aceptan cualquier número de alertas." }, { "file": "rps_4.png", "rawText": "-Ellos no cuentan la Experiencia de los permisos CDL (CDL Permit) al determinar la experiencia de un conductor." } ]
+      },
+      "submission": {
+        "questionnaire": [
+          "¿Tiene el propietario alguna experiencia previa en la industria de camiones? Si es así, ¿con quién?",
+          "¿Están planeando contratar owner operators adicionales en los próximos 12 meses? Si es así, ¿cuántos?",
+          "¿Quién es el propietario registrado de la unidad de poder?",
+          "¿Cuál es la relación entre el asegurado y cada una de las entidades que compartieron la misma dirección (Si la hay en el CAB)? ¿Cuál es esta ubicación? ¿Todos guardan las unidades en el mismo lugar?"
+        ],
+        "raw": [ { "file": "rps_5.png", "rawText": "-Para New Ventures Necesita saber al menos 4 cosas: 1.¿Tiene el propietario alguna experiencia previa...? ..." } ]
+      },
+      "crossMarketRules": [ { "kind": "conflict_quote", "target": "BHHC (Berkshire)", "rule": "Si NICO es la única opción y hay quote formal de BHHC o ya asegurado con ellos, NICO no cotiza", "disposition": "excluded" } ],
+      "others": { "notes": ["LSR solo competitivo con Buses, Pick ups, Arena y grava en TX", "NICO & Canal únicos mercados LSR para Diesel (caros en Houston)", "buses cualquier nº pasajeros; $5M requiere >=3 años"] },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02"
+    }
+  ],
+  "markets": [
+    {
+      "slug": "rps-nico-tx",
+      "displayName": "NICO vía RPS/LSR — Texas",
+      "mga": "rps",
+      "carrier": "nico",
+      "program": { "name": "NICO Texas", "code": "nico-tx" },
+      "isDirect": false,
+      "guidelineSets": ["rps-mga-general", "rps-nico", "rps-nico-tx"],
+      "mgaGeneralSet": "rps-mga-general",
+      "amBestRating": "A++",
+      "prefilter": {
+        "statesMode": "listed",
+        "states": ["TX"],
+        "geoRestrictions": [ { "level": "state", "state": "NM", "rule": "excluded", "note": "parqueo NM excluido" } ],
+        "yearsInBusiness": { "min": 0, "newBusiness": "accepted" },
+        "units": { "min": 1, "max": null },
+        "operationRadius": { "unlimitedAllowed": true },
+        "commodities": { "allowAny": false, "accepted": ["SAND_GRAVEL","DIESEL","LIVESTOCK","DEBRIS","FRAC_SAND","TIMBER_LOGS","GENERAL_FREIGHT"], "excluded": ["WATER"], "caseByCase": [] },
+        "operationTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": ["BUSES"] },
+        "unitTypes": { "allowAny": false, "accepted": ["PICKUP","TRACTOR"], "excluded": [], "caseByCase": [] },
+        "trailerTypes": { "allowAny": false, "accepted": ["PNEUMATIC_TRAILER","TRAILER"], "excluded": ["DUMP_TRUCK"], "caseByCase": [], "note": "frac sand trailer no dump" },
+        "coverages": { "offered": ["AL","APD","MTC"], "notOffered": [], "monolineAllowed": null },
+        "drivers": { "minCdlYears": null, "mexican": "case_by_case", "maxMexicanPct": 50, "outOfStateLicense": "case_by_case", "ownerMustDrive": false, "ownerExcludable": "excluded", "maxAlerts": null },
+        "stateRules": [ { "states": ["TX"], "note": "programa TX: cualquier nº alertas; CDL permit no cuenta; owner no excluido en pickups" } ],
+        "reviewFlags": ["drivers.mexican", "drivers.outOfStateLicense", "crossMarket.BHHC", "questionnaire.newVenture", "geo.garaging_NM"]
+      },
+      "status": "active",
+      "needsReview": true,
+      "reviewNotes": ["merge: program TX override sobre carrier base; mga_general aporta new-venture solo Canal (TX new venture NICO pickups/arena es excepción del carrier)"]
+    }
+  ]
+}

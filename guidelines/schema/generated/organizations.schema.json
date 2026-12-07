@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "GENERADO por scripts/generate-json-schema.js desde schema/*.js + schema/enums.json. No editar a mano.",
+  "title": "Organization",
+  "x-collection": "organizations",
+  "x-indexes": [
+    {
+      "fields": {
+        "slug": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "fields": {
+        "type": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "type": 1,
+        "active": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "aliases": 1
+      },
+      "options": {}
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "legalName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "carrier",
+        "mga",
+        "wholesale_broker",
+        "internal_team",
+        "referral_broker"
+      ]
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "sameEntityAs": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-bsonType": "objectId",
+      "x-ref": "Organization"
+    },
+    "amBestRating": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "admittedStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "admitted",
+        "non_admitted",
+        "non_rated",
+        "rated_non_standard",
+        "unknown",
+        null
+      ],
+      "default": "unknown"
+    },
+    "licensedStates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "AL",
+          "AK",
+          "AZ",
+          "AR",
+          "CA",
+          "CO",
+          "CT",
+          "DE",
+          "DC",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IL",
+          "IN",
+          "IA",
+          "KS",
+          "KY",
+          "LA",
+          "ME",
+          "MD",
+          "MA",
+          "MI",
+          "MN",
+          "MS",
+          "MO",
+          "MT",
+          "NE",
+          "NV",
+          "NH",
+          "NJ",
+          "NM",
+          "NY",
+          "NC",
+          "ND",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VT",
+          "VA",
+          "WA",
+          "WV",
+          "WI",
+          "WY"
+        ]
+      },
+      "default": []
+    },
+    "agencyCodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "carrier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bsonType": "objectId"
+          }
+        },
+        "additionalProperties": false,
+        "x-kind": "subdocument"
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "x-kind": "subdocument"
+      },
+      "default": []
+    },
+    "logoFile": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "active": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": true
+    },
+    "_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-bsonType": "objectId"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "x-bsonType": "date"
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "x-bsonType": "date"
+    },
+    "__v": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "slug",
+    "name",
+    "type"
+  ],
+  "additionalProperties": false
+}

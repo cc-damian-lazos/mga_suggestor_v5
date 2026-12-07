@@ -1,0 +1,137 @@
+{
+  "organizations": [
+    { "slug": "progressive", "name": "Progressive", "type": "carrier", "amBestRating": "A+ (Superior)", "admittedStatus": "admitted", "agencyCodes": [ { "code": "24673", "note": "Agency Code" } ] }
+  ],
+  "guidelineSets": [
+    {
+      "slug": "progressive-direct",
+      "scope": "carrier",
+      "ownerOrg": "progressive",
+      "carrierOrg": "progressive",
+      "displayName": "Progressive (A+ Superior) — directo",
+      "accessStates": {
+        "states": { "mode": "listed", "states": ["TX","FL","AZ","NM","NV","CO","GA","NC","OK","IL","AR","DE","ID","ME","MN","MS","MT","ND","NE","NH","RI","SC","TN","UT","VA","WV","WY","VT","AL","NJ","KS","MD","PA","KY"] },
+        "geoRestrictions": [ { "level": "state", "state": "NM", "rule": "only", "note": "restricción de límite AL para Individual/Sole Proprietorship según units (corporaciones sin restricción)" } ],
+        "raw": [ { "file": "progressive_1.png", "rawText": "Estados: Texas (TX), Florida (FL), Arizona (AZ), New Mexico (NM), ... Kentucky (KY)." } ]
+      },
+      "coverages": {
+        "offered": { "mode": "allow_list", "accepted": ["AL","APD","MTC","NTL","TI","GL"] },
+        "limits": [ { "coverage": "TI", "limitMax": 80000, "deductible": 2000, "note": "Endosos Trailer interchange: límite máx $80,000 con Ded $2,000" } ],
+        "limitTiers": [
+          { "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL","SOLE_PROPRIETORSHIP"], "unitsMin": 1, "unitsMax": 2 }, "then": { "coverageLimitMax": 2000000, "coverageLimitOptions": ["$2M CSL"] } },
+          { "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL","SOLE_PROPRIETORSHIP"], "unitsMin": 3, "unitsMax": 4 }, "then": { "coverageLimitMax": 1000000, "coverageLimitOptions": ["$1M CSL"] } },
+          { "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL","SOLE_PROPRIETORSHIP"], "unitsMin": 5, "unitsMax": 5 }, "then": { "coverageLimitMax": 750000, "coverageLimitOptions": ["$750K CSL"] } },
+          { "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL","SOLE_PROPRIETORSHIP"], "unitsMin": 6, "unitsMax": 8 }, "then": { "coverageLimitMax": 500000, "coverageLimitOptions": ["$500K CSL","$250K/$500K/$100K"] } },
+          { "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL","SOLE_PROPRIETORSHIP"], "unitsMin": 9, "unitsMax": 13 }, "then": { "coverageLimitMax": 300000, "coverageLimitOptions": ["$300K CSL","$100K/$300K/$50K"] } },
+          { "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL","SOLE_PROPRIETORSHIP"], "unitsMin": 14 }, "then": { "coverageLimitMax": 100000, "coverageLimitOptions": ["$100K CSL","$50K/$100K/$25K"] } }
+        ],
+        "monolineAllowed": false,
+        "raw": [ { "file": "progressive_4.png", "rawText": "-En Nuevo México los negocios que sean Individuales o Sole Proprietorship tienen restricción de limite de Auto Liability de acuerdo al número de unidades... 1-2 unidades: hasta $2M CSL ... 14 o más: hasta $100K CSL o $50K/$100K/$25K." }, { "file": "progressive_7.png", "rawText": "-Endosos para Trailer interchange: El límite máximo para la cobertura de trailer interchange es de $80,000.00 con Ded $2,000.00" } ]
+      },
+      "businessExperience": {
+        "yearsInBusiness": { "min": 3, "unit": "years", "note": "flotas >=10 unidades requieren mín 3 años" },
+        "newBusiness": "case_by_case",
+        "newBusinessConditions": [ "nuevos negocios con filings federales y radio <500 millas = inaceptables (el sistema no continúa)" ],
+        "raw": [ { "file": "progressive_6.png", "rawText": "-Tener mínimo 3 años en el negocio." }, { "file": "progressive_1.png", "rawText": "-Negocios nuevos que soliciten filings federales con menos de 500 millas son inaceptables, el sistema no permitirá continuar." } ]
+      },
+      "operationRadius": {
+        "unlimitedAllowed": true,
+        "miles": { "min": 500, "unit": "miles", "note": "new ventures con filing federal >=500; expediter fuera de 100 millas" },
+        "haulTypes": { "mode": "allow_list", "accepted": ["LOCAL","INTERMEDIATE","LONG_HAUL"] },
+        "geoRestrictions": [ { "level": "state", "rule": "garaging_distance", "maxDistanceMiles": 15, "note": "prueba de garaging si parqueo >15 millas de mailing" } ],
+        "raw": [ { "file": "progressive_6.png", "rawText": "-Pueden viajar millas ilimitadas." } ]
+      },
+      "vehicles": {
+        "powerUnits": { "max": 20, "unit": "units", "note": "flotas hasta 20 unidades +20 trailers (40 total); portal máx 9 motor +31 trailers; EXC flotas >20" },
+        "trailers": { "max": 20, "unit": "units" },
+        "unitsCannotExceedDrivers": true,
+        "gvwLbs": { "min": 16000, "note": "expediter y NTL >16,000 lbs GVW" },
+        "raw": [ { "file": "progressive_1.png", "rawText": "-No toman flotas de más de 20 unidades." }, { "file": "progressive_1.png", "rawText": "-El número de unidades no puede ser mayor al número de drivers." } ]
+      },
+      "drivers": {
+        "mexicanDrivers": "accepted",
+        "stateRules": [
+          { "states": ["AL","AR","CO","FL","GA","IL","MN","MO","NC","PA","SC","TN"], "note": "Aceptan Licencia Mexicana" },
+          { "states": ["TX"], "note": "permite agregarla, no va a ser cubierto en caso de un Claim" }
+        ],
+        "raw": [ { "file": "progressive_6.png", "rawText": "-Aceptan Licencia Mexicana en los estados (Alabama (AL), ... Tennessee (TN)... En Texas (TX) permite agregarlo, no va a ser cubierto en caso de un Claim.", "needsReview": true, "ambiguityNote": "MO aparece aquí pero no en accessStates -> pendiente." } ]
+      },
+      "operationTypes": {
+        "list": { "mode": "exclude_list", "excluded": ["BUSES","PUBLIC_AUTO","HOUSEHOLD_GOODS"], "accepted": ["TOWING","AUTO_HAULER","EXPEDITER","FOR_HIRE"], "note": "no any auto en trucker operation (solo business auto); grúas=Towing; auto haulers fuera del estado mín $1M (FMCSA); MTC no para Household Movers" },
+        "raw": [ { "file": "progressive_1.png", "rawText": "-Progressive no hace any auto en Trucker operation, solo podría considerarse en business auto" }, { "file": "progressive_1.png", "rawText": "-No asegura MTC para Household Movers (mudanzas), aunque el sistema permite agregarlo, no va a ser cubierto en caso de un Claim..." } ]
+      },
+      "bor": {
+        "allowed": "case_by_case",
+        "stateScope": { "mode": "all_except", "excluded": ["TX","GA"] },
+        "suspendedStates": ["MD"],
+        "leadTimeBusinessDays": 15,
+        "letterRequirements": [ "vía QC / Dotribe", "firmas digitales con email=certificado hellosign y guión leído", "solo el titular de la póliza firma", "corporación: confirmar título del firmante" ],
+        "midTermAllowed": false,
+        "commissionNote": "AOR mid-term sin acceso a comisión ni portal; cambio de agente toma 15 días",
+        "raw": [ { "file": "progressive_1.png", "rawText": "-AOR para los estados de TX y GA." }, { "file": "progressive_7.png", "rawText": "-En el momento los AOR están suspendidos y sólo podemos hacer contra AOR para las cuentas que nos han quitado como agencia, únicamente dentro de los 15 días..." } ]
+      },
+      "additionalAuthorities": { "inHouseBinding": false, "activationVia": "QC / Dotribe", "notes": ["Asesores y líderes no cuentan con consentimiento de activar AORs ni Endorsements"] },
+      "lossHistory": { "cleanMvrYears": null, "notes": ["pólizas con prefijo CP = historial amplio de claims -> Loss Runs a CAIP tel 8007775304 fax 8882406630", "FL personal: EXC >=3 claims PIP en 60 meses"] },
+      "crossMarketRules": [
+        { "kind": "system_check", "target": "UIIA", "rule": "Riesgos que necesiten UIIA inaceptables", "disposition": "excluded" },
+        { "kind": "system_check", "target": "Safer OUT OF SERVICE", "rule": "cliente con frase OUT OF SERVICE no aplicable (evitar cotizar)", "disposition": "excluded" },
+        { "kind": "no_requote", "target": "Progressive", "rule": "no recotizar clientes ya con Progressive (otro agente o nosotros) ni cancelados por UW", "disposition": "excluded" },
+        { "kind": "system_check", "target": "USDOT", "rule": "USDOT debe hacer Match; si no elegible no vendible; se actualiza 3er jueves de cada mes", "disposition": "excluded" }
+      ],
+      "technology": { "eldRequired": false, "telematicsRequired": false, "usdotMatchRequired": true, "usdotRefreshNote": "3er jueves de cada mes", "notes": ["Smart Haul / Snapshot ProView / dashcam motive"] },
+      "pricing": {
+        "fees": [ { "amount": 20, "per": "policy", "note": "late fee por pagos tardíos" } ],
+        "discounts": [
+          { "name": "Paid in full (ES bullets)", "pctMin": 13, "pctMax": 17, "conditions": ["17% cuentas 1 año; 13% cuentas 6 meses"], "raw": [ { "file": "progressive_5.png", "rawText": "-Por pagar full se obtiene un descuento inmediato del 17% en cuentas de 1 año y 13% en cuentas de 6 meses." } ] },
+          { "name": "Paid in full (EN imagen)", "pctMin": 15, "pctMax": 15, "programs": ["Business Auto","Contractors","For-Hire Specialty","For-Hire Transportation","Tow"], "raw": [ { "file": "progressive_5.png", "rawText": "PAID IN FULL 15%", "needsReview": true, "ambiguityNote": "ES bullets 17/13 vs EN imagen 15 -> pendiente." } ] },
+          { "name": "ELD + data sharing", "pctMin": 3, "pctMax": 18, "conditions": ["marcas motive/Geotab/Omnitracs 5-20%", "motive dashcam +10-30%"] },
+          { "name": "Snapshot ProView", "pctMin": 5, "pctMax": 18 }
+        ],
+        "confidentiality": "public"
+      },
+      "financing": { "excludedPaymentMethods": ["American Express"], "dpUpfront": true, "notes": ["EIN/FEIN/TIN/TAX-ID requerido para binder de corporaciones; responsable financiero = mismo asegurado"] },
+      "submission": { "acordForms": ["125","127","137"], "documents": [ "lease agreements / bills of sale para endosos de vehículos", "Loss Run Request Letter firmada", "cartas Reconocimiento de conductores inglés/español" ] },
+      "service": { "contacts": [ { "phone": "877-776-2436", "note": "COI con Blanket Waiver / AI" }, { "phone": "8007775304", "note": "CAIP Loss Runs" } ], "notes": ["Blanket Waiver y/o Additional Insured sólo TX y OK"] },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "needsReview": true,
+      "reviewNotes": ["MO en licencia MX fuera de accessStates", "descuentos ES vs EN"]
+    }
+  ],
+  "markets": [
+    {
+      "slug": "progressive-direct",
+      "displayName": "Progressive (directo)",
+      "mga": null,
+      "carrier": "progressive",
+      "isDirect": true,
+      "guidelineSets": ["progressive-direct"],
+      "mgaGeneralSet": null,
+      "amBestRating": "A+ (Superior)",
+      "admittedStatus": "admitted",
+      "prefilter": {
+        "statesMode": "listed",
+        "states": ["TX","FL","AZ","NM","NV","CO","GA","NC","OK","IL","AR","DE","ID","ME","MN","MS","MT","ND","NE","NH","RI","SC","TN","UT","VA","WV","WY","VT","AL","NJ","KS","MD","PA","KY"],
+        "yearsInBusiness": { "min": 0, "newBusiness": "case_by_case", "noLapse": false },
+        "units": { "min": 1, "max": 20, "trailersMax": 20 },
+        "operationRadius": { "unlimitedAllowed": true, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true },
+        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [] },
+        "operationTypes": { "allowAny": false, "accepted": ["FOR_HIRE","TOWING","AUTO_HAULER","EXPEDITER","LOCAL","INTERMEDIATE","LONG_HAUL"], "excluded": ["BUSES","PUBLIC_AUTO","HOUSEHOLD_GOODS"], "caseByCase": [] },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [] },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [] },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "coverages": { "offered": ["AL","APD","MTC","NTL","TI","GL"], "notOffered": [], "monolineAllowed": false },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "mexican": "accepted", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false },
+        "stateRules": [
+          { "states": ["NM"], "note": "límite AL por entidad×units (limitTiers); corporaciones sin restricción" },
+          { "states": ["TX"], "note": "licencia MX accepted_without_coverage" },
+          { "states": ["TX","GA"], "note": "AOR excluido" },
+          { "states": ["MD"], "note": "AOR suspendido (solo contra-AOR <=15 días)" }
+        ],
+        "reviewFlags": ["newBusiness_radius_federal", "crossMarket.UIIA", "crossMarket.OUT_OF_SERVICE", "crossMarket.no_requote", "drivers.mexican_TX_no_coverage", "discounts_ES_vs_EN"]
+      },
+      "status": "active",
+      "needsReview": true
+    }
+  ]
+}

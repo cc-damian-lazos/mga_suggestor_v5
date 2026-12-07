@@ -1,0 +1,412 @@
+"""Evalúa un market contra un perfil del riesgo usando su `prefilter` (determinista, sin IA).
+
+Cada regla produce un hallazgo de uno de tres tipos:
+
+- ``excluye``        el dato conocido del cliente choca con una regla clara → market descartado.
+- ``caso_por_caso``  la regla es case-by-case, condicional o ambigua → el market queda en "revisar".
+- ``falta_dato``     el market restringe algo que el perfil no dice → "falta confirmar"; NO descarta.
+
+Criterios de prudencia (preferimos mostrar un market de más que esconder uno válido):
+
+- Las `stateRules` nunca descartan solas: suelen mezclar condición y consecuencia (p.ej. Canal
+  Test Drive: "con 0-1 año, hasta 4 unidades"). Si una regla estatal relaja un mínimo global, el
+  descarte global se convierte en caso por caso.
+- Una mercancía/operación fuera de una allow-list es caso por caso (los vocabularios se traslapan).
+- Historial de pérdidas: los topes suelen depender del tipo de operación → caso por caso.
+- Coberturas: se descarta solo si el market no ofrece NINGUNA de las pedidas.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Any, Literal
+
+from .profile import PerfilRiesgo
+
+Tipo = Literal["excluye", "caso_por_caso", "falta_dato"]
+Estado = Literal["elegible", "revisar", "descartado"]
+
+
+@dataclass
+class Hallazgo:
+    tipo: Tipo
+    campo: str
+    detalle: str
+
+
+@dataclass
+class Evaluacion:
+    estado: Estado
+    hallazgos: list[Hallazgo]
+    coberturasCubiertas: list[str] = field(default_factory=list)
+    coberturasNoOfrecidas: list[str] = field(default_factory=list)
+    notasEstado: list[str] = field(default_factory=list)
+
+    def de(self, tipo: Tipo) -> list[str]:
+        return [f"[{h.campo}] {h.detalle}" for h in self.hallazgos if h.tipo == tipo]
+
+
+class _H(list):
+    def excl(self, campo: str, detalle: str) -> None:
+        self.append(Hallazgo("excluye", campo, detalle))
+
+    def cbc(self, campo: str, detalle: str) -> None:
+        self.append(Hallazgo("caso_por_caso", campo, detalle))
+
+    def falta(self, campo: str, detalle: str) -> None:
+        self.append(Hallazgo("falta_dato", campo, detalle))
+
+
+def _ls(xs) -> str:
+    return ", ".join(sorted(xs)) if xs else "—"
+
+
+def _nota(note: str | None) -> str:
+    return f" (nota: {note})" if note else ""
+
+
+def _norm(s: str) -> str:
+    s = s.strip().lower()
+    for suffix in (" county", " parish"):
+        if s.endswith(suffix):
+            s = s[: -len(suffix)]
+    return s
+
+
+# ---------------------------------------------------------------- reglas
+
+def _estados(pf, p: PerfilRiesgo, licensed: list[str], H: _H) -> None:
+    mode = pf.get("statesMode") or "listed"
+    states = pf.get("states") or []
+    if mode == "all_licensed":
+        if licensed:
+            if p.state not in licensed:
+                H.excl("estados", f"Opera donde el carrier tiene licencia y {p.state} no está entre ellas")
+        else:
+            H.falta("estados", f"Opera en los estados donde el carrier tiene licencia (no registradas); "
+                               f"confirmar {p.state}")
+        return
+    if not states:
+        H.falta("estados", f"No hay lista de estados; confirmar {p.state}")
+    elif p.state not in states:
+        H.excl("estados", f"No opera en {p.state}. Estados: {_ls(states)}")
+
+
+def _geografia(pf, p: PerfilRiesgo, H: _H) -> None:
+    for g in pf.get("geoRestrictions") or []:
+        level, rule, gstate = g.get("level"), g.get("rule"), g.get("state")
+        if gstate and gstate != p.state:
+            continue
+        prog = f" [programa {g['program']}]" if g.get("program") else ""
+        pct = f" máx {g['maxMileagePct']}% del millaje" if g.get("maxMileagePct") is not None else ""
+        if level == "state":
+            if rule == "excluded":
+                H.excl("geografía", f"{p.state} excluido{prog}")
+            else:
+                H.cbc("geografía", f"{p.state}: regla '{rule}'{pct}{prog}")
+            continue
+        if level == "zip":
+            places, client = g.get("zips") or [], p.postalCode
+            match = client is not None and client.strip()[:5] in {z[:5] for z in places}
+        else:  # county / city
+            places = g.get("names") or []
+            client = p.county if level == "county" else p.city
+            match = client is not None and _norm(client) in {_norm(n) for n in places}
+        where = f"{level} {_ls(places)} ({gstate or p.state})"
+        if client is None:
+            H.falta("geografía", f"Regla '{rule}' para {where}{pct}{prog}; confirmar {level} del cliente")
+        elif rule == "excluded" and match:
+            H.excl("geografía", f"{level} {client} excluido{prog}")
+        elif rule == "only" and not match:
+            H.excl("geografía", f"Solo acepta {where}{prog}")
+        elif match and rule != "excluded":
+            H.cbc("geografía", f"{level} {client}: regla '{rule}'{pct}{prog}")
+    pc = pf.get("postalCode") or {}
+    excl, only = pc.get("excluded") or [], pc.get("only") or []
+    if (excl or only) and not p.postalCode:
+        H.falta("geografía", "Restringe por ZIP; confirmar ZIP del cliente")
+    elif p.postalCode:
+        z = p.postalCode.strip()[:5]
+        if z in {x[:5] for x in excl}:
+            H.excl("geografía", f"ZIP {z} excluido")
+        if only and z not in {x[:5] for x in only}:
+            H.excl("geografía", f"Solo acepta ZIPs: {_ls(only)}")
+
+
+def _experiencia(pf, p: PerfilRiesgo, state_rules: list[dict], H: _H) -> None:
+    y = pf.get("yearsInBusiness") or {}
+    ymin, ymax, nb = y.get("min"), y.get("max"), y.get("newBusiness") or "case_by_case"
+    years, new = p.yearsInBusiness, p.is_new_venture()
+    sr_mins = [r["yearsMin"] for r in state_rules if r.get("yearsMin") is not None]
+    # regla estatal que permite al cliente con menos años que el mínimo global
+    relaxed = [r for r in state_rules if r.get("yearsMin") is not None and (
+        r["yearsMin"] <= years if years is not None else bool(new) and r["yearsMin"] == 0)]
+
+    def fail(msg: str) -> None:
+        if relaxed:
+            H.cbc("experiencia", f"{msg}; pero hay regla para {p.state}: {relaxed[0].get('note') or relaxed[0]}")
+        else:
+            H.excl("experiencia", msg)
+
+    if years is None and new is None:
+        if ymin or nb == "excluded" or sr_mins:
+            H.falta("experiencia", f"Mínimo {ymin or sr_mins} años / new ventures: {nb}; confirmar años del cliente")
+    elif new:
+        if nb == "excluded":
+            fail("No acepta new ventures")
+        elif nb == "case_by_case":
+            H.cbc("experiencia", "New ventures caso por caso")
+    elif years is not None:
+        if ymin and years < ymin:
+            if nb == "accepted":
+                H.cbc("experiencia", f"Mínimo general {ymin} años (tiene {years:g}); acepta nuevos negocios con condiciones")
+            else:
+                fail(f"Mínimo {ymin} años en el negocio (tiene {years:g})")
+        if ymax is not None and years > ymax:
+            H.excl("experiencia", f"Máximo {ymax} años en el negocio (tiene {years:g})")
+    if years is not None:
+        for r in state_rules:
+            if r.get("yearsMin") is not None and years < r["yearsMin"]:
+                H.cbc("experiencia", f"Regla {p.state}: mínimo {r['yearsMin']} años{_nota(r.get('note'))}")
+    if y.get("noLapse"):
+        if p.coverageLapse:
+            H.excl("experiencia", "No acepta lapsos de cobertura")
+        elif p.coverageLapse is None:
+            H.falta("experiencia", "Exige no tener lapso de cobertura; confirmar")
+
+
+def _tamano(pf, p: PerfilRiesgo, state_rules: list[dict], H: _H) -> None:
+    u = pf.get("units") or {}
+    if p.powerUnits is None:
+        if u.get("min") or u.get("max") is not None:
+            H.falta("unidades", f"Rango de unidades {u.get('min') or 1}–{u.get('max') or '∞'}; confirmar")
+    else:
+        if u.get("min") and p.powerUnits < u["min"]:
+            H.excl("unidades", f"Mínimo {u['min']} unidades (tiene {p.powerUnits})")
+        if u.get("max") is not None and p.powerUnits > u["max"]:
+            H.excl("unidades", f"Máximo {u['max']} unidades (tiene {p.powerUnits})")
+        for r in state_rules:
+            if r.get("unitsMax") is not None and p.powerUnits > r["unitsMax"]:
+                H.cbc("unidades", f"Regla {p.state}: máximo {r['unitsMax']} unidades{_nota(r.get('note'))}")
+    if u.get("trailersMax") is not None and p.trailers is not None and p.trailers > u["trailersMax"]:
+        H.excl("unidades", f"Máximo {u['trailersMax']} trailers (tiene {p.trailers})")
+
+
+_RADIUS_FLAG = {"LOCAL": "localAllowed", "INTERMEDIATE": "intermediateAllowed", "LONG_HAUL": "longHaulAllowed"}
+
+
+def _radio(pf, p: PerfilRiesgo, H: _H) -> None:
+    r = pf.get("operationRadius") or {}
+    explicit = any(r.get(f) is not None for f in _RADIUS_FLAG.values()) or r.get("maxMiles") is not None
+    if p.radius in _RADIUS_FLAG and r.get(_RADIUS_FLAG[p.radius]) is False:
+        H.excl("radio", f"No acepta radio {p.radius}")
+    if p.radius == "UNLIMITED" and not r.get("unlimitedAllowed"):
+        if r.get("longHaulAllowed") is False:
+            H.excl("radio", "No acepta long haul / ilimitado")
+        elif explicit:
+            H.cbc("radio", "Los guidelines no mencionan radio ilimitado")
+    if p.radiusMiles is not None:
+        if r.get("maxMiles") is not None and p.radiusMiles > r["maxMiles"]:
+            H.excl("radio", f"Radio máximo {r['maxMiles']} millas (opera {p.radiusMiles})")
+        if r.get("minMiles") is not None and p.radiusMiles < r["minMiles"]:
+            H.excl("radio", f"Radio mínimo {r['minMiles']} millas (opera {p.radiusMiles})")
+    elif p.radius is None and (any(r.get(f) is False for f in _RADIUS_FLAG.values()) or r.get("maxMiles")):
+        allowed = [k for k, f in _RADIUS_FLAG.items() if r.get(f)]
+        H.falta("radio", f"Restringe radio (acepta: {_ls(allowed)}; máx {r.get('maxMiles') or '—'} mi); confirmar")
+    if p.interstate is False:
+        if r.get("intrastateAllowed") is False:
+            H.excl("radio", "No acepta operación solo intraestatal")
+        if r.get("interstateRequired"):
+            H.excl("radio", "Exige operación interestatal")
+    elif p.interstate is None and (r.get("intrastateAllowed") is False or r.get("interstateRequired")):
+        H.falta("radio", "Exige operación interestatal; confirmar")
+
+
+def _lista(pf_list: dict | None, values: list[str], campo: str, H: _H) -> None:
+    if not pf_list:
+        return
+    exc, cbc, acc = (set(pf_list.get(k) or []) for k in ("excluded", "caseByCase", "accepted"))
+    allow_any, note = pf_list.get("allowAny", False), pf_list.get("note")
+    if not values:
+        if not allow_any:
+            H.falta(campo, f"Solo acepta: {_ls(acc)}; confirmar{_nota(note)}")
+        return
+    for v in values:
+        if v in exc:
+            H.excl(campo, f"{v} excluido{_nota(note)}")
+        elif v in cbc:
+            H.cbc(campo, f"{v} caso por caso{_nota(note)}")
+        elif not allow_any and v not in acc:
+            H.cbc(campo, f"{v} no está entre los aceptados ({_ls(acc)}){_nota(note)}")
+
+
+def _vehiculos(pf, p: PerfilRiesgo, today: date, H: _H) -> None:
+    va = pf.get("vehicleAge") or {}
+    if va.get("maxYears") is not None or va.get("minModelYear") is not None:
+        if p.oldestModelYear is None:
+            lim = [f"edad máx {va['maxYears']} años" if va.get("maxYears") is not None else "",
+                   f"modelo mín {va['minModelYear']}" if va.get("minModelYear") is not None else ""]
+            H.falta("vehículos", f"Unidades: {' / '.join(x for x in lim if x)}; confirmar año de la unidad más vieja")
+        else:
+            age = today.year - p.oldestModelYear
+            if va.get("maxYears") is not None and age > va["maxYears"]:
+                H.excl("vehículos", f"Edad máxima {va['maxYears']} años (la más vieja tiene {age})")
+            if va.get("minModelYear") is not None and p.oldestModelYear < va["minModelYear"]:
+                H.excl("vehículos", f"Modelo mínimo {va['minModelYear']} (tiene {p.oldestModelYear})")
+    g = pf.get("gvwLbs") or {}
+    if p.maxGvwLbs is not None:
+        if g.get("max") is not None and p.maxGvwLbs > g["max"]:
+            H.excl("vehículos", f"GVW máximo {g['max']} lbs")
+        if g.get("min") is not None and p.maxGvwLbs < g["min"]:
+            H.excl("vehículos", f"GVW mínimo {g['min']} lbs")
+    elif g.get("max") is not None or g.get("min") is not None:
+        H.falta("vehículos", f"Restringe GVW ({g.get('min') or 0}–{g.get('max') or '∞'} lbs); confirmar")
+    mx = pf.get("annualMileagePerUnitMax")
+    if mx is not None:
+        if p.annualMileagePerUnit is None:
+            H.falta("vehículos", f"Máximo {mx} millas/año por unidad; confirmar")
+        elif p.annualMileagePerUnit > mx:
+            H.excl("vehículos", f"Máximo {mx} millas/año por unidad (tiene {p.annualMileagePerUnit})")
+
+
+def _perdidas(pf, p: PerfilRiesgo, H: _H) -> None:
+    lh = pf.get("lossHistory") or {}
+    lr, nl = lh.get("lossRatioMaxPct"), lh.get("noLossesYears")
+    if lr is not None:
+        if p.lossRatioPct is None:
+            H.falta("pérdidas", f"Loss ratio máximo {lr}%; confirmar loss runs")
+        elif p.lossRatioPct > lr:
+            H.cbc("pérdidas", f"Loss ratio máximo {lr}% (tiene {p.lossRatioPct:g}%); verificar si aplica a su operación")
+    if nl is not None:
+        if p.yearsWithoutLosses is None:
+            H.falta("pérdidas", f"Pide {nl} años sin pérdidas (según operación); confirmar")
+        elif p.yearsWithoutLosses < nl:
+            H.cbc("pérdidas", f"Pide {nl} años sin pérdidas (tiene {p.yearsWithoutLosses:g}); verificar si aplica a su operación")
+
+
+def _coberturas(pf, p: PerfilRiesgo, H: _H) -> tuple[list[str], list[str]]:
+    cov = pf.get("coverages") or {}
+    offered, notoff = set(cov.get("offered") or []), set(cov.get("notOffered") or [])
+    req = list(dict.fromkeys(p.requestedCoverages))
+    if not req:
+        return [], []
+    if not offered:
+        no = [c for c in req if c in notoff]
+        if no and len(no) == len(req):
+            H.excl("coberturas", f"No ofrece {_ls(no)}")
+        else:
+            H.falta("coberturas", "No hay lista de coberturas ofrecidas; confirmar")
+        return [], no
+    cubiertas = [c for c in req if c in offered and c not in notoff]
+    no = [c for c in req if c not in cubiertas]
+    if not cubiertas:
+        H.excl("coberturas", f"No ofrece ninguna de las pedidas; ofrece: {_ls(offered)}")
+    if cov.get("monolineAllowed") is False and len(req) == 1:
+        H.cbc("coberturas", "No acepta monoline (una sola cobertura)")
+    return cubiertas, no
+
+
+def _contratos(pf, p: PerfilRiesgo, H: _H) -> None:
+    ac = pf.get("additionalContracts") or {}
+    offered, notoff = set(ac.get("offered") or []), set(ac.get("notOffered") or [])
+    b_ok, b_no = set(ac.get("blanketOffered") or []), set(ac.get("blanketNotOffered") or [])
+    for t in dict.fromkeys(p.additionalContracts):
+        if t in notoff:
+            H.excl("contratos", f"No ofrece {t}")
+        elif t not in offered and t not in b_ok:
+            H.falta("contratos", f"{t} no aparece en los guidelines; confirmar")
+    for t in dict.fromkeys(p.blanketContracts):
+        if t in b_no or t in notoff:
+            H.excl("contratos", f"No emite {t} blanket" + (" (sí individual)" if t in offered else ""))
+        elif t not in b_ok:
+            H.falta("contratos", f"No se sabe si emite {t} blanket; confirmar")
+
+
+_DRIVER_LIMITS = (  # (campo prefilter, campo perfil, comparador, texto)
+    ("minAge", "youngestAge", lambda c, lim: c < lim, "Edad mínima {lim} (conductor más joven: {c})"),
+    ("maxAge", "oldestAge", lambda c, lim: c > lim, "Edad máxima {lim} (conductor mayor: {c})"),
+    ("minCdlYears", "minCdlYears", lambda c, lim: c < lim, "Mínimo {lim} años de CDL (tiene {c:g})"),
+    ("maxMinor36m", "maxMinorViolations36m", lambda c, lim: c > lim, "Máximo {lim} violaciones menores 36m (tiene {c})"),
+    ("maxMajor36m", "maxMajorViolations36m", lambda c, lim: c > lim, "Máximo {lim} violaciones mayores 36m (tiene {c})"),
+    ("maxAccidents36m", "maxAccidents36m", lambda c, lim: c > lim, "Máximo {lim} accidentes 36m (tiene {c})"),
+)
+
+
+def _disposicion(disp: str, has: bool | None, pct: float | None, max_pct, que: str, H: _H) -> None:
+    if disp in (None, "not_applicable", "accepted", "preferred"):
+        if has and max_pct is not None and pct is not None and pct > max_pct:
+            H.excl("conductores", f"Máximo {max_pct}% de {que} (tiene {pct:g}%)")
+        elif has and max_pct is not None and pct is None:
+            H.falta("conductores", f"Máximo {max_pct}% de {que}; confirmar porcentaje")
+        return
+    if has is None:
+        H.falta("conductores", f"{que}: {disp}; confirmar si hay")
+    elif has:
+        if disp in ("excluded", "suspended"):
+            H.excl("conductores", f"No acepta {que}")
+        elif disp == "accepted_without_coverage":
+            H.cbc("conductores", f"{que}: se agregan pero sin cobertura de claims")
+        else:
+            H.cbc("conductores", f"{que}: caso por caso")
+
+
+def _conductores(pf, p: PerfilRiesgo, H: _H) -> None:
+    d = pf.get("drivers") or {}
+    c = p.drivers
+    restr = [k for k, v in d.items() if v not in (None, False, "not_applicable")]
+    if c is None:
+        if restr:
+            H.falta("conductores", f"Restringe conductores ({_ls(restr)}); confirmar datos de conductores")
+        return
+    for pf_key, c_key, bad, txt in _DRIVER_LIMITS:
+        lim, val = d.get(pf_key), getattr(c, c_key)
+        if lim is None:
+            continue
+        if val is None:
+            H.falta("conductores", txt.split(" (")[0].format(lim=lim) + "; confirmar")
+        elif bad(val, lim):
+            H.excl("conductores", txt.format(lim=lim, c=val))
+    mx_has = c.mexicanLicense if c.mexicanLicense is not None else (
+        c.mexicanLicensePct > 0 if c.mexicanLicensePct is not None else None)
+    in_has = c.internationalLicense if c.internationalLicense is not None else (
+        c.internationalLicensePct > 0 if c.internationalLicensePct is not None else None)
+    _disposicion(d.get("mexican"), mx_has, c.mexicanLicensePct, d.get("maxMexicanPct"), "licencias mexicanas", H)
+    _disposicion(d.get("international"), in_has, c.internationalLicensePct, d.get("maxInternationalPct"),
+                 "licencias internacionales", H)
+    _disposicion(d.get("outOfStateLicense"), c.outOfStateLicense, None, None, "licencias de otro estado", H)
+    if d.get("ownerMustDrive"):
+        if c.ownerDrives is False:
+            H.excl("conductores", "El dueño debe manejar")
+        elif c.ownerDrives is None:
+            H.falta("conductores", "El dueño debe manejar; confirmar")
+    if c.ownerExcluded and d.get("ownerExcludable") in ("excluded", "case_by_case"):
+        _disposicion(d["ownerExcludable"], True, None, None, "excluir al dueño", H)
+
+
+# ---------------------------------------------------------------- evaluación
+
+def evaluar(market: dict[str, Any], perfil: PerfilRiesgo, carrier_licensed_states: list[str] | None = None,
+            today: date | None = None) -> Evaluacion:
+    pf = market.get("prefilter") or {}
+    today = today or date.today()
+    state_rules = [r for r in pf.get("stateRules") or [] if perfil.state in (r.get("states") or [])]
+    H = _H()
+    _estados(pf, perfil, carrier_licensed_states or [], H)
+    _geografia(pf, perfil, H)
+    _experiencia(pf, perfil, state_rules, H)
+    _tamano(pf, perfil, state_rules, H)
+    _radio(pf, perfil, H)
+    _lista(pf.get("operationTypes"), perfil.operationTypes, "operación", H)
+    _lista(pf.get("commodities"), perfil.commodities, "commodities", H)
+    _lista(pf.get("unitTypes"), perfil.unitTypes, "tipos de unidad", H)
+    _lista(pf.get("trailerTypes"), perfil.trailerTypes, "tipos de trailer", H)
+    _vehiculos(pf, perfil, today, H)
+    _perdidas(pf, perfil, H)
+    cubiertas, no = _coberturas(pf, perfil, H)
+    _contratos(pf, perfil, H)
+    _conductores(pf, perfil, H)
+
+    tipos = {h.tipo for h in H}
+    estado: Estado = "descartado" if "excluye" in tipos else "revisar" if "caso_por_caso" in tipos else "elegible"
+    notas = [r["note"] for r in state_rules if r.get("note")]
+    return Evaluacion(estado, list(H), cubiertas, no, notas)

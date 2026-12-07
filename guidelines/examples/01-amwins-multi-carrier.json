@@ -1,0 +1,232 @@
+{
+  "organizations": [
+    { "slug": "amwins", "name": "AmWINS Group, Inc", "type": "mga", "aliases": [], "admittedStatus": "unknown", "notes": ["Generalidades de la MGA en amwins_1 y amwins_2"] },
+    { "slug": "canal", "name": "Canal Insurance Company", "type": "carrier", "amBestRating": "A-", "admittedStatus": "unknown" },
+    { "slug": "nico", "name": "NICO", "type": "carrier", "amBestRating": "A++", "admittedStatus": "unknown" }
+  ],
+  "guidelineSets": [
+    {
+      "slug": "amwins-mga-general",
+      "scope": "mga_general",
+      "ownerOrg": "amwins",
+      "carrierOrg": null,
+      "displayName": "AmWINS — Generalidades de la MGA",
+      "accessStates": {
+        "states": { "mode": "all_except", "excluded": ["NJ", "NY", "MA"], "note": "Amwins no es mercado para NJ, NY, MA" },
+        "competitiveness": { "notCompetitive": ["TX", "CA", "FL"], "veryCompetitive": ["ND", "SD", "NE", "KS", "MO", "IL", "IN", "OH", "MI", "WI", "MN", "IA"] },
+        "geoRestrictions": [
+          { "level": "city", "state": "FL", "names": ["Miami (área)"], "rule": "excluded", "note": "FL o ciudades cerca de Miami: Dump Truck (Sand and Gravel) o local haul no aceptadas" }
+        ],
+        "raw": [
+          { "file": "amwins_1.png", "section": "Generalidades", "rawText": "-Amwins no es un mercado para New Jersey (NJ), New York (NY) y Massachusetts (MA), no ofrecen NTL en California (CA), New York (NY), Illinois (IL), New Jersey (NJ), Massachusetts (MA). en los otros estados sí, pero no Bobtail" },
+          { "file": "amwins_1.png", "section": "Generalidades", "rawText": "-Para cuentas en Florida (FL) o ciudades cerca de Miami operaciones Dump Truck (Sand and Gravel) o local haul no son aceptadas" }
+        ]
+      },
+      "coverages": {
+        "offered": { "mode": "allow_list", "accepted": ["AL", "APD", "GL", "UMBRELLA", "POLLUTION"] },
+        "limits": [ { "coverage": "AL", "limitMin": 300000, "note": "Límite mínimo de AL es de 300.000 pero dependerá de filing y estado" } ],
+        "raw": [ { "file": "amwins_1.png", "rawText": "-El minimum premium es de $15K, pueden hacer AL (Incluyendo pollution), APD, GL, Umbrella." } ]
+      },
+      "businessExperience": {
+        "stateRules": [ { "states": ["TX", "FL"], "note": "demostrar 7 años de experiencia para los drivers, especialmente owner, para ampliar mercados" } ],
+        "raw": [ { "file": "amwins_1.png", "rawText": "-Para cuentas de Texas y Florida, se deben demostrar 7 años de experiencia para los drivers, especialmente para el owner" } ]
+      },
+      "commodities": {
+        "list": { "mode": "exclude_list", "accepted": ["GENERAL_FREIGHT"], "note": "Solo mercado para Household Goods Intrastate" },
+        "raw": [ { "file": "amwins_1.png", "rawText": "-Aceptan General Freight", "section": "Generalidades" }, { "file": "amwins_1.png", "rawText": "-Solo tienen mercado para Household Goods Intrastate" } ]
+      },
+      "operationRadius": {
+        "stateRules": [ { "states": ["LA"], "note": "millas ilimitadas, no riesgos intrastate" } ],
+        "raw": [ { "file": "amwins_1.png", "rawText": "-En louisiana (LA), deben ser millas ilimitadas, no riesgos intrastate" } ]
+      },
+      "vehicles": {
+        "stateRules": [ { "states": ["MI"], "note": "No hay mercados para Pick Ups en Michigan" } ],
+        "raw": [ { "file": "amwins_1.png", "rawText": "-No hay mercados para Pick Ups en Michigan" } ]
+      },
+      "drivers": {
+        "stateRules": [ { "states": ["FL", "LA"], "note": "requieren operaciones interestatales y NO ALERTAS CAB" }, { "states": ["TX"], "note": "requerido que no muestre alertas en CAB" } ],
+        "raw": [ { "file": "amwins_1.png", "rawText": "-Florida (FL) y Louisiana (LA) requieren operaciones interestatales y NO ALERTAS CAB para ser consideradas." }, { "file": "amwins_1.png", "rawText": "-Texas (TX) es requerido que no muestre alertas en CAB." } ]
+      },
+      "pricing": { "minPremium": { "amount": 15000, "per": "policy" } },
+      "financing": { "dpUpfront": true, "notes": ["planes de pago disponibles según el mercado"] },
+      "submission": {
+        "applications": [ { "name": "App Supplemental New Ventures" }, { "name": "App Sup Monoline PD&MTC" }, { "name": "Additional Drivers form" }, { "name": "Additional Vehicles form" } ],
+        "documents": [ "Lista completa de vehículos y drivers incluyendo DOH y años de experiencia (para >2 unidades)", "Recuento histórico de unidades, kilometraje e ingresos de 3 años + proyecciones" ],
+        "raw": [ { "file": "amwins_2.png", "rawText": "-Recuento histórico de unidades, kilometraje e ingresos de 3 años, así como las proyecciones." } ]
+      },
+      "crossMarketRules": [
+        { "kind": "carrier_note", "target": "NICO", "rule": "NICO único carrier que acepta Cargo Vans; ya no ofrece buses; puede considerar 1 driver internacional si no es Owner y hay ~4-5 drivers; no enviar si Owner tiene licencia internacional", "disposition": "case_by_case" },
+        { "kind": "carrier_note", "target": "Great American", "rule": "MTC para auto hauler y Form H en MTC con Great American", "disposition": "accepted" }
+      ],
+      "others": { "notes": ["Waste Haulers: mercados Great Divide Ins Co y Nautilus Ins Co en todos los estados excepto DC, HI, MD, VA, NJ"], "raw": [ { "file": "amwins_1.png", "rawText": "-Tienen mercados (Great Divide Ins Co y Nautilus Ins Co) para Waste Haulers (Basura) en todos los estados, Excepto: Distrito de Columbia (DC), Hawai (HI), Maryland (MD), Virginia (VA) y New Jersey (NJ)" } ] },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "needsReview": true,
+      "reviewNotes": ["Formato de fecha 01/12/2025 ambiguo (DD/MM vs MM/DD)"]
+    },
+    {
+      "slug": "amwins-canal",
+      "scope": "carrier",
+      "ownerOrg": "amwins",
+      "carrierOrg": "canal",
+      "displayName": "AmWINS — Canal (A-)",
+      "accessStates": {
+        "states": { "mode": "all_except", "excluded": ["FL", "HI", "LA", "MA", "NV", "NY", "NJ"], "note": "slide escribe 'Arkansas (AK)' (typo AK/AR) -> pendiente" },
+        "raw": [ { "file": "amwins_5.png", "rawText": "Estados: En todos los Estados, Excepto: Arkansas (AK), Florida (FL), Hawai (HI), Luisiana (LA), Massachusetts (MA), Nevada (NV), New York (NY), New Jersey (NJ)", "needsReview": true, "ambiguityNote": "'Arkansas (AK)': AK es Alaska; Arkansas es AR. Pendiente confirmar si excluye AR o AK." } ]
+      },
+      "coverages": { "offered": { "mode": "allow_list", "accepted": ["AL", "APD", "MTC"] } },
+      "additionalContracts": { "items": [ { "type": "PRIMARY_NON_CONTRIBUTORY", "disposition": "accepted", "issuance": "unknown", "raw": [ { "file": "amwins_5.png", "rawText": "Coberturas: AL - APD - MTC - Primary Non-Contributory" } ] } ] },
+      "businessExperience": {
+        "yearsInBusiness": { "min": 0, "unit": "years" },
+        "newBusiness": "accepted",
+        "newBusinessConditions": [ "New ventures deben viajar más de 500 millas", "Owner debe ser Driver (no auto haulers o dumping)", "Solo Tractor Trailer para New Venture", "registro de la unidad o bill of sale" ],
+        "tiers": [
+          { "when": { "yearsInBusinessMin": 0, "yearsInBusinessMax": 1, "note": "clientes de 1 año" }, "then": { "unitsMax": 2, "minModelYear": 2001, "appliesPreviousRules": true, "note": "owner=driver principal; owner y cada driver 2 años CDL; owner sin accidentes/major y <=1 minor; units=drivers; Long Haul; IFTAS; USDOT; 2 alertas declinan; licencia estado base; owner excluido -> driver=espos@ + Passenger Policy >=$100K" }, "overridesPrevious": false },
+          { "when": { "yearsInBusinessMin": 2, "note": "Negocio con 2 años: nada de lo anterior aplica" }, "then": { "minModelYear": 2001, "appliesPreviousRules": false, "note": "auto haulers solo >=2 años con preguntas; >2 años drivers fuera del estado base CBC con explicación" }, "overridesPrevious": true }
+        ],
+        "raw": [ { "file": "amwins_6.png", "rawText": "Negocio con 2 años de operación, nada de lo anterior aplica." }, { "file": "amwins_5.png", "rawText": "-New ventures deben viajar más de 500 Millas, para negocios con más de 2 años, podrán considerar intrastate operations. Owner debe ser Driver (no auto haulers o dumping)" } ]
+      },
+      "commodities": {
+        "list": { "mode": "exclude_list", "accepted": ["SAND_GRAVEL", "STONE", "READY_MIX", "FRAC_SAND", "HAY", "TIMBER_LOGS", "PULPWOOD", "AGGREGATES"], "excluded": ["GARBAGE_REFUSE", "DEBRIS", "HAZMAT", "HOUSEHOLD_GOODS", "MOBILE_HOMES", "LIVESTOCK", "AUTOS_NEW", "AUTOS_USED", "AUTOS_SCRAP"], "caseByCase": ["MOBILE_HOMES"], "note": "arena/grava/piedras >=2 años, no landfill/canteras/scrap-metal/carbón; mobile homes WI CBC >=2 años" },
+        "raw": [ { "file": "amwins_6.png", "section": "Riesgos no admisibles/prohibidos", "rawText": "-Transportistas de automóviles - nuevos, usados y/o chatarra.-Transportistas de escombros y basura -Operaciones de HotShot (incluidas las Pick up trucks). -Transportistas de materiales peligrosos -Transportistas de enseres domésticos y casas móviles -Transportistas de ganado - Unidades Box Truck", "needsReview": true, "ambiguityNote": "Contradice amwins_5 (hotshot ACC con 2 años; desguace/remolque ACC). Conservar ambos." } ]
+      },
+      "operationRadius": {
+        "miles": { "min": 500, "unit": "miles", "note": "new ventures >500; dumps slide7 dice máx 300 (contradicción)" },
+        "unlimitedAllowed": false,
+        "haulTypes": { "mode": "allow_list", "accepted": ["LONG_HAUL", "LOCAL", "INTERMEDIATE"] },
+        "raw": [ { "file": "amwins_7.png", "section": "Para Dumps", "rawText": "-Máximo 300 millas.", "needsReview": true, "ambiguityNote": "Misma sección dice 'más de 500 millas de radio'. Pendiente." } ]
+      },
+      "vehicles": {
+        "acceptedUnitTypes": { "mode": "exclude_list", "excluded": ["BOX_TRUCK", "PICKUP", "HOTSHOT_RIG"], "caseByCase": ["DUALLY"], "note": "pickups dually fifth-wheel ACC >=3 años (slide7); prohibidos en slide6 -> needsReview" },
+        "acceptedTrailerTypes": { "mode": "all", "note": "slides no detallan tipos de trailer; new venture solo tractor-trailer" },
+        "age": { "max": 17, "unit": "years", "note": "Dump unidades <=17 años" },
+        "minModelYear": 2001,
+        "unitsMustEqualDrivers": true,
+        "raw": [ { "file": "amwins_7.png", "section": "Para Pickups", "rawText": "-Deben ser \"Dually Type Trucks\" con 4 llantas atrás y que tengan \"Fifth Wheel Hitch\"... No son permitidos con \"Bumper Pulls\"... -Deben ser por modelo 2010 o más nuevo y pesar mínimo una tonelada." } ]
+      },
+      "drivers": {
+        "minCdlYears": 2,
+        "mexicanDrivers": "excluded",
+        "baseStateLicenseRequired": true,
+        "ownerMustBeDriver": true,
+        "ownerExcludable": "case_by_case",
+        "ownerExclusionConditions": [ "si owner excluido, quien maneja debe ser su espos@ y Canal requerirá Passenger Policy >=$100K" ],
+        "maxAlerts": 1,
+        "raw": [ { "file": "amwins_5.png", "rawText": "-Canal no toma Mexican Drivers" }, { "file": "amwins_6.png", "rawText": "-Dos alertas declinan." } ]
+      },
+      "operationTypes": { "list": { "mode": "exclude_list", "excluded": ["PUBLIC_AUTO", "OILFIELD", "AUTO_HAULER", "DUMP"], "accepted": ["TOWING", "REPOSSESSION", "OVERSIZE_OVERWEIGHT"], "note": "Dump ACC con 2 años + seguro propio; auto hauler >=2 años" } },
+      "bor": {
+        "allowed": "accepted",
+        "leadTimeBusinessDays": 5,
+        "letterRequirements": [ "letterhead del asegurado", "identificar coberturas y números de póliza", "firmante autorizado", "nombrar agencia y MGA", "dirigida a Canal Insurance Co.", "submission completa" ],
+        "midTermAllowed": false,
+        "counterBorBlocksResend": true,
+        "raw": [ { "file": "amwins_5.png", "rawText": "-Para los BOR se debe enviar una carta que incluya la fecha con 5 días hábiles de anticipación con el letterhead del asegurado... Si el otro agente envía un contra BOR, no se podrá enviar otro de nuevo." } ]
+      },
+      "others": { "notes": ["Programa Test Drive disponible para New Ventures en su primer o segundo año (mileage-based Liability, DP direct bill)"], "raw": [ { "file": "amwins_5.png", "rawText": "-Programa Test Drive disponible para New Ventures en su primer o segundo año." } ] },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "needsReview": true,
+      "reviewNotes": ["hotshot/pickups acc vs exc entre slides 5/6/7", "radio dumps >500 vs <=300", "Arkansas (AK) typo"]
+    },
+    {
+      "slug": "amwins-nico",
+      "scope": "carrier",
+      "ownerOrg": "amwins",
+      "carrierOrg": "nico",
+      "displayName": "AmWINS — NICO (A++)",
+      "accessStates": {
+        "states": { "mode": "all_licensed", "excluded": ["MI", "NY", "MA", "NJ", "WA"], "note": "slide8 excluye WA; slide9 excluye LA en su lugar -> needsReview" },
+        "raw": [ { "file": "amwins_8.png", "rawText": "Estados: Todos los estados donde tenemos licencia a Excepción de: Michigan (MI), New York (NY), Massachusetts (MA), New Jersey (NJ), Washington (WA)", "needsReview": true, "ambiguityNote": "amwins_9 lista LA en vez de WA. Pendiente." }, { "file": "amwins_9.png", "rawText": "Estados: Todos los estados donde tenemos licencia a Excepción de: Luisiana (LA), Michigan (MI), New York (NY), Massachusetts (MA), New Jersey (NJ)", "needsReview": true } ]
+      },
+      "coverages": { "offered": { "mode": "allow_list", "accepted": ["AL", "APD", "MTC", "DRIVE_AWAY"] } },
+      "businessExperience": { "newBusiness": "accepted", "newBusinessConditions": [ "owner listado como conductor para 1er y 2do año", "owner puede ser excluido sólo si no tiene CDL o está deshabilitado" ] },
+      "commodities": {
+        "list": { "mode": "exclude_list", "accepted": ["GARBAGE_REFUSE", "SAND_GRAVEL", "RECYCLE_METAL", "DIESEL", "AUTOS_NEW", "AUTOS_USED", "RV_TRAVEL_TRAILER", "MOBILE_HOMES"], "excluded": ["HOUSEHOLD_GOODS"], "note": "EXC Landfill Exposure; household movers con filings federales declinados; RVs/Travel Trailers solo NICO" },
+        "raw": [ { "file": "amwins_9.png", "rawText": "-No asegura ningún riesgo con Landfill Exposure." }, { "file": "amwins_8.png", "rawText": "-Aceptan que el cliente transporte RVs (vehículo recreativo) y Travel Trailers pero solo aplican para NICO." } ]
+      },
+      "drivers": {
+        "age": { "min": 21, "max": 79, "unit": "years", "note": "rechaza owners sin experiencia y <21; hasta 79 CBC costoso" },
+        "mexicanDrivers": "case_by_case",
+        "maxMexicanPct": 50,
+        "outOfStateLicense": "case_by_case",
+        "outOfStateSwitchDays": 30,
+        "ownerMustBeDriver": true,
+        "raw": [ { "file": "amwins_8.png", "rawText": "-Pueden considerar drivers Mexicanos, tiene sobrecargo alto, es revisando caso por caso y no pueden ser mayores al 50% de los drivers" }, { "file": "amwins_8.png", "rawText": "-Rechaza Dueños de negocio sin experiencia y con menos de 21 años." } ]
+      },
+      "operationTypes": { "list": { "mode": "exclude_list", "accepted": ["PUBLIC_AUTO", "APP_BASED", "TOWING", "AUTO_HAULER", "MIXERS", "DUMP"], "note": "cuentas de cualquier tamaño incl. public auto; Uber/Lyft/DoorDash/Uber Eats" } },
+      "bor": { "allowed": "accepted", "letterRequirements": [ "carta firmada con el membrete del asegurado" ] },
+      "financing": { "faDownPaymentPct": 15 },
+      "crossMarketRules": [ { "kind": "conflict_quote", "target": "BHHC (Berkshire)", "rule": "Si NICO es la única opción y hay quote formal de BHHC o ya asegurado con ellos, NICO no cotiza", "disposition": "excluded" }, { "kind": "conflict_quote", "target": "Redwood Fire", "rule": "No pueden cotizar un negocio que esté con Redwood Fire", "disposition": "excluded" } ],
+      "service": { "responseTime": "3-5 días" },
+      "pricing": { "estimates": [ "nuevo negocio arena y grava ciudades principales: 500,000 Liability $20,000 Tractor", "arena y grava dump con experiencia: 500,000 Liability $11k-$12k", "arena y grava empieza en 20K" ] },
+      "submission": { "applications": [ { "name": "App Fino" }, { "name": "App para Drive Away" }, { "name": "NICO - Tow Truck supp" } ], "documents": [ "Mínimo 3 años de Loss Runs", "fotos de la unidad (towing)", "confirmar tipo de grúa y % repos" ] },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "needsReview": true,
+      "reviewNotes": ["estados excluidos WA (s8) vs LA (s9)"]
+    }
+  ],
+  "markets": [
+    {
+      "slug": "amwins-canal",
+      "displayName": "Canal vía AmWINS",
+      "mga": "amwins",
+      "carrier": "canal",
+      "isDirect": false,
+      "guidelineSets": ["amwins-mga-general", "amwins-canal"],
+      "mgaGeneralSet": "amwins-mga-general",
+      "amBestRating": "A-",
+      "prefilter": {
+        "statesMode": "all_except",
+        "states": [],
+        "postalCode": { "excluded": [], "only": [] },
+        "yearsInBusiness": { "min": 0, "newBusiness": "accepted", "noLapse": false },
+        "units": { "min": 1, "max": 2, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": 500, "maxMiles": null, "longHaulAllowed": true, "localAllowed": true, "intermediateAllowed": true, "intrastateAllowed": false },
+        "commodities": { "allowAny": false, "accepted": ["SAND_GRAVEL", "AGGREGATES", "HAY", "TIMBER_LOGS", "PULPWOOD", "READY_MIX", "FRAC_SAND"], "excluded": ["GARBAGE_REFUSE", "DEBRIS", "HAZMAT", "HOUSEHOLD_GOODS", "LIVESTOCK", "AUTOS_NEW", "AUTOS_USED", "AUTOS_SCRAP"], "caseByCase": ["MOBILE_HOMES"] },
+        "operationTypes": { "allowAny": false, "accepted": ["TOWING", "REPOSSESSION", "OVERSIZE_OVERWEIGHT", "LONG_HAUL", "LOCAL", "INTERMEDIATE"], "excluded": ["PUBLIC_AUTO", "OILFIELD"], "caseByCase": ["AUTO_HAULER", "DUMP", "HOTSHOT"] },
+        "unitTypes": { "allowAny": false, "accepted": ["TRACTOR", "DUALLY"], "excluded": ["BOX_TRUCK", "PICKUP", "HOTSHOT_RIG"], "caseByCase": [] },
+        "trailerTypes": { "allowAny": true, "accepted": ["TRAILER"], "excluded": [], "caseByCase": [] },
+        "vehicleAge": { "maxYears": 17, "minModelYear": 2001 },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["AL", "APD", "MTC"], "notOffered": [], "monolineAllowed": null },
+        "additionalContracts": { "offered": ["PRIMARY_NON_CONTRIBUTORY"], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": 2, "baseStateLicenseRequired": true, "mexican": "excluded", "international": "excluded", "outOfStateLicense": "case_by_case", "ownerMustDrive": true, "ownerExcludable": "case_by_case", "maxAlerts": 1 },
+        "stateRules": [ { "states": ["WI"], "note": "mobile homes CBC >=2 años" } ],
+        "reviewFlags": ["commodities.caseByCase", "operationTypes.caseByCase", "drivers.outOfStateLicense", "radius_dumps_conflict", "lossHistory.dumps_lossRatio33"]
+      },
+      "status": "active",
+      "needsReview": true,
+      "reviewNotes": ["pf.units.max=2 refleja tier de 1 año; se relaja a >=2 años vía stateRules/tiers (segunda pasada)"]
+    },
+    {
+      "slug": "amwins-nico",
+      "displayName": "NICO vía AmWINS",
+      "mga": "amwins",
+      "carrier": "nico",
+      "isDirect": false,
+      "guidelineSets": ["amwins-mga-general", "amwins-nico"],
+      "mgaGeneralSet": "amwins-mga-general",
+      "amBestRating": "A++",
+      "responseTime": "3-5 días",
+      "prefilter": {
+        "statesMode": "all_licensed",
+        "states": [],
+        "yearsInBusiness": { "min": 0, "newBusiness": "accepted" },
+        "units": { "min": 1, "max": null },
+        "operationRadius": { "unlimitedAllowed": true },
+        "commodities": { "allowAny": true, "accepted": [], "excluded": ["HOUSEHOLD_GOODS"], "caseByCase": ["SAND_GRAVEL", "GARBAGE_REFUSE"] },
+        "operationTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": ["TOWING", "AUTO_HAULER"] },
+        "unitTypes": { "allowAny": true, "accepted": ["CARGO_VAN"], "excluded": [], "caseByCase": [] },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [] },
+        "coverages": { "offered": ["AL", "APD", "MTC", "DRIVE_AWAY"], "notOffered": [], "monolineAllowed": null },
+        "additionalContracts": { "offered": [], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": 21, "maxAge": 79, "minCdlYears": null, "mexican": "case_by_case", "maxMexicanPct": 50, "international": "case_by_case", "outOfStateLicense": "case_by_case", "ownerMustDrive": true, "ownerExcludable": "case_by_case" },
+        "reviewFlags": ["drivers.mexican", "drivers.outOfStateLicense", "crossMarket.BHHC", "crossMarket.RedwoodFire", "states_WA_vs_LA"]
+      },
+      "status": "active",
+      "needsReview": true
+    }
+  ]
+}
