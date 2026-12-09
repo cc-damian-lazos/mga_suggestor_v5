@@ -1,0 +1,61 @@
+{
+  "organizations": [
+    {
+      "slug": "agencia",
+      "name": "Nuestra agencia",
+      "type": "internal_team",
+      "licensedStates": [
+        "NM",
+        "TX",
+        "CA",
+        "AZ",
+        "NV",
+        "FL",
+        "CO",
+        "CT",
+        "IL",
+        "ID",
+        "GA",
+        "OK",
+        "OR",
+        "NC",
+        "AL",
+        "AR",
+        "DE",
+        "IN",
+        "KS",
+        "LA",
+        "MD",
+        "KY",
+        "IA",
+        "PA",
+        "ME",
+        "MI",
+        "MN",
+        "MS",
+        "MT",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "UT",
+        "VA",
+        "VT",
+        "WV",
+        "WY",
+        "WA",
+        "WI",
+        "OH",
+        "MO",
+        "MA"
+      ],
+      "notes": [
+        "Estados donde la agencia puede vender (entregados por el usuario, 2026-12-09). Los markets que dicen 'donde tenemos licencia' operan en estos estados."
+      ]
+    }
+  ]
+}

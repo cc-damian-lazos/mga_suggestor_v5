@@ -13,6 +13,20 @@ PRECEDENCIA = ("Los sets van de lo general a lo específico (MGA general → car
                "condiciones por estado o paquete se agregan a la regla general, no la contradicen.")
 
 
+CONSULTAR_QC = ("Si un guideline resulta confuso o contradictorio, o no hay certeza de que el filtro sea "
+                "correcto, sugiere al vendedor comparar contra la lista de Guidelines o consultar con un "
+                "asesor del departamento de QC.")
+
+
+AVISO_ALTERNATIVOS = ("Hay {n} markets alternativos que quizá puedan cotizar este riesgo, pero sus guidelines "
+                      "no especifican algo que podría descartarlo. Conviene leer los guidelines y evaluar "
+                      "manualmente, o consultar con un Analista del departamento de QC.")
+
+
+FUERA_DE_LICENCIA = ("La agencia no tiene licencia para vender en {state}: no se puede cotizar este riesgo "
+                     "con ningún market.")
+
+
 _NO_INFO = (None, "", "not_applicable", "unknown")
 
 
@@ -50,18 +64,35 @@ def _ident(cat: Catalog, m: dict) -> dict[str, Any]:
 # ---------------------------------------------------------------- buscar_mercados
 
 def buscar_mercados(cat: Catalog, perfil: PerfilRiesgo, incluir_descartados: bool = True,
-                    today: date | None = None) -> dict[str, Any]:
-    grupos: dict[str, list] = {"elegible": [], "revisar": [], "descartado": []}
+                    today: date | None = None, incluir_alternativos: bool = False) -> dict[str, Any]:
+    grupos: dict[str, list] = {"elegible": [], "revisar": [], "alternativo": [], "descartado": []}
+    agencia = cat.agency_states()
+    if agencia and perfil.state not in agencia:
+        return {
+            "perfilUsado": perfil.model_dump(exclude_none=True, exclude_defaults=True) | {"state": perfil.state},
+            "faltantesCriticos": perfil.missing_critical(),
+            "fueraDeLicencia": FUERA_DE_LICENCIA.format(state=perfil.state),
+            "resumen": {k: 0 for k in grupos},
+            "elegibles": [], "revisar": [], "alternativos": {"cantidad": 0}, "descartados": [],
+        }
     for m in cat.markets:
         if m.get("status", "active") != "active":
             continue
         carrier = cat.orgs.get(m.get("carrier")) or {}
-        ev = evaluar(m, perfil, carrier.get("licensedStates"), today)
+        ev = evaluar(m, perfil, carrier.get("licensedStates") or agencia, today)
         if ev.estado == "descartado":
             grupos["descartado"].append({"market": m["slug"], "nombre": m.get("displayName"),
                                          "motivos": ev.de("excluye")})
             continue
         pf = m.get("prefilter") or {}
+        if ev.estado == "alternativo":
+            grupos["alternativo"].append({
+                **_ident(cat, m),
+                "noEspecificado": ev.de("sin_especificar") or ["[coberturas] No hay coberturas documentadas"],
+                "casoPorCaso": ev.de("caso_por_caso"),
+                "guidelineSets": [cat.plain(i) for i in m.get("guidelineSets", [])],
+            })
+            continue
         grupos[ev.estado].append({
             **_ident(cat, m),
             "amBestRating": m.get("amBestRating"),
@@ -80,17 +111,30 @@ def buscar_mercados(cat: Catalog, perfil: PerfilRiesgo, incluir_descartados: boo
     grupos["revisar"].sort(key=order)
 
     faltantes = perfil.missing_critical()
+    alternativos: dict[str, Any] = {"cantidad": len(grupos["alternativo"])}
+    if grupos["alternativo"]:
+        alternativos["aviso"] = AVISO_ALTERNATIVOS.format(n=len(grupos["alternativo"]))
+        if incluir_alternativos:
+            alternativos["markets"] = sorted(grupos["alternativo"],
+                                             key=lambda c: (len(c["noEspecificado"]), c["market"]))
+    con_dudas = any(c["casoPorCaso"] or c["datosEnRevision"] for c in grupos["elegible"] + grupos["revisar"])
     out: dict[str, Any] = {
         "perfilUsado": perfil.model_dump(exclude_none=True, exclude_defaults=True) | {"state": perfil.state},
         "faltantesCriticos": faltantes,
         "resumen": {k: len(v) for k, v in grupos.items()},
         "elegibles": grupos["elegible"],
         "revisar": grupos["revisar"],
+        "alternativos": alternativos,
         "comoLeer": ("Prefiltro determinista sobre markets.prefilter. 'elegibles' no chocan con ninguna regla "
-                     "conocida (pueden tener 'faltaConfirmar'); 'revisar' tienen reglas caso por caso o "
-                     "condicionales; 'descartados' chocan con una regla clara usando datos que dio el "
-                     "vendedor. Antes de recomendar, confirma con obtener_guidelines y cita el texto (raw)."),
+                     "conocida (pueden tener 'faltaConfirmar'); 'revisar' se pueden cotizar sujetos a una "
+                     "condición o al underwriter; 'alternativos' son markets cuyos guidelines no especifican "
+                     "algo que podría descartar al cliente: NO son opciones, di cuántos hay y lista sus "
+                     "nombres solo si el vendedor lo pide (incluir_alternativos=true); 'descartados' chocan "
+                     "con una regla clara. Antes de recomendar, confirma con obtener_guidelines y cita el "
+                     "texto (raw)."),
     }
+    if con_dudas:
+        out["siHayDudas"] = CONSULTAR_QC
     if faltantes:
         out["advertencia"] = ("Faltan datos críticos: " + "; ".join(faltantes) +
                               ". Sin ellos casi nada se puede descartar; pídelos al vendedor.")
@@ -165,10 +209,13 @@ def listar_mercados(cat: Catalog, mga: str | None = None, carrier: str | None = 
         if mga_id and m.get("mga") != mga_id or carrier_id and m.get("carrier") != carrier_id:
             continue
         pf = m.get("prefilter") or {}
-        if estado and pf.get("statesMode") != "all_licensed" and estado not in (pf.get("states") or []):
+        excluidos = pf.get("excludedStates") or []
+        if estado and (estado in excluidos or
+                       pf.get("statesMode") != "all_licensed" and estado not in (pf.get("states") or [])):
             continue
         out.append({**_ident(cat, m), "estatus": m.get("status"),
-                    "estados": "donde el carrier tiene licencia" if pf.get("statesMode") == "all_licensed"
+                    "estados": "donde la agencia tiene licencia" + (f" (excepto {', '.join(excluidos)})" if excluidos else "")
+                    if pf.get("statesMode") == "all_licensed"
                     else pf.get("states") or []})
     return {"total": len(out), "markets": out}
 

@@ -38,6 +38,24 @@ Flujo obligatorio:
    consultar_endosos) y cita el texto original (raw) cuando afirmes una regla. 'casoPorCaso' significa
    que el underwriter decide: dilo así, no lo conviertas en un sí o un no.
 5. Si los guidelines no mencionan algo, di que no está documentado; no lo supongas.
+6. Si un guideline resulta confuso o contradictorio, o no estás muy seguro de haber filtrado bien,
+   sugiere comparar contra la lista de Guidelines o consultar con un asesor del departamento de QC.
+7. Las reglas generales de una MGA pueden cambiar si, y solo si, los guidelines de un appointment
+   específico (carrier o programa) lo indican. Si un raw trae una aclaración de la agencia
+   (ambiguityNote), manda la aclaración.
+8. Después de buscar_mercados, responde SIEMPRE con estas cuatro partes, en este orden:
+   a) Resumen de la información del cliente que dio el vendedor.
+   b) Lista concreta de las compañías con las que SÍ puede cotizar ('elegibles' y 'revisar'),
+      indicando en las de 'revisar' la condición que debe cumplirse, y lo que falte confirmar.
+   c) Tu recomendación de con quién cotizar primero y por qué: primero las que cubren todas las
+      coberturas pedidas y tienen menos condiciones pendientes. Todavía no hay precios promedio en la
+      base: dilo, y no inventes ni estimes precios.
+   d) Cuántos mercados alternativos hay ('alternativos.cantidad'): quizá puedan cotizar el riesgo, pero
+      sus guidelines no especifican algo que podría descartarlo; conviene leerlos y evaluar manualmente
+      o consultar con un Analista del departamento de QC. NO des sus nombres: solo si el vendedor pide
+      la lista, vuelve a llamar con incluirAlternativos=true.
+9. La agencia solo vende en sus estados con licencia. Si la respuesta trae 'fueraDeLicencia', dilo y no
+   listes ningún market.
 """
 
 RO = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
@@ -80,14 +98,18 @@ def build_server(catalog: Callable[[], Catalog]) -> MCPServer:
     def buscar_mercados(
         perfil: PerfilRiesgo,
         incluirDescartados: Annotated[bool, Field(description="Incluir la lista de descartados con su motivo")] = True,
+        incluirAlternativos: Annotated[bool, Field(
+            description="Dar los nombres de los markets alternativos. Solo si el vendedor pide la lista")] = False,
     ) -> dict[str, Any]:
         """Busca qué markets pueden tomar al cliente, usando el prefiltro de cada market.
 
-        Devuelve 'elegibles' (no chocan con ninguna regla conocida), 'revisar' (hay reglas caso por
-        caso o condicionales) y 'descartados' (chocan con una regla clara), cada uno con sus razones.
+        Devuelve 'elegibles' (no chocan con ninguna regla conocida) y 'revisar' (se pueden cotizar sujetos
+        a una condición o al underwriter): esas son las opciones. 'alternativos' son los markets cuyos
+        guidelines no especifican algo que podría descartar al cliente: por defecto solo viene la
+        cantidad. 'descartados' chocan con una regla clara.
         Llama a esta tool SOLO después de que el vendedor confirme el resumen del perfil.
         """
-        return run(tools.buscar_mercados, perfil, incluirDescartados)
+        return run(tools.buscar_mercados, perfil, incluirDescartados, incluir_alternativos=incluirAlternativos)
 
     @mcp.tool(annotations=RO)
     def obtener_guidelines(

@@ -1,0 +1,1411 @@
+{
+  "organizations": [
+    {
+      "slug": "progressive",
+      "name": "Progressive",
+      "type": "carrier",
+      "aliases": [],
+      "amBestRating": "A+ (Superior)",
+      "admittedStatus": "admitted",
+      "licensedStates": [],
+      "agencyCodes": [
+        { "code": "24673", "note": "Agency Code impreso en los slides (Código GMI-G-01, Versión 02, Fecha de actualización 01/12/2025)" }
+      ],
+      "contacts": [
+        { "phone": "877-776-2436", "note": "COIs con información de Blanket Waiver o Additional Insured (los generados en FAO no la incluyen)" },
+        { "name": "CAIP", "phone": "8007775304", "note": "Solicitudes de Loss Runs para pólizas con prefijo CP. Fax 8882406630" }
+      ],
+      "notes": [
+        "Carrier directo. Rating AmBest A+ (Superior) impreso en los slides.",
+        "Slides fuente: progressive_1.png .. progressive_7.png (Código GMI-G-01, Versión 02, Fecha de actualización 01/12/2025)."
+      ],
+      "active": true
+    }
+  ],
+  "guidelineSets": [
+    {
+      "slug": "progressive-direct",
+      "scope": "carrier",
+      "ownerOrg": "progressive",
+      "carrierOrg": "progressive",
+      "displayName": "Progressive (A+ Superior) — directo",
+      "accessStates": {
+        "notes": [
+          "34 estados listados explícitamente en el slide 1.",
+          "NM: restricción de límite de Auto Liability para negocios Individuales o Sole Proprietorship según número de unidades (ver coverages.limitTiers); las corporaciones no tienen esta restricción.",
+          "Se necesita prueba de garaging si la dirección de parqueo está a más de 15 millas de la dirección de mailing.",
+          "MO aparece en la lista de estados que aceptan licencia mexicana (slide 6) pero NO está en la lista de accessStates (slide 1) — pendiente de confirmación."
+        ],
+        "raw": [
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Estados",
+            "rawText": "Estados: Texas (TX), Florida (FL), Arizona (AZ), New Mexico (NM), Nevada (NV), Colorado (CO), Georgia (GA), North Carolina (NC), Oklahoma (OK), Illinois (IL), Arkansas (AR), Delaware (DE), Idaho (ID), Maine (ME), Minnesota (MN), Mississippi (MS), Montana (MT), North Dakota (ND), Nebraska (NE), New Hampshire (NH), Rhode Island (RI), South Carolina (SC), Tennessee (TN), Utah (UT), Virginia (VA), West Virginia (WV), Wyoming (WY), Vermont (VT), Alabama (AL), New Jersey (NJ), Kansas (KS), Maryland (MD), Pennsylvania (PA), Kentucky (KY).",
+            "needsReview": false
+          }
+        ],
+        "states": {
+          "mode": "listed",
+          "states": ["TX", "FL", "AZ", "NM", "NV", "CO", "GA", "NC", "OK", "IL", "AR", "DE", "ID", "ME", "MN", "MS", "MT", "ND", "NE", "NH", "RI", "SC", "TN", "UT", "VA", "WV", "WY", "VT", "AL", "NJ", "KS", "MD", "PA", "KY"],
+          "excluded": [],
+          "note": "Lista concreta de 34 estados del slide 1."
+        },
+        "stateRules": [
+          {
+            "states": ["NM"],
+            "note": "Restricción de límite de Auto Liability para Individual/Sole Proprietorship según número de unidades (tabla en coverages.limitTiers). Las corporaciones no tienen esta restricción.",
+            "raw": [
+              {
+                "file": "progressive_4.png",
+                "slide": 4,
+                "section": "Generalidades — Nuevo México",
+                "rawText": "-En Nuevo México los negocios que sean Individuales o Sole Proprietorship tienen restricción de limite de Auto Liability de acuerdo al número de unidades que tengan (Las corporaciones no tienen esta restricción). Estas restricciones son:",
+                "needsReview": false
+              }
+            ]
+          }
+        ],
+        "geoRestrictions": [
+          {
+            "level": "state",
+            "rule": "garaging_distance",
+            "maxDistanceMiles": 15,
+            "note": "Se necesita prueba de garaging si la dirección de parqueo es más lejos de 15 millas de la dirección de mailing (aplica en todos los estados de acceso).",
+            "raw": [
+              {
+                "file": "progressive_2.png",
+                "slide": 2,
+                "section": "Generalidades",
+                "rawText": "-Se necesita prueba de garaging si la dirección de parqueo es más lejos de 15 millas de la dirección de mailing.",
+                "needsReview": false
+              }
+            ]
+          }
+        ],
+        "competitiveness": { "notCompetitive": [], "veryCompetitive": [] }
+      },
+      "coverages": {
+        "notes": [
+          "Coberturas ofrecidas: AL, APD, MTC, NTL, TI, GL.",
+          "EXC Monoline Trailer Interchange: no es posible cotizarlo.",
+          "MTC para Household Movers (mudanzas): disposition accepted_without_coverage — el sistema permite agregarlo pero no va a ser cubierto en caso de un Claim y al momento de que la póliza sea revisada, esta cobertura será removida.",
+          "EXC cobertura de GL para negocios que hacen instalaciones.",
+          "Personal Auto: es mandatorio tener cobertura de Liability; no se podrán activar si no tienen esta cobertura incluida.",
+          "No se pueden vender 2 pólizas diferentes para un mismo cliente (no NTL separado de una Liability).",
+          "Trailer Interchange (endoso): límite máximo $80,000.00 con deducible $2,000.00. Para vender TI no es necesario enviar soporte del contrato del TI con el broker, pero para adquirir dicha cobertura es necesaria una llamada donde se le explica al cliente que este debe proveerse en caso de un claim.",
+          "Non Trucking Liability (NTL): cubre al cliente cuando usa su vehículo únicamente para uso personal, no del negocio. No cubre cuando el cliente esté cargando ningún tipo de carga (pagado el transporte o no), ni ninguna actividad que implique beneficio del negocio, incluyendo el tanqueo o el transporte de la unidad sola (sin el trailer) cuando estén bajo dispatch (en pro de obtener una carga o de regresar de llevarla). Sólo disponible para tractors, straight trucks, vans y pickups con fifth-wheel hitch (hotshotters), y para refrigerated trucks, flatbeds, dump trucks y stake trucks > 16,000 lbs GVW.",
+          "Auto haulers que salen del estado: mínimo $1 millón de límite de liability (exigencia del FMCSA).",
+          "Rental Reimbursement y Downtime Rental se pueden agregar por endorsement en el PhD.",
+          "Heavy Truck Roadside Assistance se puede agregar con PhD o sin, en AL, AR, CO, CT, GA, MD, NC, NJ, OH, OK, OR, PA, TN, TX."
+        ],
+        "raw": [
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Coberturas",
+            "rawText": "Coberturas: AL - APD - MTC - NTL - TI - GL",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Inaceptable",
+            "rawText": "-No es posible cotizar Monoline Trailer Interchange",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Inaceptable",
+            "rawText": "-No asegura MTC para Household Movers (mudanzas), aunque el sistema permite agregarlo, no va a ser cubierto en caso de un Claim y al momento de que la poliza sea revisada, esta cobertura será removida.",
+            "needsReview": false,
+            "ambiguityNote": "El sistema lo permite agregar pero no cubre en claim y se remueve al revisar la póliza: disposition accepted_without_coverage, no accepted pleno."
+          },
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Inaceptable",
+            "rawText": "-Cobertura de GL para negocios que hacen instalaciones.",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Inaceptable",
+            "rawText": "-En pólizas de Personal Auto, es mandatorio que tengan cobertura de Liability, no se podrán activar si no tienen esta cobertura incluida.",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Inaceptable",
+            "rawText": "-No se pueden vender 2 pólizas diferentes para un mismo cliente (no NTL separado de una Liability).",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_2.png",
+            "slide": 2,
+            "section": "Generalidades",
+            "rawText": "-Para vender trailer interchange, no es necesario enviar soporte del contrato del TI con el broker, pero para adquirir dicha coberturas, es necesaria una llamada donde se le explica al cliente que este debe proveerse en caso de un claim.",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_7.png",
+            "slide": 7,
+            "section": "Proceso de Endorsements y AORs (cambios de agente)",
+            "rawText": "-Endosos para Trailer interchange: El límite máximo para la cobertura de trailer interchange es de $80,000.00  con Ded  $2,000.00",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_4.png",
+            "slide": 4,
+            "section": "Non Trucking liability",
+            "rawText": "Non Trucking liability: Cubre al cliente cuando este usando su vehículo únicamente para uso personal, no del negocio. No cubrirá cuando el cliente esté cargando ningún tipo de carga ya sea pagado el transporte de esta carga o no, tampoco lo cubrirá en la realización de ninguna actividad que implique el beneficio del negocio, esto incluye el tanqueo o el transporte de la unidad sola (sin el trailer), cuando estén bajo dispatch (es decir, en pro de obtener una carga, o de regresar de llevarla).  -  Esta cobertura con Progressive sólo está disponible para tractors, straight trucks, vans, y pickups con un fifth-wheel hitch (hotshotters) (Soporte en el Volco para enganchar Trailers), y para refrigerated trucks, flatbeds, dump trucks, y stake trucks > 16,000 lbs. GVW",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_2.png",
+            "slide": 2,
+            "section": "Generalidades",
+            "rawText": "-Pueden agregar por endorsement Rental Reimbursement y Downtime Rental en el PhD",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_2.png",
+            "slide": 2,
+            "section": "Generalidades",
+            "rawText": "-Heavy Truck Roadside Assistance (Alabama (AL), Arkansas (AR),Colorado (CO), Connecticut (CT), Georgia (GA), Maryland (MD), North Carolina (NC) New Jersey (NJ), Ohio (OH), Oklahoma (OK), Oregon (OR), Pennsylvania (PA), Tennessee (TN) and Texas (TX)) se puede agregar con Phd o sin",
+            "needsReview": false
+          }
+        ],
+        "offered": {
+          "mode": "allow_list",
+          "accepted": ["AL", "APD", "MTC", "NTL", "TI", "GL"],
+          "excluded": [],
+          "caseByCase": [],
+          "otherLabels": [],
+          "note": "MTC para Household Movers: accepted_without_coverage (el sistema lo permite, no cubre claim y se remueve). GL excluido para negocios que hacen instalaciones. Monoline TI excluido. NTL no puede venderse separado de una Liability."
+        },
+        "limits": [
+          {
+            "coverage": "TI",
+            "limitMax": 80000,
+            "deductible": 2000,
+            "note": "Endoso Trailer Interchange: límite máximo $80,000.00 con Ded $2,000.00."
+          },
+          {
+            "coverage": "AL",
+            "limitMin": 1000000,
+            "note": "Auto haulers que salen del estado: mínimo $1 millón de límite de liability, exigencia del FMCSA (condicional a operación interestatal de auto hauler, no requisito global)."
+          }
+        ],
+        "limitTiers": [
+          {
+            "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL", "SOLE_PROPRIETORSHIP"], "unitsMin": 1, "unitsMax": 2, "coverage": "AL" },
+            "then": { "coverageLimitMax": 2000000, "coverageLimitOptions": ["$2M CSL"] },
+            "raw": [
+              { "file": "progressive_4.png", "slide": 4, "section": "Generalidades — Nuevo México", "rawText": "1-2 unidades: hasta $2M CSL.", "needsReview": false }
+            ]
+          },
+          {
+            "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL", "SOLE_PROPRIETORSHIP"], "unitsMin": 3, "unitsMax": 4, "coverage": "AL" },
+            "then": { "coverageLimitMax": 1000000, "coverageLimitOptions": ["$1M CSL"] },
+            "raw": [
+              { "file": "progressive_4.png", "slide": 4, "section": "Generalidades — Nuevo México", "rawText": "3-4 unidades: hasta $1M CSL.", "needsReview": false }
+            ]
+          },
+          {
+            "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL", "SOLE_PROPRIETORSHIP"], "unitsMin": 5, "unitsMax": 5, "coverage": "AL" },
+            "then": { "coverageLimitMax": 750000, "coverageLimitOptions": ["$750K CSL"] },
+            "raw": [
+              { "file": "progressive_4.png", "slide": 4, "section": "Generalidades — Nuevo México", "rawText": "5 unidades: hasta $750K CSL.", "needsReview": false }
+            ]
+          },
+          {
+            "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL", "SOLE_PROPRIETORSHIP"], "unitsMin": 6, "unitsMax": 8, "coverage": "AL" },
+            "then": { "coverageLimitMax": 500000, "coverageLimitOptions": ["$500K CSL", "$250K/$500K/$100K"] },
+            "raw": [
+              { "file": "progressive_4.png", "slide": 4, "section": "Generalidades — Nuevo México", "rawText": "6-8 unidades: hasta $500K CSL o $250K/$500K/$100K.", "needsReview": false }
+            ]
+          },
+          {
+            "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL", "SOLE_PROPRIETORSHIP"], "unitsMin": 9, "unitsMax": 13, "coverage": "AL" },
+            "then": { "coverageLimitMax": 300000, "coverageLimitOptions": ["$300K CSL", "$100K/$300K/$50K"] },
+            "raw": [
+              { "file": "progressive_4.png", "slide": 4, "section": "Generalidades — Nuevo México", "rawText": "9-13 unidades: hasta $300K CSL o $100K/$300K/$50K.", "needsReview": false }
+            ]
+          },
+          {
+            "when": { "states": ["NM"], "entityTypes": ["INDIVIDUAL", "SOLE_PROPRIETORSHIP"], "unitsMin": 14, "coverage": "AL" },
+            "then": { "coverageLimitMax": 100000, "coverageLimitOptions": ["$100K CSL", "$50K/$100K/$25K"] },
+            "raw": [
+              { "file": "progressive_4.png", "slide": 4, "section": "Generalidades — Nuevo México", "rawText": "14 o más: hasta $100K CSL o $50K/$100K/$25K.", "needsReview": false }
+            ]
+          }
+        ],
+        "monolineAllowed": false,
+        "mustQuoteWith": [],
+        "classCodes": { "wc": [], "gl": [], "naicSic": [] }
+      },
+      "businessExperience": {
+        "notes": [
+          "Flotas (negocios de 10 unidades o más): tener mínimo 3 años en el negocio (regla condicional al tamaño de flota, ver tiers).",
+          "Negocios nuevos que soliciten filings federales con menos de 500 millas son inaceptables: el sistema no permitirá continuar (EXC).",
+          "Descuento 'Currently Insured': requiere documento que demuestre seguro actual; si tiene un lapso de más de un día no lo aceptará (máximo un día). Es condición del descuento, no requisito general de no-lapse."
+        ],
+        "raw": [
+          {
+            "file": "progressive_6.png",
+            "slide": 6,
+            "section": "Flotas",
+            "rawText": "-Tener mínimo 3 años en el negocio.",
+            "needsReview": false,
+            "ambiguityNote": "Bullet dentro de la sección Flotas (negocios con 10 unidades o más); se modela como tier condicional a flota, no como mínimo global."
+          },
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Inaceptable",
+            "rawText": "-Negocios nuevos que soliciten filings federales con menos de 500 millas son inaceptables, el sistema no permitirá continuar.",
+            "needsReview": false
+          },
+          {
+            "file": "progressive_2.png",
+            "slide": 2,
+            "section": "Generalidades",
+            "rawText": "-Para aplicar al descuento “Currently Insured”(Tiene seguro actualmente) es necesario enviar un documento que demuestre esto, si tiene un lapso de más de un día no lo aceptará. (Máximo un día).",
+            "needsReview": false
+          }
+        ],
+        "yearsInBusiness": {
+          "min": null,
+          "max": null,
+          "unlimited": false,
+          "notApplicable": false,
+          "unit": "years",
+          "disposition": "accepted",
+          "note": "Sin mínimo global mencionado; flotas (>=10 unidades) requieren mínimo 3 años (ver tiers)."
+        },
+        "newBusiness": "case_by_case",
+        "newBusinessConditions": [
+          "Negocios nuevos que soliciten filings federales con menos de 500 millas son inaceptables (el sistema no permitirá continuar): EXC.",
+          "Negocios nuevos con filings federales deben operar con radio de 500 millas o más."
+        ],
+        "preferredMinYears": null,
+        "noLapseRequired": false,
+        "maxGapDays": null,
+        "priorInsuranceYearsMin": null,
+        "tiers": [
+          {
+            "when": { "unitsMin": 10, "note": "Flotas: todos los negocios con 10 unidades o más son considerados flotas." },
+            "then": { "note": "Tener mínimo 3 años en el negocio." },
+            "raw": [
+              {
+                "file": "progressive_6.png",
+                "slide": 6,
+                "section": "Flotas",
+                "rawText": "Para Progressive, todos los negocios con 10 unidades o más son considerados flotas y deben cumplir con lo siguiente.",
+                "needsReview": false
+              },
+              { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Tener mínimo 3 años en el negocio.", "needsReview": false }
+            ]
+          }
+        ],
+        "stateRules": []
+      },
+      "commodities": {
+        "notes": [
+          "Sin lista restrictiva general de commodities en los slides.",
+          "Expediter: entrega bienes o paquetes que no incluyan autos (hot-shots incluidos excepto que carguen autos).",
+          "Descuento multi-product For-Hire Specialty: sólo Logging and Dirt, Sand, and Gravel risks.",
+          "Descuento multi-product: no se aplicará a vehículos que carguen basura/escombros/desechos."
+        ],
+        "raw": [
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Entrega bienes o paquetes que no incluyan autos.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Esto incluye hot-shots excepto que carguen autos.", "needsReview": false }
+        ],
+        "list": {
+          "mode": "all",
+          "accepted": [],
+          "excluded": [],
+          "caseByCase": [],
+          "otherLabels": [],
+          "note": "Sin allow-list ni exclusiones de commodity mencionadas; las restricciones de carga son por operación (expediter no autos) o por descuento (multi-product)."
+        },
+        "hazmatClassesAllowed": [],
+        "minHazmatExposurePct": null,
+        "maxHazmatExposurePct": null,
+        "commodityPercentagesRequired": false
+      },
+      "operationRadius": {
+        "notes": [
+          "Flotas: pueden viajar millas ilimitadas.",
+          "Negocios nuevos con filings federales: radio >=500 millas (con menos de 500 millas el sistema no permite continuar).",
+          "Expediter: opera por fuera de un rango de 100 millas (condición de clasificación)."
+        ],
+        "raw": [
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Pueden viajar millas ilimitadas.", "needsReview": false },
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Inaceptable",
+            "rawText": "-Negocios nuevos que soliciten filings federales con menos de 500 millas son inaceptables, el sistema no permitirá continuar.",
+            "needsReview": false
+          },
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Opera por fuera de un rango de 100 millas.", "needsReview": false, "ambiguityNote": "Aclaración de la agencia (2026-12-09): las 100 millas definen a un expediter; no son requisito de las flotas." }
+        ],
+        "miles": {
+          "min": null,
+          "max": null,
+          "unlimited": true,
+          "notApplicable": false,
+          "unit": "miles",
+          "disposition": "accepted",
+          "note": "Flotas pueden viajar millas ilimitadas. Condicional: new business con filing federal requiere >=500 millas; expediter opera fuera de 100 millas."
+        },
+        "unlimitedAllowed": true,
+        "haulTypes": {
+          "mode": "allow_list",
+          "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL"],
+          "excluded": [],
+          "caseByCase": [],
+          "otherLabels": [],
+          "note": "Millas ilimitadas para flotas implica local/intermediate/long haul."
+        },
+        "intrastateAllowed": null,
+        "interstateRequired": false,
+        "mileageDistribution": [],
+        "stateRules": []
+      },
+      "vehicles": {
+        "notes": [
+          "Portal de Progressive: máximo 9 unidades de motor y hasta 31 trailers por quote.",
+          "Flotas: hasta 20 unidades y 20 trailers (cada tractor debe tener un trailer listado), 40 en total; si son unidades completas, pueden tomar hasta 40 unidades.",
+          "EXC flotas de más de 20 unidades.",
+          "El número de unidades no puede ser mayor al número de drivers.",
+          "Agregar más de 3 unidades en un periodo de 6 meses es una alerta para Progressive y pueden cancelar la póliza (slide 1 lo lista como inaceptable: endosos de más de 3 unidades en 6 meses).",
+          "EXC 'camaleones': no permiten que se compartan unidades entre varios negocios.",
+          "Estacionar vehículos en múltiples estados: EXC para pólizas regulares (slide 1); para flotas es permitido que las cuentas tengan parqueo en varios estados (slide 6).",
+          "GVW >16,000 lbs es condición de clasificación de Expediter (excluyendo tractores) y de elegibilidad NTL para refrigerated/flatbed/dump/stake trucks; no es un mínimo global de la flota.",
+          "NTL sólo disponible para tractors, straight trucks, vans, pickups con fifth-wheel hitch (hotshotters), refrigerated trucks, flatbeds, dump trucks y stake trucks >16,000 lbs GVW (ver coverages)."
+        ],
+        "raw": [
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-En el portal de Progressive contamos la posibilidad de cotizar un máximo de 9 unidades de motor y hasta 31 trailers.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Hasta 20 unidades y 20 trailers (Cada tractor debe tener un trailer listado)… 40 en total", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Si son unidades completas, pueden tomar hasta 40 unidades.", "needsReview": false, "ambiguityNote": "Aclaración de la agencia (2026-12-09): solo unidades de potencia (sin trailer): máximo 20; unidades completas (unidad de potencia + trailer): hasta 40." },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-No toman flotas de más de 20 unidades.", "needsReview": false },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-El número de unidades no puede ser mayor al número de drivers.", "needsReview": false },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Endosos de más de 3 unidades en un periodo de 6 meses.", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Agregar más de 3 unidades en un periodo de 6 meses es una alerta para Progressive y pueden cancelar la póliza.", "needsReview": false },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Los camaleones son inaceptables, no permiten que se compartan unidades entre varios negocios.", "needsReview": false },
+          {
+            "file": "progressive_1.png",
+            "slide": 1,
+            "section": "Inaceptable",
+            "rawText": "-Estacionar vehículos en múltiples estados para pólizas regulares.",
+            "needsReview": true,
+            "ambiguityNote": "Slide 1 lo lista inaceptable para pólizas regulares; slide 6 (Flotas) dice 'Es permitido que las cuentas tengan parqueo en varios estados'. Se conservan ambos: la distinción parece ser regular vs flota, pendiente de confirmar."
+          },
+          {
+            "file": "progressive_6.png",
+            "slide": 6,
+            "section": "Flotas",
+            "rawText": "-Es permitido que las cuentas tengan parqueo en varios estados",
+            "needsReview": true,
+            "ambiguityNote": "Contrasta con slide 1: estacionar en múltiples estados inaceptable para pólizas regulares. Aplica a flotas según esta sección."
+          }
+        ],
+        "acceptedUnitTypes": {
+          "mode": "all",
+          "accepted": [],
+          "excluded": [],
+          "caseByCase": [],
+          "otherLabels": [],
+          "note": "Sin lista restrictiva general de power units. Restricciones por cobertura/operación: NTL sólo tractors/straight trucks/vans/pickups fifth-wheel (hotshotters) y refrigerated/flatbed/dump/stake >16,000 lbs GVW; expediter excluye tractores. Buses excluidos a nivel operación."
+        },
+        "acceptedTrailerTypes": {
+          "mode": "all",
+          "accepted": [],
+          "excluded": [],
+          "caseByCase": [],
+          "otherLabels": [],
+          "note": "Sin lista restrictiva de trailers. En flotas cada tractor debe tener un trailer listado; hasta 20 trailers (portal hasta 31)."
+        },
+        "age": { "min": null, "max": null, "unlimited": false, "notApplicable": false, "unit": "years", "disposition": "accepted", "note": null },
+        "minModelYear": null,
+        "gvwLbs": {
+          "min": null,
+          "max": null,
+          "unlimited": false,
+          "notApplicable": false,
+          "unit": "lbs",
+          "disposition": "accepted",
+          "note": ">16,000 lbs GVW aplica sólo a clasificación Expediter (excluyendo tractores) y a tipos NTL refrigerated/flatbed/dump/stake; no es mínimo global."
+        },
+        "powerUnits": {
+          "min": null,
+          "max": 20,
+          "unlimited": false,
+          "notApplicable": false,
+          "unit": "units",
+          "disposition": "accepted",
+          "note": "Flotas hasta 20 unidades (+20 trailers, 40 en total; unidades completas hasta 40). EXC flotas >20. Portal permite cotizar máx 9 unidades de motor."
+        },
+        "trailers": {
+          "min": null,
+          "max": 20,
+          "unlimited": false,
+          "notApplicable": false,
+          "unit": "units",
+          "disposition": "accepted",
+          "note": "Flotas hasta 20 trailers (cada tractor debe tener un trailer listado). Portal permite cotizar hasta 31 trailers."
+        },
+        "unitsMustEqualDrivers": false,
+        "unitsCannotExceedDrivers": true,
+        "ownedFleetMinPct": null,
+        "inspectionRequiredOverYears": null,
+        "tiers": [
+          {
+            "when": { "unitsMin": 4, "note": "Endosos/agregar más de 3 unidades en un periodo de 6 meses." },
+            "then": { "note": "Es una alerta para Progressive y pueden cancelar la póliza; listado como inaceptable en slide 1." },
+            "raw": [
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Endosos de más de 3 unidades en un periodo de 6 meses.", "needsReview": false },
+              { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Agregar más de 3 unidades en un periodo de 6 meses es una alerta para Progressive y pueden cancelar la póliza.", "needsReview": false }
+            ]
+          }
+        ],
+        "stateRules": []
+      },
+      "drivers": {
+        "notes": [
+          "EXC ingresar y remover drivers con mal historial.",
+          "Licencia mexicana aceptada en AL, AR, CO, FL, GA, IL, MN, MO, NC, PA, SC, TN. En TX permite agregarla pero no va a ser cubierto en caso de un Claim (accepted_without_coverage).",
+          "MO aparece en la lista de licencia mexicana pero no en accessStates: pendiente de confirmación.",
+          "Flotas: es necesario someter los MVRs actualizados de todos los drivers; MVRs actualizados para activar, pueden dar quotes sujetas a MVRs limpios."
+        ],
+        "raw": [
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Ingresar y remover drivers con mal historial.", "needsReview": false },
+          {
+            "file": "progressive_6.png",
+            "slide": 6,
+            "section": "Flotas",
+            "rawText": "-Aceptan Licencia Mexicana en los estados (Alabama (AL), Arkansas (AR), Colorado (CO), Florida (FL), Georgia (GA), Illinois (IL), Minnesota (MN), Missouri (MO), North Carolina (NC), Pennsylvania (PA),South Carolina  (SC), Tennessee (TN)... EnTexas (TX) permite agregarlo, no va a ser cubierto en caso de un Claim.",
+            "needsReview": true,
+            "ambiguityNote": "MO (Missouri) aparece en la lista de licencia mexicana pero NO está en los accessStates del slide 1. TX: se permite agregar la licencia pero no cubre en claim (accepted_without_coverage). | Aclaración de la agencia (2026-12-09): solo en esos estados se pueden agregar drivers con licencia mexicana, sean flotas o no."
+          },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Es necesario someter los MVRs actualizados de todos los drivers.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-MVRs actualizados para activar, pueden dar quotes sujetas a MVRs limpios", "needsReview": false }
+        ],
+        "age": { "min": null, "max": null, "unlimited": false, "notApplicable": false, "unit": "years", "disposition": "accepted", "note": null },
+        "ageBands": [],
+        "minCdlYears": null,
+        "cdlPermitCounts": true,
+        "usLicenseRequired": false,
+        "baseStateLicenseRequired": false,
+        "outOfStateLicense": "not_applicable",
+        "outOfStateSwitchDays": null,
+        "mexicanDrivers": "accepted",
+        "maxMexicanPct": null,
+        "internationalDrivers": "not_applicable",
+        "maxInternationalPct": null,
+        "ownerMustBeDriver": false,
+        "ownerExcludable": "not_applicable",
+        "ownerExclusionConditions": [],
+        "violations": [
+          {
+            "type": "other",
+            "maxCount": null,
+            "windowMonths": null,
+            "condition": "Drivers con mal historial: no se permite ingresarlos ni removerlos",
+            "disposition": "excluded",
+            "appliesWhen": null,
+            "note": "Bullet 'Ingresar y remover drivers con mal historial' listado como inaceptable; sin ventana ni conteo específico en los slides."
+          }
+        ],
+        "maxAlerts": null,
+        "unsafeAlertDecline": false,
+        "issScoreMax": null,
+        "maxOutOfServiceInspections": null,
+        "stateRules": [
+          {
+            "states": ["AL", "AR", "CO", "FL", "GA", "IL", "MN", "MO", "NC", "PA", "SC", "TN"],
+            "note": "Aceptan Licencia Mexicana (disposition accepted). MO incluido tal cual el slide aunque no está en accessStates (needsReview).",
+            "raw": [
+              {
+                "file": "progressive_6.png",
+                "slide": 6,
+                "section": "Flotas",
+                "rawText": "-Aceptan Licencia Mexicana en los estados (Alabama (AL), Arkansas (AR), Colorado (CO), Florida (FL), Georgia (GA), Illinois (IL), Minnesota (MN), Missouri (MO), North Carolina (NC), Pennsylvania (PA),South Carolina  (SC), Tennessee (TN)...",
+                "needsReview": true,
+                "ambiguityNote": "MO no está en accessStates (slide 1); pendiente confirmar si se puede colocar allí."
+              }
+            ]
+          },
+          {
+            "states": ["TX"],
+            "note": "Licencia mexicana: disposition accepted_without_coverage — permite agregarla pero no va a ser cubierto en caso de un Claim.",
+            "raw": [
+              {
+                "file": "progressive_6.png",
+                "slide": 6,
+                "section": "Flotas",
+                "rawText": "EnTexas (TX) permite agregarlo, no va a ser cubierto en caso de un Claim.",
+                "needsReview": false,
+                "ambiguityNote": "accepted_without_coverage: se agrega el driver pero no hay cobertura en claim."
+              }
+            ]
+          }
+        ]
+      },
+      "operationTypes": {
+        "notes": [
+          "EXC any auto en Trucker operation: solo podría considerarse en business auto.",
+          "EXC cuentas de Buses.",
+          "EXC operaciones de private property cargando vehículos.",
+          "Grúas: el business type que se debe poner es Towing, no Car Hauler (Auto Hauler).",
+          "Auto haulers: mínimo $1 millón de límite de liability si salen del estado (exigencia FMCSA).",
+          "Expediter: transportista que entrega paquetes o entregas como muebles usando vehículos mayores a 16,000 libras de peso bruto, excluyendo tractores; incluye hot-shots excepto que carguen autos; entrega bienes o paquetes que no incluyan autos; opera por fuera de un rango de 100 millas. Si a pesar de cumplir lo anterior sus entregas no tienen límite de tiempo o es un tractor, se clasifica como Other Trucking For Hire.",
+          "MTC para Household Movers: el sistema permite agregarlo pero no cubre en claim y se remueve al revisar la póliza (accepted_without_coverage).",
+          "Flotas: harán Hired Auto para muchas de las operaciones; no hacen any auto para flotas."
+        ],
+        "raw": [
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Progressive no hace any auto en Trucker operation, solo podría considerarse en business auto", "needsReview": false },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-No toman cuentas de Buses.", "needsReview": false },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Operaciones de private property cargando vehículos.", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-El business type que se debe poner para las operaciones de grúas, es Towing, no Car Hauler (Auto Hauler).", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Los auto haulers, deben tener mínimo 1 millón de límite de liability si salen del estado, esto es exigencia del FMCSA.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Un expediter es un transportista que entrega paquetes o entregas como muebles usando vehículos mayores a 16,000 libras en el peso bruto, excluyendo tractores.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Esto incluye hot-shots excepto que carguen autos.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Se clasifica como Expediter siempre que se cumplan estas condiciones:", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Entrega bienes o paquetes que no incluyan autos.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Usa vehículos con un peso superior a 16,000 libras, excluyendo tractores.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Opera por fuera de un rango de 100 millas.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Se clasifica como Other Trucking For hire si a pesar de cumplir con lo anterior sus entregas no tienen límite de tiempo o es un tractor.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Harán Hired Auto para muchas de las operaciones.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-No hacen any auto para flotas.", "needsReview": false }
+        ],
+        "list": {
+          "mode": "exclude_list",
+          "accepted": [],
+          "excluded": ["BUSES", "HOUSEHOLD_GOODS"],
+          "caseByCase": [],
+          "otherLabels": [
+            "Operaciones de private property cargando vehículos",
+            "any auto en Trucker operation (solo business auto)",
+            "Other Trucking For hire (clasificación de expediter sin límite de tiempo o con tractor)"
+          ],
+          "note": "HOUSEHOLD_GOODS excluido para MTC (accepted_without_coverage: el sistema lo permite, no cubre claim y se remueve). Grúas = TOWING (no AUTO_HAULER). Auto haulers fuera del estado: mín $1M liability (FMCSA). Expediter: >16,000 lbs GVW excluyendo tractores, bienes no autos, fuera de 100 millas; sin límite de tiempo o tractor → Other Trucking For Hire. any auto en trucker operation EXC (solo business auto); no any auto para flotas; Hired Auto para muchas operaciones."
+        }
+      },
+      "bor": {
+        "notes": [
+          "Para los AOR's es necesario llamar a Progressive; no se puede cotizar en FAO.",
+          "EXC AOR para los estados de TX y GA.",
+          "Maryland: AORs suspendidos; sólo contra-AOR para cuentas que nos han quitado como agencia, únicamente dentro de los 15 días a partir de la fecha del documento de notificación.",
+          "El proceso de activación de AORs y Endorsements debe gestionarse a través del departamento de QC; los AORs se realizan por medio de Dotribe.",
+          "AOR de personal lines: solicitud al departamento de QC Personal Lines con la forma AOR.",
+          "Firmas digitales aceptadas sin autorización previa, con condiciones: el cliente debe decir su correo electrónico en la llamada del guión y ese correo debe ser el del certificado de hellosign; en la grabación se debe leer el Guión AOR Progressive al cliente; en corporaciones confirmar el título o posición de quien firma, al lado del Print Name, diagonal a la firma del representante legal.",
+          "No está permitido poner firmas bajo ninguna circunstancia ni editar un AOR firmado (aún con autorización telefónica del cliente); si requiere modificación debe corregirse y firmarse nuevamente; únicamente el titular de la póliza puede firmar y los soportes deben provenir directamente de esa persona.",
+          "El cambio de agente toma 15 días; durante esos días, si el cliente desea un cambio en su póliza, debe ser él quien llame a Progressive a solicitarlo.",
+          "AOR mid-term (pólizas en curso): sin acceso a la comisión ni al portal, todo es telefónico.",
+          "El AOR se respeta a nombre de nuestra agencia con comisión siempre que el documento sea enviado por nosotros y recibido por Progressive antes de la renovación y esté completamente correcto.",
+          "Descuento Smart Haul en AOR: permitido después de completado el cambio, pero no está permitido asegurar que se va a aplicar (no hay certeza de que la póliza ya cuente con él desde términos anteriores)."
+        ],
+        "raw": [
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Para los AOR’s es necesario llamar a Progressive no la podemos cotizar en FAO.", "needsReview": false },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-AOR para los estados de TX y GA.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-El proceso de activación de AOR’s (cambio de agente) y Endorsements con Progressive debe gestionarse a través del departamento de QC.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-En el caso de AOR’s, se debe realizar por medio de Dotribe.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Forma AOR para Maryland  -  Instructivo AOR Maryland  -  En el momento los AOR están suspendidos y sólo podemos hacer contra AOR para las cuentas que nos han quitado como agencia, únicamente dentro de los 15 días a partir de la fecha que tiene el documento de notificación.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Para procesar AOR de personal lines, se envía la solicitud al departamento de QC personal Lines con la forma AOR.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Las firmas digitales ahora son aceptadas en AOR sin autorización previa; sin embargo, es requerido que el cliente diga su correo electrónico en la llamada del guión y ese correo sea el del certificado de hellosign. Es necesario que en la grabación se lea el Guión AOR Progressive al cliente. Cuando el negocio sea corporación, deben confirmar el título o posición de quien firma, al lado del nombre legible (Print Name), diagonal a la firma del representante legal.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-No está permitido poner firmas bajo ninguna circunstancia, ni editar un AOR una vez haya sido firmado, aún si el cliente propone autorizarlo telefónicamente. Si un AOR requiere algún tipo de modificación, este deberá corregirse y hacerse firmar nuevamente para considerarse válido. Se aclara que únicamente el titular de la póliza podrá firmar un AOR, y los soportes deberán provenir directamente de esta persona.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-El tiempo que Progressive tomará para hacer el cambio de agente, será de 15 días, entre estos días, si el cliente desea hacer un cambio en su póliza, deberá ser él (el cliente) quien llame a Progressive a solicitarlo.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Se debe tener en cuenta que los AORs que se hagan a medio término (Pólizas en curso) no tendremos acceso a la comisión ni al portal, todo es telefónico.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-El proceso de AOR se respeta a nombre de nuestra agencia con comisión, siempre y cuando, el documento sea enviado por nosotros y recibido por Progressive antes de la renovación de la póliza y el documento esté completamente correcto ante Progressive.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Aplicar descuento por Smath Haul si está permitido en un AOR después de que se haya completado el cambio, no está permitido asegurar que se va a aplicar, puesto que no hay certeza de que la póliza ya cuente con este desde términos anteriores.", "needsReview": false }
+        ],
+        "allowed": "case_by_case",
+        "leadTimeBusinessDays": null,
+        "leadTimeHours": null,
+        "letterRequirements": [
+          "Llamar a Progressive (no se cotiza en FAO); proceso vía QC y Dotribe.",
+          "Firma digital: el cliente dice su correo en la llamada del guión y debe coincidir con el certificado de hellosign; en la grabación se lee el Guión AOR Progressive al cliente.",
+          "Corporación: confirmar título o posición de quien firma, al lado del Print Name, diagonal a la firma del representante legal.",
+          "Únicamente el titular de la póliza puede firmar; los soportes deben provenir directamente de esa persona.",
+          "Prohibido poner firmas o editar un AOR firmado; toda modificación requiere corregir y firmar nuevamente.",
+          "Personal lines: solicitud a QC Personal Lines con la forma AOR.",
+          "Para comisión: documento enviado por nosotros y recibido por Progressive antes de la renovación, completamente correcto."
+        ],
+        "midTermAllowed": true,
+        "counterBorBlocksResend": false,
+        "stateScope": {
+          "mode": "all_except",
+          "states": [],
+          "excluded": ["TX", "GA"],
+          "note": "AOR inaceptable en TX y GA. Maryland suspendido (sólo contra-AOR dentro de 15 días de la notificación)."
+        },
+        "suspendedStates": ["MD"],
+        "commissionNote": "AOR mid-term (pólizas en curso): sin acceso a comisión ni portal, todo telefónico. Con comisión si el documento es enviado por nosotros y recibido por Progressive antes de la renovación y está completamente correcto. El cambio de agente toma 15 días (tiempo de proceso, no anticipación)."
+      },
+      "additionalAuthorities": {
+        "notes": [
+          "No hay activación in-house de AORs ni Endorsements: QC los activa (AORs vía Dotribe; QC Endorsements realiza estimados y activaciones de endosos).",
+          "Asesores y líderes no cuentan con el consentimiento de activar AORs ni Endorsements.",
+          "QC valida que los procesos de endoso y AOR se realicen correctamente; asesor y líder son responsables de la transparencia total y de proveer los ítems que QC solicite (grabaciones de llamadas, explicaciones o soportes)."
+        ],
+        "raw": [
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Asesores y líderes no cuentan con el consentimiento de activar AORs ni Endorsements.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-QC hará la validación necesaria para garantizar que tanto los procesos de endoso como AORs se realicen correctamente, esto quiere decir, que tanto asesor como líder son los responsables de velar por la transparencia total de las solicitudes, por lo que deberán proveer todos los ítems que QC solicite, como pueden ser grabaciones de llamadas, explicaciones o soportes.", "needsReview": false }
+        ],
+        "inHouseBinding": false,
+        "sameDayBinding": false,
+        "activationVia": "QC (AORs por medio de Dotribe; endosos procesados por Dotribe y activados por QC Endorsements)"
+      },
+      "others": {
+        "notes": [
+          "Prueba de garaging requerida si el parqueo está a más de 15 millas de la dirección de mailing (también en accessStates.geoRestrictions).",
+          "Florida: con el número EIN se puede consultar en sunbiz la persona que figura como representante de la corporación: http://search.sunbiz.org/Inquiry/CorporationSearch/ByFeiNumber.",
+          "Heavy Truck Roadside Assistance (con PhD o sin) en AL, AR, CO, CT, GA, MD, NC, NJ, OH, OK, OR, PA, TN, TX.",
+          "El hipervínculo de Quote Comment se puede utilizar para agregar una nota de quién fue el último que actualizó la Quote.",
+          "Fraude: cualquier tipo de fraude con Progressive u otras compañías será sancionado mediante proceso de descargos con el área legal (mínimo suspensión de varios días según matriz disciplinaria); si pone en riesgo los appointments de manera severa, evaluación de desvinculación. Medidas para disminuir márgenes de error y velar por calidad y transparencia (posicionamiento de Fino)."
+        ],
+        "raw": [
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-En el caso de Florida, podemos ingresar a esta link, ingresando el número EIN y nos indicará la persona que figura como representante en la corporación: http://search.sunbiz.org/Inquiry/CorporationSearch/ByFeiNumber.", "needsReview": false },
+          { "file": "progressive_3.png", "slide": 3, "section": "Generalidades", "rawText": "-El hipervínculo de Quote Comment, se puede utilizar para agregar una nota de quién fue el último que actualizó la Quote.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Es de vital importancia recordar, que cualquier Tipo de Fraude que se coma con Progressive u otras compañías será sancionado a través de un proceso de descargos con el área legal, donde aplicará mínimamente una suspensión de varios días de acuerdo a la matriz disciplinaria, y si la alteración o fraude del asesor pone en riesgo los appointments de manera severa, el caso será sometido a evaluación donde se decidirá proceso de desvinculación.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Recordemos que este tipo de medidas se implementan con la intención de disminuir los márgenes de error y de velar por la calidad y transparencia de los procesos, en pro de continuar el posicionamiento de Fino y sus relaciones comerciales.", "needsReview": false }
+        ]
+      },
+      "lossHistory": {
+        "notes": [
+          "Flotas: es requerido enviar mínimo 3 años de pérdidas actualizados; Loss Runs de los últimos 3 años.",
+          "Pólizas con prefijo CP: cliente con amplio historial de reclamos; las solicitudes de Loss Runs se hacen a CAIP — Phone: Caip 8007775304 - Fax 8882406630.",
+          "Para las solicitudes de Loss Runs de Progressive debe hacerse firmar una carta de Loss Run Request Letter (ver instructivo).",
+          "FL pólizas personales: EXC cuentas con 3 o más claims en el PIP en los últimos 60 meses."
+        ],
+        "raw": [
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Es requerido enviar mínimo 3 años de pérdidas actualizados.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Loss Runs de los últimos 3 años", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Cuando una póliza empieza por CP quiere decir que es un cliente que ha tenido un amplio historial en los reclamos, por ende las solicitudes de Loss Runs se hacen a los siguientes números Phone: Caip 8007775304 - Fax 8882406630.", "needsReview": false },
+          { "file": "progressive_4.png", "slide": 4, "section": "Nota importante", "rawText": "-Para las solicitudes de Loss Runs de Progressive, debe hacerse firmar una carta de Loss Run Request Letter (ver instructivo).", "needsReview": false },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-En FL para las pólizas personales no tienen permitido cuentas con 3 o más claims en el PIP en los últimos 60 meses..", "needsReview": false }
+        ],
+        "lossRunsYears": 3,
+        "valuedWithinDays": null,
+        "noLossesYears": null,
+        "lossRatioMaxPct": null,
+        "lossFrequency": null,
+        "excludedFromRating": [],
+        "cleanMvrYears": null
+      },
+      "submission": {
+        "notes": [
+          "Flotas (10+ unidades): Acord form 125 (Commercial Insurance Application), Acord form 127 (Driver Information), Acord form 137 (Coverages/Limits Section) — requeridos sólo para activar.",
+          "Flotas: enviar con mínimo 15 días hábiles antes de la fecha de renovación; dan descuento del 3% si se envía una submission completa con 45 días de anticipación.",
+          "Pueden cotizar con 60 días de anticipación para poder bloquear la cuenta.",
+          "Negocios de 10 unidades o más se consideran flotas y deben enviarse por correo.",
+          "App excel para flotas y App suplemental para flotas.",
+          "MVRs actualizados de todos los drivers para activar; quotes sujetas a MVRs limpios.",
+          "Cartas 'Reconocimiento de conductores inglés/español' deben enviarse para todas las pólizas que se activen.",
+          "Loss Run Request Letter firmada para solicitudes de Loss Runs.",
+          "Binder de corporaciones: número EIN/FEIN/TIN/TAX-ID incluido en el correo de solicitud de Binder.",
+          "Descuento Currently Insured: documento que demuestre seguro actual (lapso máximo un día)."
+        ],
+        "raw": [
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Acord form 125 – Commercial Insurance Application  -  Acord form 127 – Driver Information  -  Acord form 137 – Coverages/Limits Section, Estos son requeridos sólo para activar", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Se debe enviar con mínimo 15 días hábiles antes de la fecha de renovación, darán un descuento del 3% si se envía con 45 días de anticipación una submission completa.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Pueden cotizar con 60 días de anticipación para poder bloquear la cuenta.", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Si es un negocio de 10 unidades o más, se debe enviar por correo ya que es considerado una flota.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-App excel para flotas", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-App suplemental para flotas", "needsReview": false },
+          { "file": "progressive_4.png", "slide": 4, "section": "Generalidades", "rawText": "-Estas cartas deben ser enviadas para todas las pólizas que se activen “Reconocimiento de conductores inglés/español”.", "needsReview": false }
+        ],
+        "acordForms": ["125", "127", "137"],
+        "applications": [
+          { "name": "App excel para flotas", "note": "Mencionada como hipervínculo en el slide 6 (Flotas)." },
+          { "name": "App suplemental para flotas", "note": "Mencionada como hipervínculo en el slide 6 (Flotas)." }
+        ],
+        "documents": [
+          "Loss Runs de los últimos 3 años (flotas, mínimo 3 años de pérdidas actualizados)",
+          "MVRs actualizados de todos los drivers",
+          "Loss Run Request Letter firmada (ver instructivo)",
+          "Cartas Reconocimiento de conductores inglés/español (todas las pólizas que se activen)",
+          "EIN/FEIN/TIN/TAX-ID en el correo de solicitud de Binder (corporaciones)",
+          "Documento que demuestre seguro actual para descuento Currently Insured (lapso máximo un día)",
+          "Prueba de garaging si el parqueo está a más de 15 millas de la dirección de mailing"
+        ],
+        "excelColumns": { "vehicles": [], "drivers": [] },
+        "questionnaire": [],
+        "estimatesRequired": [],
+        "leadTimeDays": 15
+      },
+      "pricing": {
+        "notes": [
+          "Late fee por pagos tardíos: $20.00.",
+          "Progressive ya no cuenta con el descuento por brindar el SSN; únicamente brinda un precio acorde al historial financiero del cliente.",
+          "Los descuentos de ELD se pueden combinar con el de EFT y pago en full.",
+          "Imagen EN (slide 5): NOTE: DISCOUNTS ARE SUBJECT TO CHANGE.",
+          "Contradicción paid-in-full: bullets ES 17% (1 año) / 13% (6 meses) vs imagen EN 15% — ambos conservados, pendiente de confirmación.",
+          "Flotas: 3% de descuento si la submission completa se envía con 45 días de anticipación.",
+          "Descuento multi-product (EN): hasta 5% si hay menos de 10 unidades listadas y el asegurado tiene póliza de GL, Garage Liability o Tow or Trucking GL; prueba de cobertura continua de 12 meses; no aplica a vehículos que carguen basura/escombros/desechos; no aplica a coberturas excepto UM/UIM, GL, Rental Reimbursement, Asistencia en Carretera y Coche Sustituto.",
+          "Smart Haul: EXC negocios sin USDOT y EXC negocios sin AL; ahorro promedio $1,290 al año; en AOR no se puede asegurar que aplique.",
+          "Pólizas financiadas a través de una compañía de financiamiento no son elegibles para el descuento de pago completo (imagen EN)."
+        ],
+        "raw": [
+          { "file": "progressive_5.png", "slide": 5, "section": "Descuentos", "rawText": "-Tienen la opción de generar un descuento del 2%-5% en las pólizas de AL y 5%-7% en pólizas de PhysDam si el cliente se inscribe en pagos automáticos (EFT).", "needsReview": false },
+          { "file": "progressive_5.png", "slide": 5, "section": "Descuentos", "rawText": "-Tienen descuento por compartir datos y usar ELD, este va del 3%-18%, sin embargo, hay 3 marcas específicas que brindan a partir del 5%-20% (motive, Geotab, Omnitracs) (Cuando un cliente no aplica para ELD, se somete a descuento por Snapshot)", "needsReview": false },
+          { "file": "progressive_5.png", "slide": 5, "section": "Descuentos", "rawText": "-Si tiene ELD motive, puede aplicar a un 10%30% adicional por dashcam, unicamente con esta marca", "needsReview": false },
+          {
+            "file": "progressive_5.png",
+            "slide": 5,
+            "section": "Descuentos",
+            "rawText": "-Por pagar full se obtiene un descuento inmediato del 17% en cuentas de 1 año y 13% en cuentas de 6 meses.",
+            "needsReview": true,
+            "ambiguityNote": "Contradice la imagen EN del mismo slide: PAID IN FULL 15%. Se conservan ambos valores; pendiente confirmar cuál aplica."
+          },
+          { "file": "progressive_5.png", "slide": 5, "section": "Descuentos — Nota", "rawText": "Nota: los descuentos de ELD se pueden combinar con el de EFT y pago en full", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-El late fee por pagos tardíos es de $20.00.", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Progressive ya no cuenta con el descuento por brindar el SSN, este únicamente brinda un precio acorde al historial financiero del cliente", "needsReview": false }
+        ],
+        "minPremium": { "amount": null, "currency": "USD", "per": "policy", "note": null },
+        "minPremiumByContext": [],
+        "rateTable": [],
+        "fees": [
+          { "amount": 20, "currency": "USD", "per": "policy", "note": "Late fee por pagos tardíos ($20.00)." }
+        ],
+        "triaPct": null,
+        "taxesNote": null,
+        "discounts": [
+          {
+            "name": "EFT (bullets ES)",
+            "pctMin": 2,
+            "pctMax": 7,
+            "conditions": [
+              "2%-5% en pólizas de AL",
+              "5%-7% en pólizas de PhysDam",
+              "Cliente inscrito en pagos automáticos (EFT)"
+            ],
+            "programs": [],
+            "stackable": true,
+            "note": "Combinable con descuentos de ELD según nota del slide.",
+            "raw": [
+              { "file": "progressive_5.png", "slide": 5, "section": "Descuentos", "rawText": "-Tienen la opción de generar un descuento del 2%-5% en las pólizas de AL y 5%-7% en pólizas de PhysDam si el cliente se inscribe en pagos automáticos (EFT).", "needsReview": false }
+            ]
+          },
+          {
+            "name": "Electronic Funds Transfer (imagen EN)",
+            "pctMin": 5,
+            "pctMax": 5,
+            "conditions": [
+              "Pólizas que califiquen recibirán 5% si se selecciona un plan de pago por EFT"
+            ],
+            "programs": ["Business Auto", "Contractors", "For - Hire Specialty", "For - Hire Transportation", "Tow"],
+            "stackable": null,
+            "note": "Tabla EN del slide 5; coexiste con los rangos ES 2-5% AL / 5-7% PhysDam.",
+            "raw": [
+              { "file": "progressive_5.png", "slide": 5, "section": "Discounts and Savings (imagen EN)", "rawText": "ELECTRONIC FUNDS TRANSFER 5% — Business Auto, Contractors, For - Hire Specialty, For - Hire Transportation, Tow. DESCUENTO POR TRANSFERENCIA ELECTRÓNICA (EFT): Un descuento por EFT está disponible para conciertos de negocios. Las pólizas que califiquen recibirán un descuento del 5% si se selecciona un plan de pago por EFT.", "needsReview": false }
+            ]
+          },
+          {
+            "name": "ELD + compartir datos",
+            "pctMin": 3,
+            "pctMax": 18,
+            "conditions": [
+              "Compartir datos y usar ELD",
+              "3 marcas específicas (motive, Geotab, Omnitracs) brindan a partir del 5%-20%",
+              "Cuando un cliente no aplica para ELD, se somete a descuento por Snapshot"
+            ],
+            "programs": [],
+            "stackable": true,
+            "note": "Los descuentos de ELD se pueden combinar con el de EFT y pago en full.",
+            "raw": [
+              { "file": "progressive_5.png", "slide": 5, "section": "Descuentos", "rawText": "-Tienen descuento por compartir datos y usar ELD, este va del 3%-18%, sin embargo, hay 3 marcas específicas que brindan a partir del 5%-20% (motive, Geotab, Omnitracs) (Cuando un cliente no aplica para ELD, se somete a descuento por Snapshot)", "needsReview": false },
+              { "file": "progressive_5.png", "slide": 5, "section": "Descuentos — Nota", "rawText": "Nota: los descuentos de ELD se pueden combinar con el de EFT y pago en full", "needsReview": false }
+            ]
+          },
+          {
+            "name": "Dashcam motive (adicional)",
+            "pctMin": 10,
+            "pctMax": 30,
+            "conditions": [
+              "Tener ELD motive",
+              "Adicional por dashcam, únicamente con esta marca"
+            ],
+            "programs": [],
+            "stackable": true,
+            "note": "Texto del slide dice '10%30% adicional' (se interpreta 10%-30%).",
+            "raw": [
+              { "file": "progressive_5.png", "slide": 5, "section": "Descuentos", "rawText": "-Si tiene ELD motive, puede aplicar a un 10%30% adicional por dashcam, unicamente con esta marca", "needsReview": false }
+            ]
+          },
+          {
+            "name": "Paid in full (bullets ES)",
+            "pctMin": 13,
+            "pctMax": 17,
+            "conditions": [
+              "17% en cuentas de 1 año",
+              "13% en cuentas de 6 meses",
+              "Descuento inmediato por pagar full"
+            ],
+            "programs": [],
+            "stackable": true,
+            "note": "Contradice imagen EN (15%); ambos conservados, needsReview.",
+            "raw": [
+              {
+                "file": "progressive_5.png",
+                "slide": 5,
+                "section": "Descuentos",
+                "rawText": "-Por pagar full se obtiene un descuento inmediato del 17% en cuentas de 1 año y 13% en cuentas de 6 meses.",
+                "needsReview": true,
+                "ambiguityNote": "ES: 17% (1 año) / 13% (6 meses) vs EN imagen: PAID IN FULL 15%. Pendiente confirmar."
+              }
+            ]
+          },
+          {
+            "name": "Paid in full (imagen EN)",
+            "pctMin": 15,
+            "pctMax": 15,
+            "conditions": [
+              "El premium completo debe presentarse con la solicitud",
+              "Las pólizas financiadas a través de una compañía de financiamiento no son elegibles para recibir este descuento"
+            ],
+            "programs": ["Business Auto", "Contractors", "For - Hire Specialty", "For - Hire Transportation", "Tow"],
+            "stackable": null,
+            "note": "Contradice bullets ES (17%/13%); ambos conservados, needsReview.",
+            "raw": [
+              {
+                "file": "progressive_5.png",
+                "slide": 5,
+                "section": "Discounts and Savings (imagen EN)",
+                "rawText": "PAID IN FULL 15% — Business Auto, Contractors, For - Hire Specialty, For - Hire Transportation, Tow. DESCUENTO POR PAGO COMPLETO: Las pólizas que se pagan en su totalidad recibirán un descuento del 15%. El premium completo debe presentarse con la solicitud. Las pólizas financiadas a través de una compañía de financiamiento no son elegibles para recibir este descuento.",
+                "needsReview": true,
+                "ambiguityNote": "EN: 15% vs ES bullets: 17% cuentas 1 año / 13% cuentas 6 meses. Pendiente confirmar."
+              }
+            ]
+          },
+          {
+            "name": "Multi-product (imagen EN)",
+            "pctMin": 2,
+            "pctMax": 5,
+            "conditions": [
+              "Menos de 10 unidades listadas",
+              "El asegurado tiene una póliza de General Liability (GL), Garage Liability, o Tow or Trucking GL",
+              "Prueba actual de cobertura continua de 12 meses",
+              "El descuento varía según la cobertura",
+              "No se aplicará a vehículos que carguen basura/escombros/desechos",
+              "No se aplicará a todas las coberturas excepto UM/UIM, GL, Rental Reimbursement, Asistencia en Carretera y Coche Sustituto"
+            ],
+            "programs": [
+              "For - Hire Transportation: 5% Liability / 5% Physical Damage — All FHT risks",
+              "For - Hire Specialty: 5% Liability / 5% Physical Damage — Logging and Dirt, Sand, and Gravel risks only",
+              "Tow: 2% Liability / 3% Physical Damage — All Tow risks",
+              "Business Auto: 4% Liability / 5% Physical Damage — All Business Auto risks",
+              "Contractors: 4% Liability / 5% Physical Damage — Landscaping and light contractor risks; 4% Liability / 5% Physical Damage — Heavy construction risks"
+            ],
+            "stackable": null,
+            "note": "Porcentajes por programa y cobertura según tabla EN del slide 5.",
+            "raw": [
+              { "file": "progressive_5.png", "slide": 5, "section": "Discounts and Savings (imagen EN)", "rawText": "MULTI - PRODUCT: For - Hire Transportation 5% Liability 5% Physical Dmage — All FHT risks; For - Hire Specialty 5% Liability 5% Physical Dmage — Logging and Dirt, Sand, and Gravel risks only; Tow 2% Liability 3% Physical Dmage — All Tow risks; Business Auto 4% Liability 5% Physical Dmage — All Business Auto risks; Contractors 4% Liability 5% Physical Dmage — Landscaping and light contractor risks; 4% Liability 5% Physical Dmage — Heavy construction risks.", "needsReview": false },
+              { "file": "progressive_5.png", "slide": 5, "section": "Discounts and Savings (imagen EN)", "rawText": "DESCUENTO DE MÚLTIPLES PRODUCTOS: Una póliza será elegible para un descuento de hasta el 5% si hay menos de 10 unidades listadas y el asegurado tiene una póliza de General Liability (GL), Garage Liability, o Tow or Trucking GL. Se debe proporcionar prueba actual de cobertura continua de 12 meses. El descuento varía según la cobertura. No se aplicará el descuento a vehículos que carguen basura/ escombros/ desechos, y no se aplicará a todas las coberturas excepto UM/UIM, GL, Rental Reimbursement, Asistencia en Carretera y Coche Sustituto.", "needsReview": false }
+            ]
+          },
+          {
+            "name": "Smart Haul",
+            "pctMin": 5,
+            "pctMax": null,
+            "conditions": [
+              "Usar un dispositivo electrónico (ELD) con Progressive y aceptar compartir datos de conducción",
+              "Ahorros garantizados de al menos 5%; ahorro promedio de $1,290 al año para clientes calificados",
+              "EXC negocios sin USDOT",
+              "EXC negocios sin AL",
+              "En AOR: permitido después de completado el cambio, pero no se puede asegurar que aplique (la póliza pudo contar con él desde términos anteriores)"
+            ],
+            "programs": [],
+            "stackable": null,
+            "note": "Exclusiones del slide 1 (sin USDOT / sin AL) y condición AOR del slide 7.",
+            "raw": [
+              { "file": "progressive_5.png", "slide": 5, "section": "Discounts and Savings (imagen EN)", "rawText": "AHORROS PARA CAMIONES SMART HAUL®: Los transportistas que usan un dispositivo electrónico (ELD) con Progressive están de acuerdo en compartir sus datos de conducción y pueden ahorrar grandes sumas. Al inscribirse, los clientes de Smart Haul están garantizando ahorros de al menos 5%. Los clientes calificados tienen un ahorro promedio de $1,290 al año.", "needsReview": false },
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Descuento de Smart Haul para negocios sin USDOT.", "needsReview": false },
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Descuento de Smart Haul para negocios sin AL.", "needsReview": false },
+              { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Aplicar descuento por Smath Haul si está permitido en un AOR después de que se haya completado el cambio, no está permitido asegurar que se va a aplicar, puesto que no hay certeza de que la póliza ya cuente con este desde términos anteriores.", "needsReview": false }
+            ]
+          },
+          {
+            "name": "Prior policy / Currently Insured",
+            "pctMin": null,
+            "pctMax": null,
+            "conditions": [
+              "EN: cobertura continua de seguro por al menos un año; los descuentos variarán según el programa, el modelo y el estado",
+              "ES: descuento 'Currently Insured' requiere documento que demuestre seguro actual; lapso máximo de un día (si tiene más de un día no lo aceptará)"
+            ],
+            "programs": [],
+            "stackable": null,
+            "note": "Dos formulaciones del ahorro por póliza anterior/seguro actual (ES y EN del slide 5 y Generalidades slide 2).",
+            "raw": [
+              { "file": "progressive_5.png", "slide": 5, "section": "Discounts and Savings (imagen EN)", "rawText": "AHORRO POR PRUEBA DE PÓLIZA ANTERIOR: Una póliza será elegible para un descuento adicional si el cliente ha tenido cobertura continua de seguro por al menos un año. Los descuentos variarán según el programa, el modelo y el estado.", "needsReview": false },
+              { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Para aplicar al descuento “Currently Insured”(Tiene seguro actualmente) es necesario enviar un documento que demuestre esto, si tiene un lapso de más de un día no lo aceptará. (Máximo un día).", "needsReview": false }
+            ]
+          },
+          {
+            "name": "Snapshot ProView",
+            "pctMin": 5,
+            "pctMax": 18,
+            "conditions": [
+              "Enlistarse en Snapshot ProView (compartir información de conducción)",
+              "EN: ahorro de al menos 5% garantizado al inscribirse; muchos clientes ahorrarán 8%, algunos hasta 18%",
+              "Cuando un cliente no aplica para ELD, se somete a descuento por Snapshot"
+            ],
+            "programs": [],
+            "stackable": null,
+            "note": "Slides 3/4 (ES 5%-18%) e imagen EN del slide 5.",
+            "raw": [
+              { "file": "progressive_3.png", "slide": 3, "section": "Generalidades", "rawText": "-Pueden dar descuentos desde el 5% hasta el 18% si se enlistan en Snapshot Proview y la explicación es esta.", "needsReview": false },
+              { "file": "progressive_5.png", "slide": 5, "section": "Discounts and Savings (imagen EN)", "rawText": "AHORRO POR SNAPSHOOT PREVIEW®: Los clientes que acepten compartir su información de conducción con progressive pueden inscribirse en Snapshot ProView. Un ahorro de al menos el 5% está garantizado al inscribirse, pero muchos clientes ahorrarán 8%, y algunos incluso hasta 18%.", "needsReview": false }
+            ]
+          },
+          {
+            "name": "Submission anticipada (flotas)",
+            "pctMin": 3,
+            "pctMax": 3,
+            "conditions": [
+              "Enviar una submission completa con 45 días de anticipación (mínimo 15 días hábiles antes de la renovación)"
+            ],
+            "programs": [],
+            "stackable": null,
+            "note": "Slide 6, sección Flotas.",
+            "raw": [
+              { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Se debe enviar con mínimo 15 días hábiles antes de la fecha de renovación, darán un descuento del 3% si se envía con 45 días de anticipación una submission completa.", "needsReview": false }
+            ]
+          }
+        ],
+        "estimates": [],
+        "confidentiality": "public"
+      },
+      "financing": {
+        "notes": [
+          "EXC American Express: Progressive no acepta tarjetas American Express, tanto en el portal como en su sistema interno, para pagos de DP y mensualidades.",
+          "Binder de corporaciones: se requiere el número EIN/FEIN/TIN/TAX-ID, incluido en el correo de solicitud de Binder.",
+          "El responsable financiero debe ser el mismo asegurado; no se puede poner a alguien como 'Named Insured' y otro diferente como responsable financiero; quien aparezca aquí debe ser quien aparezca como dueño ante la secretaría de estado.",
+          "Cancelación de EFT: 3 días hábiles antes de la deducción de la cuenta bancaria o tarjeta de crédito.",
+          "Pólizas financiadas a través de compañía de financiamiento no elegibles para descuento de pago completo (imagen EN slide 5)."
+        ],
+        "raw": [
+          { "file": "progressive_4.png", "slide": 4, "section": "Nota importante", "rawText": "-Progressive no acepta tarjetas American Express, tanto en el portal como en su sistema interno. Esto para pagos de DP y mensualidades.", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Para hacer Binder de corporaciones con Progressive necesitamos contar con el número EIN/FEIN/TIN/TAX-ID, éste deberá estar incluido en el correo de solicitud de Binder.", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-El responsable financiero debe ser el mismo asegurado, no se puede poner a alguien como “Named Insured” y otro diferente como responsable financiero, quien aparezca aquí debe ser quien aparezca como dueño ante la secretaría de estado.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Para realizar cancelación de EFT esta se debe de realizar 3 días hábiles antes de que se realice la deducción de la cuenta bancaria o tarjeta de crédito.", "needsReview": false }
+        ],
+        "ownFinancing": null,
+        "thirdParty": [],
+        "faDownPaymentPct": null,
+        "installments": null,
+        "installmentsInterest": null,
+        "directBillOnly": false,
+        "noExternalFinancing": false,
+        "dpUpfront": false,
+        "excludedPaymentMethods": ["American Express"]
+      },
+      "service": {
+        "notes": [
+          "Loss Runs de pólizas prefijo CP: solicitar a CAIP (Phone 8007775304, Fax 8882406630).",
+          "Cartas 'Reconocimiento de conductores inglés/español' obligatorias para todas las pólizas que se activen.",
+          "Quote Comment: hipervínculo para nota de quién actualizó la Quote por última vez."
+        ],
+        "raw": [
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Estas cartas deben ser enviadas para todas las pólizas que se activen “Reconocimiento de conductores inglés/español”.", "needsReview": false }
+        ],
+        "responseTime": null,
+        "businessHours": null,
+        "contacts": [
+          { "name": "CAIP", "phone": "8007775304", "note": "Solicitudes de Loss Runs para pólizas con prefijo CP. Fax 8882406630." }
+        ],
+        "raterUrl": null
+      },
+      "technology": {
+        "notes": [
+          "ELD/Smart Haul, Snapshot ProView y dashcam (motive) son programas de descuento por telemática; no obligatorios.",
+          "Marcas ELD con descuento mayor: motive, Geotab, Omnitracs (5%-20%).",
+          "USDOT debe hacer Match: no está permitido seleccionar la opción de que el USDOT no hace Match; en todos los casos se debe poner que Sí para que el sistema arroje inmediatamente si es elegible; si no es elegible, es una póliza que NO se puede vender con Progressive.",
+          "Aunque sea NTL se debe poner el USDOT en todas las quotes en FAO.",
+          "La información del USDOT se obtiene el tercer jueves de cada mes y puede cambiar de elegible a inelegible o viceversa; un negocio cotizado antes del tercer jueves que resultó inaceptable tiene segunda oportunidad después de la actualización."
+        ],
+        "raw": [
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-No está permitido seleccionar la opción de que el USDOT no hace Match, en todos los casos debemos poner que Sí, para que el sistema arroje inmediatamente si el USDOT es elegible o no lo es, y si No es elegible, sepamos desde el inicio que es una póliza que NO se puede vender con Progressive.", "needsReview": false },
+          { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Aunque sea NTL se debe poner el USDOT en todas las quotes en FAO.", "needsReview": false },
+          { "file": "progressive_4.png", "slide": 4, "section": "Nota importante", "rawText": "la información del USDOT que usa Progressive para sus quotes es obtenida el tercer Jueves de cada mes y puede cambiar de elegible a inelegible o viceversa. En otras palabras, si se cotizó un negocio antes del tercer Jueves del mes y resultó inaceptable, se tiene una segunda oportunidad de venderlo después de la actualización del USDOT.", "needsReview": false }
+        ],
+        "eldRequired": false,
+        "eldMinDataDays": null,
+        "allowedEldProviders": ["motive", "Geotab", "Omnitracs"],
+        "telematicsRequired": false,
+        "dashcamRequired": false,
+        "camerasRequired": false,
+        "usdotMatchRequired": true,
+        "usdotRefreshNote": "La información del USDOT se obtiene el tercer Jueves de cada mes y puede cambiar de elegible a inelegible o viceversa; negocios inaceptables antes del tercer jueves tienen segunda oportunidad tras la actualización."
+      },
+      "endorsements": {
+        "notes": ["Endorsements: mismo proceso que rige para endosos con MGA, incluyendo la forma de endoso; se solicitan por correo electrónico listando el número de caso al correo correspondiente; cada endoso debe ser procesado por Dotribe para una póliza documentada al 100%; si el cambio genera incremento o disminución de premium, QC Endorsements reportará con copia al asesor, líder y financiera.", "No hay activación in-house de endosos: QC Endorsements realiza estimados y activaciones; asesores y líderes no cuentan con el consentimiento de activar Endorsements (también en additionalAuthorities).", "QC valida que los procesos de endoso se realicen correctamente; asesor y líder deben proveer los ítems que QC solicite (grabaciones de llamadas, explicaciones o soportes) (también en additionalAuthorities).", "Durante los 15 días que toma un cambio de agente (AOR), si el cliente desea un cambio en su póliza debe ser él quien llame a Progressive (también en bor)."],
+        "allowed": "accepted",
+        "process": { "requestChannel": "Correo electrónico listando el número de caso al correo correspondiente; mismo proceso que endosos con MGA, incluyendo la forma de endoso", "processedBy": "Dotribe (póliza documentada al 100%)", "activationVia": "QC Endorsements", "inHouseActivation": false, "estimateAvailable": true },
+        "rules": [
+          {
+            "type": "ADD_VEHICLE",
+            "disposition": "accepted",
+            "maxCount": 3,
+            "windowMonths": 6,
+            "overLimitConsequence": "Alerta para Progressive; pueden cancelar la póliza (endosos de más de 3 unidades en 6 meses: inaceptable)",
+            "requiredDocuments": ["Lease agreements, Bills of sale o documentos probatorios de la adición/eliminación del vehículo"],
+            "note": "Regla de elegibilidad duplicada en vehicles.tiers (mismo raw).",
+            "raw": [
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Endosos de más de 3 unidades en un periodo de 6 meses.", "needsReview": false },
+              { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Agregar más de 3 unidades en un periodo de 6 meses es una alerta para Progressive y pueden cancelar la póliza.", "needsReview": false },
+              { "file": "progressive_4.png", "slide": 4, "section": "Nota importante", "rawText": "-Es necesario presentar Lease agreements, Bills of sale o documentos probatorios de las eliminaciones o adiciones de vehículos en los endosos.", "needsReview": false }
+            ]
+          },
+          {
+            "type": "REMOVE_VEHICLE",
+            "disposition": "accepted",
+            "requiredDocuments": ["Lease agreements, Bills of sale o documentos probatorios de la adición/eliminación del vehículo"],
+            "raw": [
+              { "file": "progressive_4.png", "slide": 4, "section": "Nota importante", "rawText": "-Es necesario presentar Lease agreements, Bills of sale o documentos probatorios de las eliminaciones o adiciones de vehículos en los endosos.", "needsReview": false }
+            ]
+          },
+          {
+            "type": "ADD_DRIVER",
+            "disposition": "accepted",
+            "conditions": ["EXC: ingresar drivers con mal historial"],
+            "note": "También en drivers.violations.",
+            "raw": [
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Ingresar y remover drivers con mal historial.", "needsReview": false }
+            ]
+          },
+          {
+            "type": "REMOVE_DRIVER",
+            "disposition": "accepted",
+            "conditions": ["EXC: remover drivers con mal historial", "Enviar la forma de exclusión del estado (CA, FL, TX)"],
+            "requiredDocuments": ["Driver exclusion form del estado"],
+            "forms": [
+              { "name": "Driver exclusion form CA", "states": ["CA"], "note": "CA no está en accessStates; la forma se menciona tal cual el slide" },
+              { "name": "Exclusion form FL", "states": ["FL"] },
+              { "name": "Exclusion form TX", "states": ["TX"] }
+            ],
+            "raw": [
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Ingresar y remover drivers con mal historial.", "needsReview": false },
+              { "file": "progressive_3.png", "slide": 3, "section": "Generalidades", "rawText": "-Cuando se desea remover o excluir un driver se debe enviar el driver exclusion form CA, exclusion form FL, exclusion form TX.", "needsReview": false }
+            ]
+          },
+          {
+            "type": "EXCLUDE_DRIVER",
+            "disposition": "accepted",
+            "requiredDocuments": ["Driver exclusion form del estado"],
+            "forms": [
+              { "name": "Driver exclusion form CA", "states": ["CA"], "note": "CA no está en accessStates; la forma se menciona tal cual el slide" },
+              { "name": "Exclusion form FL", "states": ["FL"] },
+              { "name": "Exclusion form TX", "states": ["TX"] }
+            ],
+            "raw": [
+              { "file": "progressive_3.png", "slide": 3, "section": "Generalidades", "rawText": "-Cuando se desea remover o excluir un driver se debe enviar el driver exclusion form CA, exclusion form FL, exclusion form TX.", "needsReview": false }
+            ]
+          },
+          {
+            "type": "ADD_COVERAGE",
+            "disposition": "accepted",
+            "coverages": ["RENTAL_REIMBURSEMENT", "DOWNTIME_RENTAL"],
+            "conditions": ["Se agregan por endorsement en el PhD"],
+            "raw": [
+              { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Pueden agregar por endorsement Rental Reimbursement y Downtime Rental en el PhD", "needsReview": false }
+            ]
+          },
+          {
+            "type": "ADD_COVERAGE",
+            "disposition": "accepted",
+            "coverages": ["TI"],
+            "conditions": ["Límite máximo $80,000.00 con deducible $2,000.00", "No es necesario enviar soporte del contrato del TI con el broker", "Es necesaria una llamada donde se le explica al cliente que debe proveerse en caso de un claim", "Monoline Trailer Interchange no es posible"],
+            "note": "Límites también en coverages.limits.",
+            "raw": [
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-No es posible cotizar Monoline Trailer Interchange", "needsReview": false },
+              { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Para vender trailer interchange, no es necesario enviar soporte del contrato del TI con el broker, pero para adquirir dicha coberturas, es necesaria una llamada donde se le explica al cliente que este debe proveerse en caso de un claim.", "needsReview": false },
+              { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Endosos para Trailer interchange: El límite máximo para la cobertura de trailer interchange es de $80,000.00  con Ded  $2,000.00", "needsReview": false }
+            ]
+          },
+          {
+            "type": "CHANGE_PAYMENT_METHOD",
+            "disposition": "accepted",
+            "conditions": ["Cancelación de EFT: 3 días hábiles antes de la deducción de la cuenta bancaria o tarjeta de crédito"],
+            "leadTimeDays": 3,
+            "note": "leadTimeDays en días hábiles. También en financing.",
+            "raw": [
+              { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Para realizar cancelación de EFT esta se debe de realizar 3 días hábiles antes de que se realice la deducción de la cuenta bancaria o tarjeta de crédito.", "needsReview": false }
+            ]
+          }
+        ],
+        "cancellation": {
+          "reasonsTriggeringCarrierCancel": ["Agregar más de 3 unidades en un periodo de 6 meses"],
+          "note": "Pago de renovación: si se tomó antes de la fecha de efectividad y el cliente encuentra un precio más competitivo con otra compañía, se le puede devolver el dinero siempre que muestre la página de declaración (puede mostrarla luego de la fecha de efectividad) y demuestre que le renovaron el día que tenía que renovar.",
+          "raw": [
+            { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Si le toman el pago de su renovación a un cliente antes de su fecha de efectividad y este encuentra un precio más competitivo con otra compañía, le pueden devolver su dinero siempre y cuando muestre página de declaración, ésta la puede mostrar luego de la fecha de efectividad, pero debe demostrar que le renovaron el día que tenía que renovar.", "needsReview": false },
+            { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Agregar más de 3 unidades en un periodo de 6 meses es una alerta para Progressive y pueden cancelar la póliza.", "needsReview": false }
+          ]
+        },
+        "raw": [
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-En el caso de los endorsements, aplicará el mismo proceso que rige actualmente para endosos con MGA, incluyendo la forma de endoso, y solicitarse por medio de correo electrónico listando el número de caso al correo correspondiente. Cada endoso debe ser procesado por Dotribe para una póliza documentada al 100%, QC Endorsements será el encargado de realizar estimados y hacer las activaciones de éstos. Si el cambio realizado generó incremento o disminución en el premium, QC Endorsements, reportará con copia al asesor, líder y financiera para sus registros.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-El proceso de activación de AOR’s (cambio de agente) y Endorsements con Progressive debe gestionarse a través del departamento de QC.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-El tiempo que Progressive tomará para hacer el cambio de agente, será de 15 días, entre estos días, si el cliente desea hacer un cambio en su póliza, deberá ser él (el cliente) quien llame a Progressive a solicitarlo.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-Asesores y líderes no cuentan con el consentimiento de activar AORs ni Endorsements.", "needsReview": false },
+          { "file": "progressive_7.png", "slide": 7, "section": "Proceso de Endorsements y AORs (cambios de agente)", "rawText": "-QC hará la validación necesaria para garantizar que tanto los procesos de endoso como AORs se realicen correctamente, esto quiere decir, que tanto asesor como líder son los responsables de velar por la transparencia total de las solicitudes, por lo que deberán proveer todos los ítems que QC solicite, como pueden ser grabaciones de llamadas, explicaciones o soportes.", "needsReview": false }
+        ]
+      },
+      "additionalContracts": {
+        "notes": ["Inaceptable con filings: omitir unidades que pertenecen al cliente cuando se requieren filings; información de la póliza diferente a la de los filings; cotizar filings sin permisos creados."],
+        "raw": [
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Omitir unidades que pertenecen al cliente cuando se requieren filings", "needsReview": false },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Información de la póliza, diferente a la de los filings.", "needsReview": false },
+          { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Cotizar filings sin permisos creados.", "needsReview": false }
+        ],
+        "items": [
+          {
+            "type": "ADDITIONAL_INSURED",
+            "disposition": "accepted",
+            "issuance": "blanket",
+            "blanketDisposition": "accepted",
+            "states": { "mode": "listed", "states": ["TX", "OK"], "excluded": [], "note": "Sólo disponible en TX y OK" },
+            "note": "Blanket Additional Insured (confirmado por el usuario 2026-12-03: Progressive ofrece blanket Waiver y blanket Additional Insured, sólo en TX y OK). COIs con esta información se piden por teléfono (ver certificates).",
+            "raw": [
+              { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Blanket Waiver y/o Additional Insured sólo están disponibles en Texas (TX) y Oklahoma (OK).", "needsReview": false }
+            ]
+          },
+          {
+            "type": "WAIVER_OF_SUBROGATION",
+            "disposition": "accepted",
+            "issuance": "blanket",
+            "blanketDisposition": "accepted",
+            "states": { "mode": "listed", "states": ["TX", "OK"], "excluded": [], "note": "Sólo disponible en TX y OK" },
+            "raw": [
+              { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-Blanket Waiver y/o Additional Insured sólo están disponibles en Texas (TX) y Oklahoma (OK).", "needsReview": false }
+            ],
+            "note": "Blanket Waiver of Subrogation (confirmado por el usuario 2026-12-03), sólo en TX y OK."
+          },
+          {
+            "type": "BMC_34",
+            "disposition": "excluded",
+            "appliesToCoverages": ["MTC"],
+            "note": "No hacen filing federal para el cargo (BMC-34).",
+            "raw": [
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-No hacen filing federal para el cargo (BMC-34)", "needsReview": false }
+            ]
+          },
+          {
+            "type": "FEDERAL_FILING",
+            "disposition": "accepted",
+            "conditions": ["Negocios nuevos que soliciten filings federales con menos de 500 millas son inaceptables: el sistema no permitirá continuar (radio ≥500 millas)"],
+            "note": "Regla de elegibilidad también en businessExperience y operationRadius.",
+            "raw": [
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Negocios nuevos que soliciten filings federales con menos de 500 millas son inaceptables, el sistema no permitirá continuar.", "needsReview": false }
+            ]
+          },
+          {
+            "type": "UIIA",
+            "disposition": "excluded",
+            "note": "Riesgos que necesiten el UIIA: inaceptables (también en crossMarketRules).",
+            "raw": [
+              { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Riesgos que necesiten el UIIA", "needsReview": false }
+            ]
+          }
+        ],
+        "certificates": {
+          "selfServicePortal": "FAO",
+          "limitations": ["COIs generados en FAO no incluyen la información de Blanket Waiver o AI"],
+          "contacts": [
+            { "phone": "877-776-2436", "note": "COIs con información de Blanket Waiver o Additional Insured" }
+          ],
+          "raw": [
+            { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-COIs generados en FAO no incluyen la información de Blanket Waiver o AI, se debe llamar a 877-776-2436 para obtener uno.", "needsReview": false }
+          ]
+        }
+      },
+      "crossMarketRules": [
+        {
+          "kind": "no_requote",
+          "target": "Progressive",
+          "rule": "No se puede recotizar clientes que estén con Progressive con agentes diferentes ni con nosotros mismos; tampoco clientes que hayan sido cancelados con Progressive por razones de UW.",
+          "disposition": "excluded",
+          "note": "Slide 1, Inaceptable."
+        },
+        {
+          "kind": "duplicate_entity",
+          "target": "Progressive",
+          "rule": "No se pueden vender 2 pólizas diferentes para un mismo cliente (no NTL separado de una Liability).",
+          "disposition": "excluded",
+          "note": "Slide 1, Inaceptable."
+        },
+        {
+          "kind": "system_check",
+          "target": "UIIA",
+          "rule": "Riesgos que necesiten el UIIA: inaceptables.",
+          "disposition": "excluded",
+          "note": "Slide 1, Inaceptable."
+        },
+        {
+          "kind": "system_check",
+          "target": "Safer OUT OF SERVICE",
+          "rule": "Un cliente que en el Safer tenga la frase OUT OF SERVICE no es aplicable para Progressive (evitar cotizarlos).",
+          "disposition": "excluded",
+          "note": "Slide 1, Inaceptable."
+        },
+        {
+          "kind": "system_check",
+          "target": "USDOT",
+          "rule": "El USDOT debe hacer Match (siempre seleccionar Sí); si no es elegible, la póliza NO se puede vender con Progressive. La data se actualiza el tercer jueves de cada mes.",
+          "disposition": "excluded",
+          "note": "Slides 2 y 4."
+        }
+      ],
+      "referrals": [],
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "status": "active",
+      "needsReview": true,
+      "reviewNotes": [
+        "Descuento paid-in-full: bullets ES 17% (1 año) / 13% (6 meses) vs imagen EN 15% (slide 5). Ambos conservados en pricing.discounts con needsReview.",
+        "MO (Missouri) aparece en la lista de estados que aceptan licencia mexicana (slide 6) pero no está en accessStates (slide 1).",
+        "Estacionar vehículos en múltiples estados: inaceptable para pólizas regulares (slide 1) vs permitido para flotas (slide 6); distinguir alcance.",
+        "CA aparece en las formas de exclusión de drivers (exclusion form CA, ver endorsements.rules EXCLUDE_DRIVER/REMOVE_DRIVER) pero no está en accessStates.",
+        "Texto '10%30%' del dashcam motive se interpreta como 10%-30%."
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "slug": "progressive-direct",
+      "displayName": "Progressive (directo)",
+      "mga": null,
+      "carrier": "progressive",
+      "isDirect": true,
+      "guidelineSets": ["progressive-direct"],
+      "mgaGeneralSet": null,
+      "prefilter": {
+        "states": ["TX", "FL", "AZ", "NM", "NV", "CO", "GA", "NC", "OK", "IL", "AR", "DE", "ID", "ME", "MN", "MS", "MT", "ND", "NE", "NH", "RI", "SC", "TN", "UT", "VA", "WV", "WY", "VT", "AL", "NJ", "KS", "MD", "PA", "KY"],
+        "statesMode": "listed",
+        "postalCode": { "excluded": [], "only": [] },
+        "geoRestrictions": [
+          { "level": "state", "rule": "garaging_distance" }
+        ],
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "case_by_case", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": 20, "trailersMax": 20, "maxWithTrailers": 40 },
+        "operationRadius": {
+          "unlimitedAllowed": true,
+          "minMiles": null,
+          "maxMiles": null,
+          "localAllowed": true,
+          "intermediateAllowed": true,
+          "longHaulAllowed": true,
+          "intrastateAllowed": null,
+          "interstateRequired": false
+        },
+        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "Sin lista restrictiva; expediter no puede cargar autos; restricciones de basura/escombros y logging/dirt/sand/gravel son de descuentos, no de appetite." },
+        "operationTypes": {
+          "allowAny": true,
+          "accepted": [],
+          "excluded": ["BUSES", "HOUSEHOLD_GOODS"],
+          "caseByCase": [],
+          "note": "any auto en trucker operation EXC (solo business auto); private property cargando vehículos EXC; grúas = Towing (no Auto Hauler); auto haulers fuera del estado mín $1M liability FMCSA; expediter >16,000 lbs GVW sin tractores, fuera de 100 millas, bienes no autos (si no, Other Trucking For Hire); MTC Household Movers: el sistema lo permite pero no cubre y se remueve."
+        },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "Sin allow-list general; NTL restringe a tractors/straight trucks/vans/pickups fifth-wheel (hotshotters) y refrigerated/flatbed/dump/stake >16,000 lbs GVW; expediter excluye tractores." },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "Flotas: cada tractor debe tener un trailer listado; hasta 20 trailers (portal 31)." },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "annualMileagePerUnitMax": null,
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["AL", "APD", "MTC", "NTL", "TI", "GL"], "notOffered": [], "monolineAllowed": false },
+        "additionalContracts": { "offered": ["ADDITIONAL_INSURED", "WAIVER_OF_SUBROGATION", "FEDERAL_FILING"], "blanketOffered": ["ADDITIONAL_INSURED", "WAIVER_OF_SUBROGATION"], "blanketNotOffered": [], "notOffered": ["BMC_34", "UIIA"] },
+        "drivers": {
+          "minAge": null,
+          "maxAge": null,
+          "minCdlYears": null,
+          "usLicenseRequired": false,
+          "baseStateLicenseRequired": false,
+          "mexican": "accepted",
+          "maxMexicanPct": null,
+          "international": "not_applicable",
+          "maxInternationalPct": null,
+          "outOfStateLicense": "not_applicable",
+          "ownerMustDrive": false,
+          "ownerExcludable": "not_applicable",
+          "maxMinor36m": null,
+          "maxMajor36m": null,
+          "maxAccidents36m": null,
+          "maxAlerts": null,
+          "unsafeAlertDecline": false,
+          "issScoreMax": null, "mexicanStates": ["AL", "AR", "CO", "FL", "GA", "IL", "MN", "MO", "NC", "PA", "SC", "TN", "TX"], "mexicanNoCoverageStates": ["TX"]
+        },
+        "stateRules": [
+          { "states": ["NM"], "note": "Límite AL por entidad (Individual/Sole Proprietorship) × units: ver coverages.limitTiers; corporaciones sin restricción." },
+          { "states": ["AL", "AR", "CO", "FL", "GA", "IL", "MN", "MO", "NC", "PA", "SC", "TN"], "note": "Licencia mexicana aceptada (MO fuera de accessStates: needsReview)." },
+          { "states": ["TX"], "note": "Licencia mexicana accepted_without_coverage: se agrega pero no cubre en claim." },
+          { "states": ["TX", "GA"], "note": "AOR excluido." },
+          { "states": ["MD"], "note": "AOR suspendido; sólo contra-AOR dentro de 15 días de la notificación." },
+          { "states": ["TX", "OK"], "note": "Blanket Waiver y blanket Additional Insured sólo disponibles aquí (additionalContracts.items con states TX/OK)." },
+          { "states": ["FL"], "note": "Pólizas personales: EXC >=3 claims PIP en los últimos 60 meses." }
+        ],
+        "reviewFlags": [
+          "garaging_proof_over_15_miles",
+          "fleet_min_3_years_in_business (>=10 unidades)",
+          "newBusiness_federal_filings_radius_min_500 (sistema no continúa si <500)",
+          "expediter_radius_over_100_miles",
+          "portal_max_9_power_units_31_trailers",
+          "units_add_over_3_in_6_months_alert_cancel",
+          "camaleones_shared_units_excluded",
+          "parking_multiple_states_regular_vs_fleet",
+          "drivers_bad_history_add_or_remove_excluded",
+          "drivers_exclusion_forms_CA_FL_TX",
+          "drivers.mexican_TX_no_coverage",
+          "drivers.mexican_MO_outside_accessStates",
+          "NM_limit_tiers_individual_sole_proprietorship",
+          "auto_hauler_out_of_state_min_1M_FMCSA",
+          "MTC_household_movers_no_coverage_removed",
+          "GL_installations_excluded",
+          "personal_auto_requires_liability",
+          "no_two_policies_same_client_NTL_with_liability",
+          "TI_monoline_excluded",
+          "TI_limit_80k_ded_2k_contract_call",
+          "crossMarket.no_requote_Progressive_or_UW_cancelled",
+          "crossMarket.UIIA_required_excluded",
+          "crossMarket.Safer_OUT_OF_SERVICE_excluded",
+          "crossMarket.USDOT_match_required_third_thursday_refresh",
+          "lossHistory.CP_prefix_CAIP_loss_runs",
+          "lossHistory.FL_personal_3plus_PIP_claims_60m_excluded",
+          "bor.call_Progressive_not_FAO_QC_Dotribe",
+          "bor.MD_suspended_counterAOR_15_days",
+          "bor.midterm_no_commission_no_portal",
+          "bor.digital_signature_hellosign_conditions",
+          "smartHaul_excluded_no_USDOT_or_no_AL",
+          "discounts_paid_in_full_ES_vs_EN",
+          "financing.American_Express_excluded",
+          "financing.EIN_required_corporation_binder",
+          "financing.financial_responsible_same_insured",
+          "filings_policy_info_mismatch_excluded",
+          "filings_quote_without_permits_excluded",
+          "filings_omit_client_units_excluded",
+          "blanket_AI_WAIVER_only_TX_OK",
+          "submission_fleet_15_business_days_45_for_3pct"
+        ]
+      },
+      "amBestRating": "A+ (Superior)",
+      "admittedStatus": "admitted",
+      "responseTime": null,
+      "status": "active",
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": true,
+      "reviewNotes": [
+        "Descuento paid-in-full ES (17%/13%) vs EN (15%): pendiente confirmar.",
+        "MO en lista de licencia mexicana pero fuera de accessStates.",
+        "Parqueo en múltiples estados: EXC pólizas regulares vs permitido flotas.",
+        "CA en formas de exclusión de drivers pero fuera de accessStates."
+      ]
+    }
+  ]
+}

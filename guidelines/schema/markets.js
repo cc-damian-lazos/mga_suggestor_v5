@@ -41,6 +41,7 @@ const PfGeoSchema = new Schema({
   rule: { type: String, enum: GEO_RULES },
   maxMileagePct: { type: Number },
   program: { type: String },
+  excludeUnderYears: { type: Number }, // en esa zona: con menos años se excluye; con más, caso por caso
 }, { _id: false });
 
 const PfStateRuleSchema = new Schema({
@@ -52,10 +53,64 @@ const PfStateRuleSchema = new Schema({
   note: { type: String },
 }, { _id: false });
 
+/** Condiciones que deben darse TODAS a la vez ("new venture + Illinois"). Campo ausente = no condiciona. */
+const PfConditionalRuleSchema = new Schema({
+  states: { type: [String], enum: US_STATES, default: [] },
+  underYears: { type: Number },        // new venture, o menos de N años en el negocio
+  unitsUnder: { type: Number },        // menos de N unidades de potencia
+  unitsOver: { type: Number },         // más de N unidades de potencia
+  lossRatioOver: { type: Number },     // loss ratio mayor que N %
+  radiusMilesOver: { type: Number },   // opera a más de N millas
+  radiusMilesUnder: { type: Number },  // opera a menos de N millas
+  unitsOverDrivers: { type: Boolean }, // más unidades de potencia que conductores
+  driverAgeUnder: { type: Number },    // el conductor más joven tiene menos de N años
+  cdlYearsUnder: { type: Number },     // algún conductor con menos de N años de CDL
+  minorOver: { type: Number },         // más de N violaciones menores (36 meses)
+  majorOver: { type: Number },         // más de N violaciones mayores (36 meses)
+  accidentsOver: { type: Number },     // más de N accidentes (36 meses)
+  vehicleAgeOver: { type: Number },    // la unidad más vieja tiene más de N años
+  modelYearBefore: { type: Number },   // la unidad más vieja es de un año-modelo anterior a N
+  ownerExcluded: { type: Boolean },    // se pide excluir al dueño
+  coveragesBeyond: { type: [String], enum: COVERAGE_TYPES, default: [] }, // pide algo fuera de esta lista
+  // la regla NO aplica si el cliente coincide con alguna de estas señales
+  unless: {
+    unitTypes: { type: [String], enum: VEHICLE_TYPES, default: [] },
+    trailerTypes: { type: [String], enum: C.TRAILER_TYPES, default: [] },
+    operationTypes: { type: [String], enum: OPERATION_TYPES, default: [] },
+    commodities: { type: [String], enum: COMMODITIES, default: [] },
+  },
+  interstate: { type: Boolean },       // el cliente cruza (true) o no cruza (false) estados
+  limitedRadius: { type: Boolean },    // true = radio local/intermedio o solo intraestatal
+  ownerDrives: { type: Boolean },
+  // señales de carga/operación: basta con que el cliente coincida en UNA de las cuatro listas
+  unitTypes: { type: [String], enum: VEHICLE_TYPES, default: [] },
+  trailerTypes: { type: [String], enum: C.TRAILER_TYPES, default: [] },
+  operationTypes: { type: [String], enum: OPERATION_TYPES, default: [] },
+  commodities: { type: [String], enum: COMMODITIES, default: [] },
+  effect: { type: String, enum: ['excluded', 'case_by_case'], required: true },
+  removesCoverages: { type: [String], enum: COVERAGE_TYPES, default: [] }, // solo quita estas coberturas
+  note: { type: String, required: true },   // regla original resumida y de qué set viene
+}, { _id: false });
+
+/** La MGA publica una lámina por lista de estados: en estos estados rige solo parte de la ficha. */
+const PfStateVariantSchema = new Schema({
+  states: { type: [String], enum: US_STATES, default: [] },
+  note: { type: String, required: true },
+  // lo que dice la ficha general pero no la lámina de estos estados → el market queda como alternativo
+  notDocumented: {
+    operationTypes: { type: [String], enum: OPERATION_TYPES, default: [] },
+    commodities: { type: [String], enum: COMMODITIES, default: [] },
+    unitTypes: { type: [String], enum: VEHICLE_TYPES, default: [] },
+  },
+  // campos del prefilter que se reemplazan enteros; el cargador los valida como parte del prefilter
+  replace: { type: Schema.Types.Mixed },
+}, { _id: false });
+
 const PrefilterSchema = new Schema({
   // geografía
   states: { type: [String], enum: US_STATES, default: [] },   // expandido y concreto
   statesMode: { type: String, enum: STATE_MODES, default: 'listed' },
+  excludedStates: { type: [String], enum: US_STATES, default: [] }, // para all_licensed "excepto ..."
   postalCode: { excluded: { type: [String], default: [] }, only: { type: [String], default: [] } },
   geoRestrictions: { type: [PfGeoSchema], default: [] },
 
@@ -69,7 +124,12 @@ const PrefilterSchema = new Schema({
   },
 
   // tamaño
-  units: { min: { type: Number, default: null }, max: { type: Number, default: null }, trailersMax: { type: Number, default: null } },
+  units: {
+    min: { type: Number, default: null },
+    max: { type: Number, default: null },
+    trailersMax: { type: Number, default: null },
+    maxWithTrailers: { type: Number, default: null }, // tope si cada unidad de potencia lleva su trailer
+  },
 
   // radio
   operationRadius: {
@@ -90,7 +150,11 @@ const PrefilterSchema = new Schema({
   trailerTypes: { type: pfListOf(C.TRAILER_TYPES), default: () => ({}) }, // trailers (espeja vehicles.acceptedTrailerTypes)
 
   // vehículos
-  vehicleAge: { maxYears: { type: Number, default: null }, minModelYear: { type: Number, default: null } },
+  vehicleAge: {
+    maxYears: { type: Number, default: null },
+    minModelYear: { type: Number, default: null },
+    reviewOverYears: { type: Number, default: null }, // más viejo que esto: lo revisa el underwriter
+  },
   gvwLbs: { min: { type: Number, default: null }, max: { type: Number, default: null } },
   annualMileagePerUnitMax: { type: Number, default: null },
 
@@ -105,6 +169,7 @@ const PrefilterSchema = new Schema({
     offered: { type: [String], enum: COVERAGE_TYPES, default: [] },
     notOffered: { type: [String], enum: COVERAGE_TYPES, default: [] },
     monolineAllowed: { type: Boolean, default: null },
+    monolineNotAllowed: { type: [String], enum: COVERAGE_TYPES, default: [] }, // solo estas no se venden solas
   },
 
   // contratos adicionales / filings (proyección de guidelineSets.additionalContracts.items).
@@ -121,11 +186,16 @@ const PrefilterSchema = new Schema({
   drivers: {
     minAge: { type: Number, default: null },
     maxAge: { type: Number, default: null },
+    reviewUnderAge: { type: Number, default: null },       // más joven que esto: lo revisa el underwriter
+    reviewOverAge: { type: Number, default: null },        // mayor que esto: lo revisa el underwriter
+    reviewUnderCdlYears: { type: Number, default: null },  // menos CDL que esto: lo revisa el underwriter
     minCdlYears: { type: Number, default: null },
     usLicenseRequired: { type: Boolean, default: false },
     baseStateLicenseRequired: { type: Boolean, default: false },
     mexican: { type: String, enum: DISPOSITION, default: 'not_applicable' },
     maxMexicanPct: { type: Number, default: null },
+    mexicanStates: { type: [String], enum: US_STATES, default: [] },           // si hay lista, solo en estos estados
+    mexicanNoCoverageStates: { type: [String], enum: US_STATES, default: [] }, // se agregan pero sin cobertura
     international: { type: String, enum: DISPOSITION, default: 'not_applicable' },
     maxInternationalPct: { type: Number, default: null },
     outOfStateLicense: { type: String, enum: DISPOSITION, default: 'not_applicable' },
@@ -139,8 +209,21 @@ const PrefilterSchema = new Schema({
     issScoreMax: { type: Number, default: null },
   },
 
+  // programas de nicho: el cliente debe coincidir en AL MENOS UNA de estas señales
+  requiresAny: {
+    unitTypes: { type: [String], enum: VEHICLE_TYPES, default: [] },
+    trailerTypes: { type: [String], enum: C.TRAILER_TYPES, default: [] },
+    operationTypes: { type: [String], enum: OPERATION_TYPES, default: [] },
+    commodities: { type: [String], enum: COMMODITIES, default: [] },
+  },
+
+  // reglas con condiciones combinadas (normalmente heredadas de la MGA o de la compañía)
+  conditionalRules: { type: [PfConditionalRuleSchema], default: [] },
+
   // overrides por estado (segunda pasada determinista)
   stateRules: { type: [PfStateRuleSchema], default: [] },
+
+  stateVariants: { type: [PfStateVariantSchema], default: [] },
 
   // aspectos que quedan para el agente (no filtran duro)
   reviewFlags: { type: [String], default: [] },

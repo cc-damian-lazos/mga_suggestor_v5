@@ -330,8 +330,8 @@
                 "rawText": "-Unidades mayores a 15 años, unidades mayores entran bajo consideración del UW",
                 "capturedAt": "2025-12-01",
                 "version": "02",
-                "needsReview": true,
-                "ambiguityNote": "Slide 1 fija año máximo de unidades en 20 años; slide 2 somete las unidades >15 años a consideración del UW. Se modela 15 como umbral CBC y 20 como tope; pendiente de confirmación."
+                "needsReview": false,
+                "ambiguityNote": "Slide 1 fija año máximo de unidades en 20 años; slide 2 somete las unidades >15 años a consideración del UW. Se modela 15 como umbral CBC y 20 como tope; pendiente de confirmación. | Aclaración de la agencia (2026-12-09): se aceptan unidades de hasta 20 años; de más de 15 las revisa el underwriter."
               }
             ]
           }
@@ -344,7 +344,7 @@
             "rawText": "-Año máximo de las unidades: 20 años",
             "capturedAt": "2025-12-01",
             "version": "02",
-            "needsReview": true,
+            "needsReview": false,
             "ambiguityNote": "Contradice parcialmente el slide 2 ('unidades mayores a 15 años entran bajo consideración del UW'); ambos textos conservados."
           },
           {
@@ -385,7 +385,7 @@
             "section": "Aceptable",
             "rawText": "-Pueden aceptar unidades de hasta GVW 33,000",
             "capturedAt": "2025-12-01",
-            "version": "02"
+            "version": "02", "ambiguityNote": "Aclaración de la agencia (2026-12-09): el tope de GVW 33,000 aplica a todos los tipos de unidad que aceptan."
           },
           {
             "file": "a-one_2.png",
@@ -1022,12 +1022,7 @@
       "sourceVersion": "02",
       "status": "active",
       "needsReview": true,
-      "reviewNotes": [
-        "Edad de unidades: 20 años máx (slide 1) vs >15 años bajo consideración del UW (slide 2); se modela 15 como umbral CBC y 20 como tope.",
-        "Commodity 'cereal' aceptable vs 'No grain/feed/hay' excluido en el mismo slide 2; ambos raw conservados.",
-        "'Más de 4 unidades para nuevos negocios' aparece truncado en la lista Aceptable (slide 2) y completo como Inaceptable (slides 1 y 2); se toma como exclusión.",
-        "'Mínima Experiencia de Driver: 3 años - verificar': el slide marca verificar."
-      ]
+      "reviewNotes": ["Commodity 'cereal' aceptable vs 'No grain/feed/hay' excluido en el mismo slide 2; ambos raw conservados.", "'Más de 4 unidades para nuevos negocios' aparece truncado en la lista Aceptable (slide 2) y completo como Inaceptable (slides 1 y 2); se toma como exclusión.", "'Mínima Experiencia de Driver: 3 años - verificar': el slide marca verificar."]
     }
   ],
   "markets": [
@@ -1077,7 +1072,7 @@
           "caseByCase": [],
           "note": "trailers aceptados; triple tractor-trailer trucks excluidos"
         },
-        "vehicleAge": { "maxYears": 20, "minModelYear": null },
+        "vehicleAge": { "maxYears": 20, "minModelYear": null, "reviewOverYears": 15 },
         "gvwLbs": { "min": null, "max": 33000 },
         "lossHistory": { "lossRatioMaxPct": 50, "noLossesYears": null },
         "coverages": { "offered": ["AL", "GL", "UM_UIM", "PIP"], "notOffered": [], "monolineAllowed": null },
@@ -1099,7 +1094,7 @@
           "ownerMustDrive": false,
           "ownerExcludable": "excluded",
           "maxMinor36m": 4,
-          "maxMajor36m": null,
+          "maxMajor36m": 0,
           "maxAccidents36m": 3,
           "maxAlerts": null,
           "unsafeAlertDecline": false,
@@ -1128,18 +1123,13 @@
           "out_of_state_cdl_not_owner",
           "driver_min_experience_verify",
           "non_owned_hired_auto_employee_data"
-        ]
+        ], "conditionalRules": [{"underYears": 1, "unitsOver": 4, "effect": "excluded", "note": "A-One: new ventures con más de 4 unidades son inaceptables (a-one_1)"}, {"unitsOverDrivers": true, "effect": "excluded", "note": "A-One: cada vehículo debe tener su driver (a-one_2)"}]
       },
       "capturedAt": "2025-12-01",
       "sourceVersion": "02",
       "prefilterVersion": 1,
       "needsReview": true,
-      "reviewNotes": [
-        "Edad de unidades 20 vs >15 CBC (contradicción entre slides).",
-        "cereal ACC vs grain/feed/hay EXC.",
-        "Bullet truncado 'Más de 4 unidades para nuevos negocios' en lista Aceptable.",
-        "Experiencia mínima de driver marcada 'verificar' por el slide."
-      ]
+      "reviewNotes": ["cereal ACC vs grain/feed/hay EXC.", "Bullet truncado 'Más de 4 unidades para nuevos negocios' en lista Aceptable.", "Experiencia mínima de driver marcada 'verificar' por el slide."]
     }
   ]
 }

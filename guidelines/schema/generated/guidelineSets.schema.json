@@ -1713,6 +1713,7 @@
             "accepted",
             "excluded",
             "case_by_case",
+            "not_specified",
             null
           ],
           "default": "case_by_case"

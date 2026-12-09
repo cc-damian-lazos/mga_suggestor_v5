@@ -95,12 +95,20 @@ def build_plan(files: list[Path]) -> Plan:
         if m.get("mgaGeneralSet") and m["mgaGeneralSet"] not in chain:
             plan.errors.append(f"{_src(plan, 'markets', slug)} markets/{slug}: "
                                f"mgaGeneralSet '{m['mgaGeneralSet']}' no está en guidelineSets")
+        pf = m.get("prefilter") or {}
+        for v in pf.get("stateVariants") or []:
+            merged = {k: val for k, val in pf.items() if k != "stateVariants"} | (v.get("replace") or {})
+            for err in schemas["markets"].source_errors({**m, "prefilter": merged}):
+                plan.errors.append(f"{_src(plan, 'markets', slug)} markets/{slug}: stateVariants {v.get('states')}: {err}")
         if any(s not in sets for s in chain):
             continue  # ya reportado como referencia rota
         expected = project_additional_contracts(sets[s] for s in chain)
         for d in additional_contracts_drift((m.get("prefilter") or {}).get("additionalContracts"), expected):
             plan.errors.append(f"{_src(plan, 'markets', slug)} markets/{slug}: "
                                f"prefilter.additionalContracts desalineado con la cadena — {d}")
+
+        for st in _excluded_states_leaked(m.get("prefilter") or {}, [sets[s] for s in chain]):
+            plan.errors.append(f"{_src(plan, 'markets', slug)} markets/{slug}: {st}")
 
     # 4) avisos (no bloquean): pendientes de revisión
     for coll in ("guidelineSets", "markets"):
@@ -109,6 +117,25 @@ def build_plan(files: list[Path]) -> Plan:
             if n:
                 plan.warnings.append(f"{coll}/{slug}: {n} marca(s) needsReview pendientes")
     return plan
+
+
+def _excluded_states_leaked(prefilter: dict, chain: list[dict]) -> list[str]:
+    """Estados que un set de la cadena excluye pero el prefilter sigue ofreciendo.
+
+    Un set posterior (más específico) que liste el estado explícitamente gana sobre la exclusión.
+    """
+    excluded: dict[str, str] = {}
+    for gs in chain:
+        access = ((gs.get("accessStates") or {}).get("states")) or {}
+        for st in access.get("states") or []:
+            excluded.pop(st, None)
+        for st in access.get("excluded") or []:
+            excluded[st] = gs["slug"]
+    if prefilter.get("statesMode") == "all_licensed":
+        leaked = set(excluded) - set(prefilter.get("excludedStates") or [])
+    else:
+        leaked = set(excluded) & set(prefilter.get("states") or [])
+    return [f"{st} está excluido por '{excluded[st]}' pero el prefilter lo ofrece" for st in sorted(leaked)]
 
 
 def materialize(plan: Plan, existing: dict[str, dict[str, dict[str, Any]]],

@@ -1,0 +1,1269 @@
+{
+  "organizations": [
+    {
+      "slug": "empire-underwriters",
+      "name": "Empire Underwriters",
+      "legalName": "Empire General Insurance Agency, LLC",
+      "type": "mga",
+      "aliases": ["Empire Underwriters, LLC"],
+      "admittedStatus": "unknown",
+      "notes": [
+        "MGA · Wholesale · Excess & Surplus.",
+        "No hay slide de generalidades de la MGA: los guidelines vienen en dos slides por línea (MTC/GL/Garage y WC), cada uno con su propio grupo de carriers."
+      ],
+      "active": true
+    },
+    {
+      "slug": "united-specialty",
+      "name": "United Specialty Insurance Company",
+      "type": "carrier",
+      "amBestRating": "A",
+      "admittedStatus": "unknown",
+      "active": true
+    },
+    {
+      "slug": "century-insurance",
+      "name": "Century Insurance Company",
+      "type": "carrier",
+      "amBestRating": "B++",
+      "admittedStatus": "unknown",
+      "active": true
+    },
+    {
+      "slug": "westchester-fire",
+      "name": "Westchester Fire Insurance Company",
+      "type": "carrier",
+      "amBestRating": "A++",
+      "admittedStatus": "unknown",
+      "active": true
+    },
+    {
+      "slug": "wr-berkley",
+      "name": "W.R Berkley Corporation",
+      "type": "carrier",
+      "amBestRating": "A",
+      "admittedStatus": "unknown",
+      "active": true
+    },
+    {
+      "slug": "kinsale",
+      "name": "Kinsale Insurance",
+      "type": "carrier",
+      "amBestRating": "A-",
+      "admittedStatus": "unknown",
+      "active": true
+    },
+    {
+      "slug": "state-national",
+      "name": "State National",
+      "type": "carrier",
+      "amBestRating": "A",
+      "admittedStatus": "unknown",
+      "active": true
+    },
+    {
+      "slug": "aig",
+      "name": "AIG",
+      "type": "carrier",
+      "amBestRating": "B",
+      "admittedStatus": "unknown",
+      "active": true
+    },
+    {
+      "slug": "falls-lake",
+      "name": "Falls Lake",
+      "type": "carrier",
+      "amBestRating": "A-",
+      "admittedStatus": "unknown",
+      "active": true
+    },
+    {
+      "slug": "clearspring",
+      "name": "Clearspring",
+      "type": "carrier",
+      "amBestRating": "A-",
+      "admittedStatus": "unknown",
+      "active": true
+    },
+    {
+      "slug": "united-wisconsin",
+      "name": "United Wisconsin",
+      "type": "carrier",
+      "amBestRating": "A",
+      "admittedStatus": "unknown",
+      "active": true
+    }
+  ],
+  "guidelineSets": [
+    {
+      "slug": "empire-mtc-gl-garage",
+      "scope": "carrier",
+      "ownerOrg": "empire-underwriters",
+      "carrierOrg": null,
+      "displayName": "Empire Underwriters — MTC / GL / Garage (United Specialty A, Century Insurance B++, Westchester Fire A++, W.R Berkley A, Kinsale A-)",
+      "accessStates": {
+        "states": {
+          "mode": "listed",
+          "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"]
+        },
+        "raw": [
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "Estados",
+            "rawText": "Estados: Texas (TX), Florida (FL), California (CA), Arizona (AZ), Nevada (NV), Colorado (CO), North Carolina (NC), Alabama (AL)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "coverages": {
+        "offered": {
+          "mode": "allow_list",
+          "accepted": ["MTC", "GL", "GARAGE_DEALERS", "GARAGE_LIABILITY", "DEALERS_OPEN_LOT", "GARAGE_KEEPERS"],
+          "excluded": ["NTL"],
+          "otherLabels": ["Bob Tail"],
+          "note": "Garage-Dealers / Auto Repairs; Garage Keepers Legal Liability. No ofrecen NTL ni Bob Tail."
+        },
+        "raw": [
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "Coberturas",
+            "rawText": "Coberturas: MTC - GL - Garage-Dealers / Auto Repairs - Garage Liability - Dealers Open Lot - Garage Keepers Legal Liability",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-No ofrecen NTL, ni Bob Tail",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "businessExperience": {
+        "yearsInBusiness": {
+          "min": null,
+          "unit": "years",
+          "note": "Sin mínimo duro global; los requisitos de premium/límite dependen de los años en el negocio (ver tiers)"
+        },
+        "newBusiness": "accepted",
+        "newBusinessConditions": [
+          "Con menos de 3 años en el negocio: Cargo máximo $100k y premium mínimo $2,500."
+        ],
+        "tiers": [
+          {
+            "when": {
+              "yearsInBusinessMax": 3,
+              "note": "Menos de 3 años en el negocio"
+            },
+            "then": {
+              "maxCargo": 100000,
+              "minPremium": 2500,
+              "note": "Cargo máximo $100k y premium mínimo $2,500"
+            },
+            "overridesPrevious": false,
+            "raw": [
+              {
+                "file": "empire_underwritters_1.png",
+                "slide": 1,
+                "section": "A tener en cuenta",
+                "rawText": "-Con menos de 3 años en el negocio el Cargo Máximo que hacen es de $100k y el premium mínimo de $2,500.",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "when": {
+              "yearsInBusinessMin": 3,
+              "coverage": "MTC",
+              "note": "Riesgo buscando MTC con 3 o más años en el negocio e historial de pérdidas limpio"
+            },
+            "then": {
+              "minPremium": 1250,
+              "coverageLimitMax": 250000,
+              "note": "Premium mínimo $1,250 y cobertura máxima $250,000"
+            },
+            "overridesPrevious": false,
+            "raw": [
+              {
+                "file": "empire_underwritters_1.png",
+                "slide": 1,
+                "section": "A tener en cuenta",
+                "rawText": "-Si un riesgo buscando MTC tiene 3 o más años en el negocio y con un historial de pérdidas limpio, el premium mínimo será $1,250 y una cobertura máxima de $ 250,000",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          }
+        ],
+        "raw": []
+      },
+      "drivers": {
+        "violations": [
+          {
+            "type": "other",
+            "disposition": "excluded",
+            "condition": "Drivers con varias violaciones",
+            "note": "Serán declinados; el slide no especifica el umbral de 'varias'"
+          }
+        ],
+        "notes": [
+          "MVRs los requiere el underwriter.",
+          "MVRs de todos los drivers para hacer binder (ver submission)."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Drivers con varias violaciones serán declinados.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-MVRs los requiere el underwriter",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "operationTypes": {
+        "list": {
+          "mode": "exclude_list",
+          "excluded": ["AUTO_HAULER"],
+          "otherLabels": ["Bob Tail"],
+          "note": "No aceptan Auto Haulers en ningún estado; no ofrecen NTL ni Bob Tail"
+        },
+        "raw": [
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-No aceptan Auto Haulers en ningún estado.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "lossHistory": {
+        "notes": [
+          "Loss Runs para las coberturas requeridas si ha tenido experiencia anterior (años no especificados)."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Loss Runs para las coberturas requeridas (si ha tenido experiencia anterior)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "submission": {
+        "acordForms": ["125", "126"],
+        "documents": [
+          "Aplicaciones firmadas",
+          "MVRs de todos los drivers (para binder)",
+          "Diligent Effort for TX firmada — SOLO si es con United Specialty",
+          "Copia firmada del finance agreement (para binder)",
+          "Aplicación para solicitud de filings del cargo"
+        ],
+        "notes": [
+          "GL: ACORD forms 125 y 126.",
+          "Requisito por-carrier: el Diligent Effort for TX firmado aplica únicamente cuando el carrier es United Specialty; no aplica a Century, Westchester Fire, W.R Berkley ni Kinsale."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-GL: ACORD forms 125 y 126",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "Requisitos para hacer Binder",
+            "rawText": "-Aplicaciones firmadas",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "Requisitos para hacer Binder",
+            "rawText": "-MVRs de todos los drivers",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "Requisitos para hacer Binder",
+            "rawText": "-Diligent Effort for TX firmada si es con United Specialty",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "Requisitos para hacer Binder",
+            "rawText": "-Copia firmada del finance agreement",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "Requisitos para hacer Binder",
+            "rawText": "-Aplicación para solicitud de filings del cargo",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "financing": {
+        "ownFinancing": true,
+        "thirdParty": ["First Insurance Funding"],
+        "dpUpfront": true,
+        "notes": [
+          "Copia firmada del finance agreement requerida para hacer binder (ver submission)."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Tienen opciones propias de financiamiento pero se puede utilizar First Insurance Funding.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "Requisitos para hacer Binder",
+            "rawText": "-Es necesario pago del DP por adelantado.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "service": {
+        "responseTime": "24–48 horas",
+        "businessHours": "10:00 AM – 7:00 PM",
+        "raw": [
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Trabajan de 10:00 AM hasta las 7:00 PM",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-El tiempo de respuesta a los sometimientos es de entre 24 y 48 horas.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "additionalContracts": {
+        "items": [
+          {
+            "type": "CARGO_FILING",
+            "label": "Filings del cargo",
+            "disposition": "accepted",
+            "issuance": "unknown",
+            "appliesToCoverages": ["MTC"],
+            "conditions": ["Para hacer binder: entregar la aplicación para solicitud de filings del cargo"],
+            "note": "El requisito también sigue en submission.documents (requisitos para hacer binder).",
+            "raw": [
+              { "file": "empire_underwritters_1.png", "slide": 1, "section": "Requisitos para hacer Binder", "rawText": "-Aplicación para solicitud de filings del cargo", "capturedAt": "2025-12-01", "version": "02" }
+            ]
+          }
+        ]
+      },
+      "others": {
+        "notes": [
+          "Los guidelines de este slide aplican a TODOS los carriers listados: United Specialty Insurance Company (A), Century Insurance Company (B++), Westchester Fire Insurance Company (A++), W.R Berkley Corporation (A), Kinsale Insurance (A-).",
+          "Único requisito por-carrier: Diligent Effort for TX firmado solo con United Specialty (ver submission)."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_1.png",
+            "slide": 1,
+            "section": "Carriers",
+            "rawText": "United Specialty Insurance Company (A), Century Insurance Company (B++), Westchester Fire Insurance Company (A++), W.R Berkley Corporation (A), Kinsale Insurance (A-)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "status": "active",
+      "needsReview": false,
+      "reviewNotes": []
+    },
+    {
+      "slug": "empire-wc",
+      "scope": "carrier",
+      "ownerOrg": "empire-underwriters",
+      "carrierOrg": null,
+      "displayName": "Empire Underwriters — Workers Comp (State National A, AIG B, Falls Lake A-, Clearspring A-, United Wisconsin A)",
+      "accessStates": {
+        "states": {
+          "mode": "listed",
+          "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"]
+        },
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Estados",
+            "rawText": "Estados: Texas (TX), Florida (FL), California (CA), Arizona (AZ), Nevada (NV), Colorado (CO), North Carolina (NC), Alabama (AL)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "coverages": {
+        "offered": {
+          "mode": "allow_list",
+          "accepted": ["WC"]
+        },
+        "classCodes": {
+          "wc": [
+            { "code": "7219", "label": "Trucking -Transportation" },
+            { "code": "7228", "label": "Towing Operations" },
+            { "code": "7231", "label": "Amazon Delivery Partners" },
+            { "code": "7231", "label": "Package Delivery" },
+            { "code": "7231", "label": "Parcel Delivery" },
+            { "code": "7332", "label": "Medical Transportation" },
+            { "code": "8293", "label": "Moving and Storage" },
+            { "code": "8293", "label": "Furniture Delivery" },
+            { "code": "8232", "label": "Sand and Gravel" },
+            { "code": "7228", "label": "Cement Trucks" },
+            { "code": "9403", "label": "Refuse Hauling" },
+            { "code": "7219", "label": "Livestock Hauling" },
+            { "code": "8350", "label": "Gas and Oil Dealers" }
+          ],
+          "naicSic": [
+            { "code": "484110", "label": "General Freight Trucking, Local (4212: Local trucking, without storage)" },
+            { "code": "484121", "label": "General Freight Trucking, Long-Distance, Truckload (4213: Trucking, except local)" }
+          ]
+        },
+        "notes": [
+          "Workers Class codes tal cual el slide: el código 7219 aparece duplicado (Trucking -Transportation y Livestock Hauling); se conserva sin corregir, pendiente de confirmar.",
+          "WC también para trabajos que no sean truckeros (ver operationTypes)."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Coberturas",
+            "rawText": "Coberturas: WC",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Workers Class code",
+            "rawText": "Trucking -Transportation - 7219\nTowing Operations - 7228\nAmazon Delivery Partners - 7231\nPackage Delivery -7231\nParcel Delivery -7231\nMedical Transportation - 7332\nMoving and Storage - 8293\nFurniture Delivery -8293\nSand and Gravel - 8232\nCement Trucks - 7228\nRefuse Hauling - 9403\nLivestock Hauling - 7219\nGas and Oil Dealers - 8350",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": true,
+            "ambiguityNote": "El código 7219 se repite para 'Trucking -Transportation' y 'Livestock Hauling' tal cual el slide; posible typo (livestock suele ser 7219 vs otro código); se conserva sin corregir, pendiente de confirmar."
+          },
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "NAIC/SIC Trucking",
+            "rawText": "484110: General Freight Trucking, Local (4212: Local trucking, without storage)\n484121: General Freight Trucking, Long-Distance, Truckload (4213: Trucking, except local)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "businessExperience": {
+        "yearsInBusiness": {
+          "min": null,
+          "unit": "years",
+          "note": "Sin mínimo global: CA exige 2 años; nuevos negocios aceptados en el resto de estados (ver stateRules)"
+        },
+        "newBusiness": "accepted",
+        "newBusinessConditions": [
+          "California (CA): mínimo 2 años en el negocio.",
+          "AZ primera vez con Workers Comp: premium mínimo 25K; con un año previo de cobertura: premium mínimo 10K.",
+          "NV / CO / FL: pueden tomar New Ventures; enviar el Acord 130.",
+          "NC: enviar el Acord 130."
+        ],
+        "tiers": [
+          {
+            "when": {
+              "states": ["AZ"],
+              "coverage": "WC",
+              "firstTimeWithCoverage": true,
+              "note": "Primera vez con Workers Comp en Arizona"
+            },
+            "then": {
+              "minPremium": 25000,
+              "note": "Premium mínimo 25K"
+            },
+            "overridesPrevious": false,
+            "raw": [
+              {
+                "file": "empire_underwritters_2.png",
+                "slide": 2,
+                "section": "Workers Comp en Arizona (AZ)",
+                "rawText": "-Si es la primera vez con Workers Comp el premium mínimo será 25K",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "when": {
+              "states": ["AZ"],
+              "coverage": "WC",
+              "priorCoverageYearsMin": 1,
+              "note": "Un año previo con cobertura en Arizona"
+            },
+            "then": {
+              "minPremium": 10000,
+              "note": "Premium mínimo 10K"
+            },
+            "overridesPrevious": false,
+            "raw": [
+              {
+                "file": "empire_underwritters_2.png",
+                "slide": 2,
+                "section": "Workers Comp en Arizona (AZ)",
+                "rawText": "-Si tiene un año previo con cobertura el premium mínimo será 10K",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          }
+        ],
+        "stateRules": [
+          {
+            "states": ["CA"],
+            "yearsInBusinessMin": 2,
+            "note": "Mínimo 2 años en el negocio para California; nuevos negocios en el resto de estados",
+            "raw": [
+              {
+                "file": "empire_underwritters_2.png",
+                "slide": 2,
+                "section": "Aceptable",
+                "rawText": "-Mínimo 2 años en el negocio para California (CA), nuevos negocios en el resto de estados",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "states": ["NV"],
+            "note": "Pueden tomar New Ventures; enviar el Acord 130",
+            "raw": [
+              {
+                "file": "empire_underwritters_2.png",
+                "slide": 2,
+                "section": "Workers Comp en Nevada (NV)",
+                "rawText": "Workers Comp en Nevada (NV)\nPueden tomar New Ventures\nEnviar el acord 130",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "states": ["CO"],
+            "note": "Pueden tomar New Ventures; enviar el Acord 130",
+            "raw": [
+              {
+                "file": "empire_underwritters_2.png",
+                "slide": 2,
+                "section": "Workers Comp en Colorado (CO)",
+                "rawText": "Workers Comp en Colorado (CO)\nPueden tomar New Ventures\nEnviar el acord 130",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "states": ["FL"],
+            "note": "Pueden tomar New Ventures; enviar el Acord 130",
+            "raw": [
+              {
+                "file": "empire_underwritters_2.png",
+                "slide": 2,
+                "section": "Workers Comp en Florida (FL)",
+                "rawText": "Workers Comp en Florida (FL)\nPueden tomar New Ventures\nEnviar el acord 130",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "states": ["NC"],
+            "note": "Enviar el Acord 130. El slide escribe 'North Carolina (CA)': typo del código de estado, se normaliza a NC.",
+            "raw": [
+              {
+                "file": "empire_underwritters_2.png",
+                "slide": 2,
+                "section": "Workers Comp en North Carolina (CA)",
+                "rawText": "Workers Comp en North Carolina (CA)\nEnviar el acord 130",
+                "capturedAt": "2025-12-01",
+                "version": "02",
+                "needsReview": true,
+                "ambiguityNote": "Typo: el encabezado dice 'North Carolina (CA)' pero el estado es North Carolina (NC); se normaliza a NC conservando el raw tal cual."
+              }
+            ]
+          }
+        ],
+        "raw": []
+      },
+      "operationRadius": {
+        "haulTypes": {
+          "mode": "allow_list",
+          "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL"]
+        },
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Pueden hacer Local, Intermediate y Long Haul.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "operationTypes": {
+        "list": {
+          "mode": "all",
+          "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL"],
+          "note": "También pueden hacer workers comp para otro tipo de trabajos que no sean truckeros (no se limita a trucking)"
+        },
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-También pueden hacer workers comp para otro tipo de trabajos que no sean truckeros",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "lossHistory": {
+        "lossRunsYears": 3,
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Requerimientos",
+            "rawText": "-3 años de pérdidas",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "submission": {
+        "acordForms": ["130"],
+        "applications": [
+          { "name": "Supplemental para trucking" }
+        ],
+        "notes": [
+          "Acord 130 también requerido para New Ventures en NV / CO / FL y para NC (ver businessExperience.stateRules)."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Requerimientos",
+            "rawText": "-Acord 130",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Requerimientos",
+            "rawText": "-Supplemental para trucking.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "pricing": {
+        "minPremium": {
+          "amount": 10000,
+          "currency": "USD",
+          "per": "policy",
+          "note": "Premium mínimo será 10K (AZ primera vez con WC: 25K, ver businessExperience.tiers)"
+        },
+        "notes": [
+          "Payroll mínimo será de $55K a $75K."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Premium mínimo será 10K. Y el Payroll mínimo será de $55K a $75K",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "financing": {
+        "ownFinancing": false,
+        "noExternalFinancing": true,
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Requerimientos",
+            "rawText": "-No aceptan financiamientos.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "service": {
+        "raterUrl": "http://www.rater.coverageloop.com/Account/Login",
+        "notes": [
+          "Online rater Workers comp (coverageloop)."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Online rater Workers comp",
+            "rawText": "Online rater Workers comp\nhttp://www.rater.coverageloop.com/Account/Login",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "others": {
+        "notes": [
+          "Los guidelines de este slide aplican a TODOS los carriers listados: State National (A), AIG (B), Falls Lake (A-), Clearspring (A-), United Wisconsin (A)."
+        ],
+        "raw": [
+          {
+            "file": "empire_underwritters_2.png",
+            "slide": 2,
+            "section": "Carriers",
+            "rawText": "State National (A), AIG (B), Falls Lake (A-), Clearspring (A-), United Wisconsin (A)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "status": "active",
+      "needsReview": true,
+      "reviewNotes": [
+        "Typo 'Workers Comp en North Carolina (CA)': el estado es NC; raw conservado tal cual.",
+        "Class code WC 7219 duplicado (Trucking -Transportation y Livestock Hauling) tal cual el slide; pendiente de confirmar."
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "slug": "empire-united-specialty",
+      "displayName": "United Specialty Insurance Company (A) vía Empire Underwriters — MTC/GL/Garage",
+      "mga": "empire-underwriters",
+      "carrier": "united-specialty",
+      "isDirect": false,
+      "guidelineSets": ["empire-mtc-gl-garage"],
+      "mgaGeneralSet": null,
+      "amBestRating": "A",
+      "admittedStatus": "unknown",
+      "responseTime": "24–48 horas",
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": null, "intermediateAllowed": null, "longHaulAllowed": null, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas en el slide" },
+        "operationTypes": { "allowAny": true, "accepted": [], "excluded": ["AUTO_HAULER"], "caseByCase": [], "note": "Auto Haulers excluidos en todos los estados; no ofrecen NTL ni Bob Tail" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["MTC", "GL", "GARAGE_DEALERS", "GARAGE_LIABILITY", "DEALERS_OPEN_LOT", "GARAGE_KEEPERS"], "notOffered": ["NTL"], "monolineAllowed": null },
+        "additionalContracts": { "offered": ["CARGO_FILING"], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [
+          { "states": ["TX"], "note": "Diligent Effort for TX firmada requerida para binder — requisito exclusivo de United Specialty" }
+        ],
+        "reviewFlags": [
+          "lt_3_years_cargo_max_100k_min_premium_2500",
+          "mtc_3plus_years_clean_min_premium_1250_max_250k",
+          "drivers_multiple_violations_declined",
+          "loss_runs_if_prior_experience",
+          "diligent_effort_tx_united_specialty_only"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": false,
+      "reviewNotes": []
+    },
+    {
+      "slug": "empire-century-insurance",
+      "displayName": "Century Insurance Company (B++) vía Empire Underwriters — MTC/GL/Garage",
+      "mga": "empire-underwriters",
+      "carrier": "century-insurance",
+      "isDirect": false,
+      "guidelineSets": ["empire-mtc-gl-garage"],
+      "mgaGeneralSet": null,
+      "amBestRating": "B++",
+      "admittedStatus": "unknown",
+      "responseTime": "24–48 horas",
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": null, "intermediateAllowed": null, "longHaulAllowed": null, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas en el slide" },
+        "operationTypes": { "allowAny": true, "accepted": [], "excluded": ["AUTO_HAULER"], "caseByCase": [], "note": "Auto Haulers excluidos en todos los estados; no ofrecen NTL ni Bob Tail" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["MTC", "GL", "GARAGE_DEALERS", "GARAGE_LIABILITY", "DEALERS_OPEN_LOT", "GARAGE_KEEPERS"], "notOffered": ["NTL"], "monolineAllowed": null },
+        "additionalContracts": { "offered": ["CARGO_FILING"], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [],
+        "reviewFlags": [
+          "lt_3_years_cargo_max_100k_min_premium_2500",
+          "mtc_3plus_years_clean_min_premium_1250_max_250k",
+          "drivers_multiple_violations_declined",
+          "loss_runs_if_prior_experience"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": false,
+      "reviewNotes": []
+    },
+    {
+      "slug": "empire-westchester-fire",
+      "displayName": "Westchester Fire Insurance Company (A++) vía Empire Underwriters — MTC/GL/Garage",
+      "mga": "empire-underwriters",
+      "carrier": "westchester-fire",
+      "isDirect": false,
+      "guidelineSets": ["empire-mtc-gl-garage"],
+      "mgaGeneralSet": null,
+      "amBestRating": "A++",
+      "admittedStatus": "unknown",
+      "responseTime": "24–48 horas",
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": null, "intermediateAllowed": null, "longHaulAllowed": null, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas en el slide" },
+        "operationTypes": { "allowAny": true, "accepted": [], "excluded": ["AUTO_HAULER"], "caseByCase": [], "note": "Auto Haulers excluidos en todos los estados; no ofrecen NTL ni Bob Tail" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["MTC", "GL", "GARAGE_DEALERS", "GARAGE_LIABILITY", "DEALERS_OPEN_LOT", "GARAGE_KEEPERS"], "notOffered": ["NTL"], "monolineAllowed": null },
+        "additionalContracts": { "offered": ["CARGO_FILING"], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [],
+        "reviewFlags": [
+          "lt_3_years_cargo_max_100k_min_premium_2500",
+          "mtc_3plus_years_clean_min_premium_1250_max_250k",
+          "drivers_multiple_violations_declined",
+          "loss_runs_if_prior_experience"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": false,
+      "reviewNotes": []
+    },
+    {
+      "slug": "empire-wr-berkley",
+      "displayName": "W.R Berkley Corporation (A) vía Empire Underwriters — MTC/GL/Garage",
+      "mga": "empire-underwriters",
+      "carrier": "wr-berkley",
+      "isDirect": false,
+      "guidelineSets": ["empire-mtc-gl-garage"],
+      "mgaGeneralSet": null,
+      "amBestRating": "A",
+      "admittedStatus": "unknown",
+      "responseTime": "24–48 horas",
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": null, "intermediateAllowed": null, "longHaulAllowed": null, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas en el slide" },
+        "operationTypes": { "allowAny": true, "accepted": [], "excluded": ["AUTO_HAULER"], "caseByCase": [], "note": "Auto Haulers excluidos en todos los estados; no ofrecen NTL ni Bob Tail" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["MTC", "GL", "GARAGE_DEALERS", "GARAGE_LIABILITY", "DEALERS_OPEN_LOT", "GARAGE_KEEPERS"], "notOffered": ["NTL"], "monolineAllowed": null },
+        "additionalContracts": { "offered": ["CARGO_FILING"], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [],
+        "reviewFlags": [
+          "lt_3_years_cargo_max_100k_min_premium_2500",
+          "mtc_3plus_years_clean_min_premium_1250_max_250k",
+          "drivers_multiple_violations_declined",
+          "loss_runs_if_prior_experience"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": false,
+      "reviewNotes": []
+    },
+    {
+      "slug": "empire-kinsale",
+      "displayName": "Kinsale Insurance (A-) vía Empire Underwriters — MTC/GL/Garage",
+      "mga": "empire-underwriters",
+      "carrier": "kinsale",
+      "isDirect": false,
+      "guidelineSets": ["empire-mtc-gl-garage"],
+      "mgaGeneralSet": null,
+      "amBestRating": "A-",
+      "admittedStatus": "unknown",
+      "responseTime": "24–48 horas",
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": null, "intermediateAllowed": null, "longHaulAllowed": null, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas en el slide" },
+        "operationTypes": { "allowAny": true, "accepted": [], "excluded": ["AUTO_HAULER"], "caseByCase": [], "note": "Auto Haulers excluidos en todos los estados; no ofrecen NTL ni Bob Tail" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["MTC", "GL", "GARAGE_DEALERS", "GARAGE_LIABILITY", "DEALERS_OPEN_LOT", "GARAGE_KEEPERS"], "notOffered": ["NTL"], "monolineAllowed": null },
+        "additionalContracts": { "offered": ["CARGO_FILING"], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [],
+        "reviewFlags": [
+          "lt_3_years_cargo_max_100k_min_premium_2500",
+          "mtc_3plus_years_clean_min_premium_1250_max_250k",
+          "drivers_multiple_violations_declined",
+          "loss_runs_if_prior_experience"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": false,
+      "reviewNotes": []
+    },
+    {
+      "slug": "empire-state-national-wc",
+      "displayName": "State National (A) vía Empire Underwriters — Workers Comp",
+      "mga": "empire-underwriters",
+      "carrier": "state-national",
+      "isDirect": false,
+      "guidelineSets": ["empire-wc"],
+      "mgaGeneralSet": null,
+      "amBestRating": "A",
+      "admittedStatus": "unknown",
+      "responseTime": null,
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["WC"], "notOffered": [], "monolineAllowed": null },
+        "additionalContracts": { "offered": [], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [
+          { "states": ["CA"], "yearsMin": 2, "note": "Mínimo 2 años en el negocio; nuevos negocios aceptados en el resto de estados" },
+          { "states": ["AZ"], "note": "Primera vez con WC: premium mínimo 25K; con 1 año previo de cobertura: 10K" },
+          { "states": ["NV", "CO", "FL"], "note": "New Ventures aceptados; enviar Acord 130" },
+          { "states": ["NC"], "note": "Enviar Acord 130 (raw del slide con typo 'North Carolina (CA)', normalizado a NC)" }
+        ],
+        "reviewFlags": [
+          "az_first_time_wc_min_premium_25k",
+          "az_prior_year_wc_min_premium_10k",
+          "min_premium_10k_payroll_55k_75k",
+          "no_financing",
+          "loss_runs_3_years",
+          "class_code_7219_duplicate",
+          "nc_typo_ca"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": true,
+      "reviewNotes": [
+        "Typo 'North Carolina (CA)' en el slide (estado NC).",
+        "Class code 7219 duplicado (Trucking y Livestock Hauling)."
+      ]
+    },
+    {
+      "slug": "empire-aig-wc",
+      "displayName": "AIG (B) vía Empire Underwriters — Workers Comp",
+      "mga": "empire-underwriters",
+      "carrier": "aig",
+      "isDirect": false,
+      "guidelineSets": ["empire-wc"],
+      "mgaGeneralSet": null,
+      "amBestRating": "B",
+      "admittedStatus": "unknown",
+      "responseTime": null,
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["WC"], "notOffered": [], "monolineAllowed": null },
+        "additionalContracts": { "offered": [], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [
+          { "states": ["CA"], "yearsMin": 2, "note": "Mínimo 2 años en el negocio; nuevos negocios aceptados en el resto de estados" },
+          { "states": ["AZ"], "note": "Primera vez con WC: premium mínimo 25K; con 1 año previo de cobertura: 10K" },
+          { "states": ["NV", "CO", "FL"], "note": "New Ventures aceptados; enviar Acord 130" },
+          { "states": ["NC"], "note": "Enviar Acord 130 (raw del slide con typo 'North Carolina (CA)', normalizado a NC)" }
+        ],
+        "reviewFlags": [
+          "az_first_time_wc_min_premium_25k",
+          "az_prior_year_wc_min_premium_10k",
+          "min_premium_10k_payroll_55k_75k",
+          "no_financing",
+          "loss_runs_3_years",
+          "class_code_7219_duplicate",
+          "nc_typo_ca"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": true,
+      "reviewNotes": [
+        "Typo 'North Carolina (CA)' en el slide (estado NC).",
+        "Class code 7219 duplicado (Trucking y Livestock Hauling)."
+      ]
+    },
+    {
+      "slug": "empire-falls-lake-wc",
+      "displayName": "Falls Lake (A-) vía Empire Underwriters — Workers Comp",
+      "mga": "empire-underwriters",
+      "carrier": "falls-lake",
+      "isDirect": false,
+      "guidelineSets": ["empire-wc"],
+      "mgaGeneralSet": null,
+      "amBestRating": "A-",
+      "admittedStatus": "unknown",
+      "responseTime": null,
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["WC"], "notOffered": [], "monolineAllowed": null },
+        "additionalContracts": { "offered": [], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [
+          { "states": ["CA"], "yearsMin": 2, "note": "Mínimo 2 años en el negocio; nuevos negocios aceptados en el resto de estados" },
+          { "states": ["AZ"], "note": "Primera vez con WC: premium mínimo 25K; con 1 año previo de cobertura: 10K" },
+          { "states": ["NV", "CO", "FL"], "note": "New Ventures aceptados; enviar Acord 130" },
+          { "states": ["NC"], "note": "Enviar Acord 130 (raw del slide con typo 'North Carolina (CA)', normalizado a NC)" }
+        ],
+        "reviewFlags": [
+          "az_first_time_wc_min_premium_25k",
+          "az_prior_year_wc_min_premium_10k",
+          "min_premium_10k_payroll_55k_75k",
+          "no_financing",
+          "loss_runs_3_years",
+          "class_code_7219_duplicate",
+          "nc_typo_ca"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": true,
+      "reviewNotes": [
+        "Typo 'North Carolina (CA)' en el slide (estado NC).",
+        "Class code 7219 duplicado (Trucking y Livestock Hauling)."
+      ]
+    },
+    {
+      "slug": "empire-clearspring-wc",
+      "displayName": "Clearspring (A-) vía Empire Underwriters — Workers Comp",
+      "mga": "empire-underwriters",
+      "carrier": "clearspring",
+      "isDirect": false,
+      "guidelineSets": ["empire-wc"],
+      "mgaGeneralSet": null,
+      "amBestRating": "A-",
+      "admittedStatus": "unknown",
+      "responseTime": null,
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["WC"], "notOffered": [], "monolineAllowed": null },
+        "additionalContracts": { "offered": [], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [
+          { "states": ["CA"], "yearsMin": 2, "note": "Mínimo 2 años en el negocio; nuevos negocios aceptados en el resto de estados" },
+          { "states": ["AZ"], "note": "Primera vez con WC: premium mínimo 25K; con 1 año previo de cobertura: 10K" },
+          { "states": ["NV", "CO", "FL"], "note": "New Ventures aceptados; enviar Acord 130" },
+          { "states": ["NC"], "note": "Enviar Acord 130 (raw del slide con typo 'North Carolina (CA)', normalizado a NC)" }
+        ],
+        "reviewFlags": [
+          "az_first_time_wc_min_premium_25k",
+          "az_prior_year_wc_min_premium_10k",
+          "min_premium_10k_payroll_55k_75k",
+          "no_financing",
+          "loss_runs_3_years",
+          "class_code_7219_duplicate",
+          "nc_typo_ca"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": true,
+      "reviewNotes": [
+        "Typo 'North Carolina (CA)' en el slide (estado NC).",
+        "Class code 7219 duplicado (Trucking y Livestock Hauling)."
+      ]
+    },
+    {
+      "slug": "empire-united-wisconsin-wc",
+      "displayName": "United Wisconsin (A) vía Empire Underwriters — Workers Comp",
+      "mga": "empire-underwriters",
+      "carrier": "united-wisconsin",
+      "isDirect": false,
+      "guidelineSets": ["empire-wc"],
+      "mgaGeneralSet": null,
+      "amBestRating": "A",
+      "admittedStatus": "unknown",
+      "responseTime": null,
+      "status": "active",
+      "prefilter": {
+        "states": ["TX", "FL", "CA", "AZ", "NV", "CO", "NC", "AL"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
+        "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
+        "vehicleAge": { "maxYears": null, "minModelYear": null },
+        "gvwLbs": { "min": null, "max": null },
+        "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+        "coverages": { "offered": ["WC"], "notOffered": [], "monolineAllowed": null },
+        "additionalContracts": { "offered": [], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+        "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": false, "baseStateLicenseRequired": false, "mexican": "not_applicable", "international": "not_applicable", "outOfStateLicense": "not_applicable", "ownerMustDrive": false, "ownerExcludable": "not_applicable", "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": false, "issScoreMax": null },
+        "stateRules": [
+          { "states": ["CA"], "yearsMin": 2, "note": "Mínimo 2 años en el negocio; nuevos negocios aceptados en el resto de estados" },
+          { "states": ["AZ"], "note": "Primera vez con WC: premium mínimo 25K; con 1 año previo de cobertura: 10K" },
+          { "states": ["NV", "CO", "FL"], "note": "New Ventures aceptados; enviar Acord 130" },
+          { "states": ["NC"], "note": "Enviar Acord 130 (raw del slide con typo 'North Carolina (CA)', normalizado a NC)" }
+        ],
+        "reviewFlags": [
+          "az_first_time_wc_min_premium_25k",
+          "az_prior_year_wc_min_premium_10k",
+          "min_premium_10k_payroll_55k_75k",
+          "no_financing",
+          "loss_runs_3_years",
+          "class_code_7219_duplicate",
+          "nc_typo_ca"
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": true,
+      "reviewNotes": [
+        "Typo 'North Carolina (CA)' en el slide (estado NC).",
+        "Class code 7219 duplicado (Trucking y Livestock Hauling)."
+      ]
+    }
+  ]
+}

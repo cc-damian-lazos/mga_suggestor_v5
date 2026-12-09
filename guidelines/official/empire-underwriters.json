@@ -1018,8 +1018,8 @@
         "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
         "units": { "min": null, "max": null, "trailersMax": null },
         "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
-        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
-        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
         "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
         "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
         "vehicleAge": { "maxYears": null, "minModelYear": null },
@@ -1042,7 +1042,7 @@
           "loss_runs_3_years",
           "class_code_7219_duplicate",
           "nc_typo_ca"
-        ]
+        ], "conditionalRules": [{"states": ["CA"], "underYears": 2, "effect": "excluded", "note": "Empire WC: en California mínimo 2 años en el negocio (empire_underwritters_2)"}]
       },
       "capturedAt": "2025-12-01",
       "sourceVersion": "02",
@@ -1071,8 +1071,8 @@
         "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
         "units": { "min": null, "max": null, "trailersMax": null },
         "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
-        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
-        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
         "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
         "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
         "vehicleAge": { "maxYears": null, "minModelYear": null },
@@ -1095,7 +1095,7 @@
           "loss_runs_3_years",
           "class_code_7219_duplicate",
           "nc_typo_ca"
-        ]
+        ], "conditionalRules": [{"states": ["CA"], "underYears": 2, "effect": "excluded", "note": "Empire WC: en California mínimo 2 años en el negocio (empire_underwritters_2)"}]
       },
       "capturedAt": "2025-12-01",
       "sourceVersion": "02",
@@ -1124,8 +1124,8 @@
         "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
         "units": { "min": null, "max": null, "trailersMax": null },
         "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
-        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
-        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
         "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
         "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
         "vehicleAge": { "maxYears": null, "minModelYear": null },
@@ -1148,7 +1148,7 @@
           "loss_runs_3_years",
           "class_code_7219_duplicate",
           "nc_typo_ca"
-        ]
+        ], "conditionalRules": [{"states": ["CA"], "underYears": 2, "effect": "excluded", "note": "Empire WC: en California mínimo 2 años en el negocio (empire_underwritters_2)"}]
       },
       "capturedAt": "2025-12-01",
       "sourceVersion": "02",
@@ -1177,8 +1177,8 @@
         "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
         "units": { "min": null, "max": null, "trailersMax": null },
         "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
-        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
-        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
         "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
         "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
         "vehicleAge": { "maxYears": null, "minModelYear": null },
@@ -1201,7 +1201,7 @@
           "loss_runs_3_years",
           "class_code_7219_duplicate",
           "nc_typo_ca"
-        ]
+        ], "conditionalRules": [{"states": ["CA"], "underYears": 2, "effect": "excluded", "note": "Empire WC: en California mínimo 2 años en el negocio (empire_underwritters_2)"}]
       },
       "capturedAt": "2025-12-01",
       "sourceVersion": "02",
@@ -1230,8 +1230,8 @@
         "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": null },
         "units": { "min": null, "max": null, "trailersMax": null },
         "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
-        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
-        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "commodities no mencionadas; aplica catálogo de Workers Class codes (ver set)" },
+        "operationTypes": { "allowAny": true, "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL", "TOWING", "AMAZON_DELIVERY", "LAST_MILE", "NEMT", "HOUSEHOLD_GOODS", "SAND_GRAVEL", "GARBAGE_WASTE", "LIVESTOCK"], "excluded": [], "caseByCase": [], "note": "WC también para trabajos que no sean truckeros" },
         "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de unidad no mencionados" },
         "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "tipos de trailer no mencionados" },
         "vehicleAge": { "maxYears": null, "minModelYear": null },
@@ -1254,7 +1254,7 @@
           "loss_runs_3_years",
           "class_code_7219_duplicate",
           "nc_typo_ca"
-        ]
+        ], "conditionalRules": [{"states": ["CA"], "underYears": 2, "effect": "excluded", "note": "Empire WC: en California mínimo 2 años en el negocio (empire_underwritters_2)"}]
       },
       "capturedAt": "2025-12-01",
       "sourceVersion": "02",

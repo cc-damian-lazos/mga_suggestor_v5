@@ -24,6 +24,8 @@ a MongoDB, con pre-filtrado determinista antes del agente de AI.
 | `docs/05-validacion-por-imagen.md` | Matriz 60/60: cada imagen mapeada a campos del esquema; contradicciones/typos marcados `needsReview`. |
 | `docs/06-esqueleto-documento.json` | **Esqueleto vacío** (solo estructura, sin datos) de `organization`, `guidelineSet` y `market`+`prefilter`. Convención: `null` = escalar por llenar, `[]` = lista, `{}` = objeto; los arreglos de objetos muestran una plantilla del elemento. |
 | `docs/07-guia-de-campos.md` | **Guía campo por campo**: qué va en cada campo, su propósito, tipo/valores, requerido/default y reglas de decisión. |
+| `docs/10-auditoria-texto-vs-ficha.md` | Auditoría del texto contra las fichas y registro de las decisiones de la agencia. |
+| `docs/09-construccion-documento-oficial.md` | **Cómo construir un documento oficial**: precedencia, de la frase al campo, qué descarta y lista de revisión. Leer antes de agregar o cambiar una compañía. |
 
 ## Cómo leerlo
 1. Empieza por `docs/01-analisis-guidelines.md` (qué hay en los slides).

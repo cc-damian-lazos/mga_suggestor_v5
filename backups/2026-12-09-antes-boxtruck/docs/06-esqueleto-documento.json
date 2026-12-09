@@ -1,0 +1,308 @@
+{
+  "organization": {
+    "slug": null,
+    "name": null,
+    "legalName": null,
+    "type": null,
+    "aliases": [],
+    "sameEntityAs": null,
+    "amBestRating": null,
+    "admittedStatus": null,
+    "licensedStates": [],
+    "agencyCodes": [ { "code": null, "carrier": null, "note": null } ],
+    "contacts": [ { "name": null, "role": null, "phone": null, "email": null, "url": null, "note": null } ],
+    "logoFile": null,
+    "notes": [],
+    "active": null,
+    "createdAt": null,
+    "updatedAt": null
+  },
+
+  "guidelineSet": {
+    "slug": null,
+    "scope": null,
+    "ownerOrg": null,
+    "carrierOrg": null,
+    "program": { "name": null, "code": null, "note": null },
+    "displayName": null,
+
+    "accessStates": {
+      "notes": [], "raw": [ { "file": null, "slide": null, "section": null, "rawText": null, "capturedAt": null, "version": null, "needsReview": null, "ambiguityNote": null } ],
+      "states": { "mode": null, "states": [], "excluded": [], "note": null },
+      "stateRules": [ { "states": [], "program": null, "yearsInBusinessMin": null, "yearsInBusinessMax": null, "priorCoverageYearsMin": null, "unitsMax": null, "unitsMin": null, "vehicleAgeMaxYears": null, "minPremium": null, "coverageLimitMax": null, "note": null, "raw": [] } ],
+      "geoRestrictions": [ { "level": null, "state": null, "names": [], "zips": [], "rule": null, "maxMileagePct": null, "maxDistanceMiles": null, "program": null, "note": null, "raw": [] } ],
+      "competitiveness": { "notCompetitive": [], "veryCompetitive": [] }
+    },
+
+    "coverages": {
+      "notes": [], "raw": [],
+      "offered": { "mode": null, "accepted": [], "excluded": [], "caseByCase": [], "otherLabels": [], "note": null },
+      "limits": [ { "coverage": null, "limitMin": null, "limitMax": null, "limitOptions": [], "deductible": null, "deductibleType": null, "states": [], "entityTypes": [], "unitsMin": null, "unitsMax": null, "note": null } ],
+      "limitTiers": [ { "when": { "yearsInBusinessMin": null, "yearsInBusinessMax": null, "priorCoverageYearsMin": null, "priorCoverageYearsMax": null, "states": [], "entityTypes": [], "unitsMin": null, "unitsMax": null, "coverage": null, "firstTimeWithCoverage": null, "note": null }, "then": { "unitsMax": null, "unitsMin": null, "vehicleAgeMaxYears": null, "minModelYear": null, "coverageLimitMax": null, "coverageLimitOptions": [], "minPremium": null, "maxCargo": null, "driverAgeMin": null, "appliesPreviousRules": null, "note": null }, "overridesPrevious": null, "raw": [] } ],
+      "monolineAllowed": null,
+      "mustQuoteWith": [],
+      "classCodes": { "wc": [ { "code": null, "label": null } ], "gl": [], "naicSic": [ { "code": null, "label": null } ] }
+    },
+
+    "businessExperience": {
+      "notes": [], "raw": [],
+      "yearsInBusiness": { "min": null, "max": null, "unlimited": null, "notApplicable": null, "unit": null, "disposition": null, "note": null },
+      "newBusiness": null,
+      "newBusinessConditions": [],
+      "preferredMinYears": null,
+      "noLapseRequired": null,
+      "maxGapDays": null,
+      "priorInsuranceYearsMin": null,
+      "tiers": [],
+      "stateRules": []
+    },
+
+    "commodities": {
+      "notes": [], "raw": [],
+      "list": { "mode": null, "accepted": [], "excluded": [], "caseByCase": [], "otherLabels": [], "note": null },
+      "hazmatClassesAllowed": [],
+      "minHazmatExposurePct": null,
+      "maxHazmatExposurePct": null,
+      "commodityPercentagesRequired": null
+    },
+
+    "operationRadius": {
+      "notes": [], "raw": [],
+      "miles": { "min": null, "max": null, "unlimited": null, "notApplicable": null, "unit": null, "disposition": null, "note": null },
+      "unlimitedAllowed": null,
+      "haulTypes": { "mode": null, "accepted": [], "excluded": [], "caseByCase": [], "otherLabels": [], "note": null },
+      "intrastateAllowed": null,
+      "interstateRequired": null,
+      "mileageDistribution": [],
+      "stateRules": []
+    },
+
+    "vehicles": {
+      "notes": [], "raw": [],
+      "acceptedUnitTypes": { "mode": null, "accepted": [], "excluded": [], "caseByCase": [], "otherLabels": [], "note": null },
+      "acceptedTrailerTypes": { "mode": null, "accepted": [], "excluded": [], "caseByCase": [], "otherLabels": [], "note": null },
+      "age": { "min": null, "max": null, "unlimited": null, "notApplicable": null, "unit": null, "disposition": null, "note": null },
+      "minModelYear": null,
+      "gvwLbs": { "min": null, "max": null, "unlimited": null, "notApplicable": null, "unit": null, "disposition": null, "note": null },
+      "powerUnits": { "min": null, "max": null, "unlimited": null, "notApplicable": null, "unit": null, "disposition": null, "note": null },
+      "trailers": { "min": null, "max": null, "unlimited": null, "notApplicable": null, "unit": null, "disposition": null, "note": null },
+      "unitsMustEqualDrivers": null,
+      "unitsCannotExceedDrivers": null,
+      "ownedFleetMinPct": null,
+      "inspectionRequiredOverYears": null,
+      "tiers": [],
+      "stateRules": []
+    },
+
+    "drivers": {
+      "notes": [], "raw": [],
+      "age": { "min": null, "max": null, "unlimited": null, "notApplicable": null, "unit": null, "disposition": null, "note": null },
+      "ageBands": [],
+      "minCdlYears": null,
+      "cdlPermitCounts": null,
+      "usLicenseRequired": null,
+      "baseStateLicenseRequired": null,
+      "outOfStateLicense": null,
+      "outOfStateSwitchDays": null,
+      "mexicanDrivers": null,
+      "maxMexicanPct": null,
+      "internationalDrivers": null,
+      "maxInternationalPct": null,
+      "ownerMustBeDriver": null,
+      "ownerExcludable": null,
+      "ownerExclusionConditions": [],
+      "violations": [ { "type": null, "maxCount": null, "windowMonths": null, "condition": null, "disposition": null, "appliesWhen": null, "note": null } ],
+      "maxAlerts": null,
+      "unsafeAlertDecline": null,
+      "issScoreMax": null,
+      "maxOutOfServiceInspections": null,
+      "stateRules": []
+    },
+
+    "operationTypes": {
+      "notes": [], "raw": [],
+      "list": { "mode": null, "accepted": [], "excluded": [], "caseByCase": [], "otherLabels": [], "note": null }
+    },
+
+    "bor": {
+      "notes": [], "raw": [],
+      "allowed": null,
+      "leadTimeBusinessDays": null,
+      "leadTimeHours": null,
+      "letterRequirements": [],
+      "midTermAllowed": null,
+      "counterBorBlocksResend": null,
+      "stateScope": { "mode": null, "states": [], "excluded": [], "note": null },
+      "suspendedStates": [],
+      "commissionNote": null
+    },
+
+    "additionalAuthorities": {
+      "notes": [], "raw": [],
+      "inHouseBinding": null,
+      "sameDayBinding": null,
+      "inHouseUnitsRange": { "min": null, "max": null, "unlimited": null, "notApplicable": null, "unit": null, "disposition": null, "note": null },
+      "approvalExemptUnitsRange": { "min": null, "max": null, "unlimited": null, "notApplicable": null, "unit": null, "disposition": null, "note": null },
+      "activationVia": null
+    },
+
+    "others": { "notes": [], "raw": [] },
+
+    "lossHistory": {
+      "notes": [], "raw": [],
+      "lossRunsYears": null,
+      "valuedWithinDays": null,
+      "noLossesYears": null,
+      "lossRatioMaxPct": null,
+      "lossFrequency": null,
+      "excludedFromRating": [ { "type": null, "threshold": null, "note": null } ],
+      "cleanMvrYears": null
+    },
+
+    "submission": {
+      "notes": [], "raw": [],
+      "acordForms": [],
+      "applications": [ { "name": null, "url": null, "note": null } ],
+      "documents": [],
+      "excelColumns": { "vehicles": [], "drivers": [] },
+      "questionnaire": [],
+      "estimatesRequired": [],
+      "leadTimeDays": null
+    },
+
+    "pricing": {
+      "notes": [], "raw": [],
+      "minPremium": { "amount": null, "currency": null, "per": null, "note": null },
+      "minPremiumByContext": [],
+      "rateTable": [ { "unitsMin": null, "unitsMax": null, "premium": null, "premiumByState": {}, "blanketPackage": null, "fee": null, "totalBeforeTaxes": null, "note": null } ],
+      "fees": [ { "amount": null, "currency": null, "per": null, "note": null } ],
+      "triaPct": null,
+      "taxesNote": null,
+      "discounts": [ { "name": null, "pctMin": null, "pctMax": null, "conditions": [], "programs": [], "stackable": null, "note": null, "raw": [] } ],
+      "estimates": [],
+      "confidentiality": null
+    },
+
+    "financing": {
+      "notes": [], "raw": [],
+      "ownFinancing": null,
+      "thirdParty": [],
+      "faDownPaymentPct": null,
+      "installments": null,
+      "installmentsInterest": null,
+      "directBillOnly": null,
+      "noExternalFinancing": null,
+      "dpUpfront": null,
+      "excludedPaymentMethods": []
+    },
+
+    "service": {
+      "notes": [], "raw": [],
+      "responseTime": null,
+      "businessHours": null,
+      "contacts": [ { "name": null, "phone": null, "email": null, "url": null, "note": null } ],
+      "raterUrl": null
+    },
+
+    "technology": {
+      "notes": [], "raw": [],
+      "eldRequired": null,
+      "eldMinDataDays": null,
+      "allowedEldProviders": [],
+      "telematicsRequired": null,
+      "dashcamRequired": null,
+      "camerasRequired": null,
+      "usdotMatchRequired": null,
+      "usdotRefreshNote": null
+    },
+
+    "endorsements": {
+      "notes": [], "raw": [],
+      "allowed": null,
+      "process": { "requestChannel": null, "processedBy": null, "activationVia": null, "inHouseActivation": null, "confirmationRequired": null, "estimateAvailable": null, "turnaround": null },
+      "rules": [ {
+        "type": null, "disposition": null, "coverages": [], "contractTypes": [], "states": [], "program": null,
+        "conditions": [], "maxCount": null, "windowMonths": null, "overLimitConsequence": null,
+        "requiredDocuments": [], "forms": [ { "name": null, "states": [], "url": null, "note": null } ],
+        "fees": [ { "amount": null, "currency": "USD", "per": null, "note": null } ],
+        "mayTriggerSurcharge": null, "leadTimeDays": null, "backdatingAllowed": null, "note": null,
+        "raw": [ { "file": null, "slide": null, "section": null, "rawText": null, "needsReview": null, "ambiguityNote": null } ]
+      } ],
+      "cancellation": { "allowed": null, "refundBasis": null, "minEarnedPremiumPct": null, "insuredNoticeDays": null, "nonPaymentNoticeDays": null, "flatCancelAllowed": null, "reasonsTriggeringCarrierCancel": [], "fees": [], "note": null, "raw": [] },
+      "reinstatement": { "allowed": null, "maxDaysAfterCancellation": null, "afterNonPaymentOnly": null, "freeOccurrences": null, "fees": [], "requiresNoLossLetter": null, "conditions": [], "note": null, "raw": [] },
+      "stateRules": []
+    },
+
+    "additionalContracts": {
+      "notes": [], "raw": [],
+      "items": [ {
+        "type": null, "label": null, "disposition": null, "issuance": null,
+        "blanketDisposition": null, "scheduledDisposition": null,
+        "appliesToCoverages": [], "states": { "mode": null, "states": [], "excluded": [], "note": null }, "program": null,
+        "formCodes": [],
+        "pricing": [ { "unitsMin": null, "unitsMax": null, "states": [], "amount": null, "currency": "USD", "per": null, "included": null, "note": null } ],
+        "surcharge": null, "writtenContractRequired": null, "conditions": [], "note": null,
+        "raw": [ { "file": null, "slide": null, "section": null, "rawText": null, "needsReview": null, "ambiguityNote": null } ]
+      } ],
+      "certificates": { "issuedBy": null, "selfServicePortal": null, "limitations": [], "turnaround": null, "contacts": [ { "name": null, "phone": null, "email": null, "url": null, "note": null } ], "raw": [] },
+      "stateRules": []
+    },
+
+    "crossMarketRules": [ { "kind": null, "target": null, "rule": null, "disposition": null, "note": null } ],
+    "referrals": [ { "name": null, "role": null, "phone": null, "email": null, "note": null } ],
+
+    "capturedAt": null,
+    "sourceVersion": null,
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "status": null,
+    "needsReview": null,
+    "reviewNotes": [],
+    "createdAt": null,
+    "updatedAt": null
+  },
+
+  "market": {
+    "slug": null,
+    "displayName": null,
+    "mga": null,
+    "carrier": null,
+    "program": { "name": null, "code": null },
+    "isDirect": null,
+    "guidelineSets": [],
+    "mgaGeneralSet": null,
+    "prefilter": {
+      "states": [],
+      "statesMode": null,
+      "postalCode": { "excluded": [], "only": [] },
+      "geoRestrictions": [ { "level": null, "state": null, "names": [], "zips": [], "rule": null, "maxMileagePct": null, "program": null } ],
+      "yearsInBusiness": { "min": null, "max": null, "newBusiness": null, "noLapse": null, "preferredMin": null },
+      "units": { "min": null, "max": null, "trailersMax": null },
+      "operationRadius": { "unlimitedAllowed": null, "minMiles": null, "maxMiles": null, "localAllowed": null, "intermediateAllowed": null, "longHaulAllowed": null, "intrastateAllowed": null, "interstateRequired": null },
+      "commodities": { "allowAny": null, "accepted": [], "excluded": [], "caseByCase": [], "note": null },
+      "operationTypes": { "allowAny": null, "accepted": [], "excluded": [], "caseByCase": [], "note": null },
+      "unitTypes": { "allowAny": null, "accepted": [], "excluded": [], "caseByCase": [], "note": null },
+      "trailerTypes": { "allowAny": null, "accepted": [], "excluded": [], "caseByCase": [], "note": null },
+      "vehicleAge": { "maxYears": null, "minModelYear": null },
+      "gvwLbs": { "min": null, "max": null },
+      "annualMileagePerUnitMax": null,
+      "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
+      "coverages": { "offered": [], "notOffered": [], "monolineAllowed": null },
+      "additionalContracts": { "offered": [], "blanketOffered": [], "blanketNotOffered": [], "notOffered": [] },
+      "drivers": { "minAge": null, "maxAge": null, "minCdlYears": null, "usLicenseRequired": null, "baseStateLicenseRequired": null, "mexican": null, "maxMexicanPct": null, "international": null, "maxInternationalPct": null, "outOfStateLicense": null, "ownerMustDrive": null, "ownerExcludable": null, "maxMinor36m": null, "maxMajor36m": null, "maxAccidents36m": null, "maxAlerts": null, "unsafeAlertDecline": null, "issScoreMax": null },
+      "stateRules": [ { "states": [], "program": null, "yearsMin": null, "unitsMax": null, "vehicleAgeMaxYears": null, "note": null } ],
+      "reviewFlags": []
+    },
+    "amBestRating": null,
+    "admittedStatus": null,
+    "responseTime": null,
+    "status": null,
+    "capturedAt": null,
+    "sourceVersion": null,
+    "prefilterVersion": null,
+    "needsReview": null,
+    "reviewNotes": [],
+    "createdAt": null,
+    "updatedAt": null
+  }
+}

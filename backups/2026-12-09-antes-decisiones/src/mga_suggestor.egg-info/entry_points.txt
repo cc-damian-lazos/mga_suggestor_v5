@@ -1,0 +1,3 @@
+[console_scripts]
+mga-load = mga_suggestor.loader.cli:main
+mga-mcp = mga_suggestor.server:main

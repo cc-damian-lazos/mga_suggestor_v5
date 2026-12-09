@@ -15,6 +15,7 @@ from mga_suggestor.matching import evaluar
 from mga_suggestor.paths import official_dir
 from mga_suggestor.profile import PerfilRiesgo
 from mga_suggestor.server import build_server
+from mga_suggestor.loader.plan import _excluded_states_leaked
 
 TODAY = date(2026, 12, 4)
 
@@ -67,10 +68,10 @@ def test_state_outside_list_is_excluded(cat):
     assert ev.estado == "descartado" and "No opera en NY" in _motivos(ev)
 
 
-def test_all_licensed_without_licenses_asks_to_confirm(cat):
+def test_all_licensed_without_licenses_is_alternative(cat):
     ev = _eval(cat, "amwins-nico", state="TX")
-    assert ev.estado != "descartado"
-    assert any("[estados]" in x for x in ev.de("falta_dato"))
+    assert ev.estado == "alternativo"
+    assert any("[estados]" in x for x in ev.de("sin_especificar"))
 
 
 def test_excluded_commodity_and_operation(cat):
@@ -79,10 +80,10 @@ def test_excluded_commodity_and_operation(cat):
     assert "DUMP excluido" in _motivos(ev) and "SAND_GRAVEL excluido" in _motivos(ev)
 
 
-def test_allow_list_miss_is_case_by_case_not_discard(cat):
+def test_allow_list_miss_is_alternative_not_discard(cat):
     ev = _eval(cat, "amwins-parkwood-rrg", state="TX", commodities=["GENERAL_FREIGHT"])
     assert "excluye" not in {h.tipo for h in ev.hallazgos if h.campo == "commodities"}
-    assert any("no está entre los aceptados" in x for x in ev.de("caso_por_caso"))
+    assert any("no está entre los aceptados" in x for x in ev.de("sin_especificar"))
 
 
 def test_years_below_minimum_is_excluded(cat):
@@ -185,3 +186,72 @@ def test_mcp_server_contract(cat):
             await srv.call_tool("obtener_guidelines", {"market": "amwins-northlnd"})
 
     asyncio.run(go())
+
+
+# ---------------------------------------------------------------- reglas heredadas y condicionales
+
+def _market(**prefilter):
+    base = {"statesMode": "listed", "states": ["IL", "TX"], "coverages": {"offered": ["AL"]}}
+    return {"slug": "x", "prefilter": base | prefilter}
+
+
+def test_excluded_states_win_over_all_licensed():
+    m = _market(statesMode="all_licensed", states=[], excludedStates=["MA"])
+    assert evaluar(m, PerfilRiesgo(state="MA")).estado == "descartado"
+    assert evaluar(m, PerfilRiesgo(state="TX"), ["TX", "MA"]).estado == "elegible"
+
+
+def test_niche_program_needs_a_matching_signal():
+    m = _market(requiresAny={"unitTypes": ["DUMP_TRUCK"], "operationTypes": ["DUMP"]})
+    assert evaluar(m, PerfilRiesgo(state="TX", commodities=["GENERAL_FREIGHT"])).estado == "descartado"
+    assert evaluar(m, PerfilRiesgo(state="TX", unitTypes=["DUMP_TRUCK"])).estado == "elegible"
+    sin_dato = evaluar(m, PerfilRiesgo(state="TX", unitTypes=["TRACTOR"]))
+    assert sin_dato.estado == "elegible" and sin_dato.de("falta_dato")
+
+
+def test_charter_bus_counts_as_public_auto():
+    m = _market(operationTypes={"allowAny": True, "excluded": ["PUBLIC_AUTO"]})
+    assert evaluar(m, PerfilRiesgo(state="TX", operationTypes=["CHARTER_BUS"])).estado == "descartado"
+    assert evaluar(m, PerfilRiesgo(state="TX", unitTypes=["BUS"])).estado == "descartado"
+
+
+def test_conditional_rule_needs_every_condition():
+    m = _market(yearsInBusiness={"newBusiness": "accepted"},
+                conditionalRules=[{"states": ["IL"], "underYears": 2, "effect": "excluded", "note": "NV no en IL"}])
+    assert evaluar(m, PerfilRiesgo(state="IL", yearsInBusiness=1)).estado == "descartado"
+    assert evaluar(m, PerfilRiesgo(state="IL", yearsInBusiness=3)).estado == "elegible"
+    assert evaluar(m, PerfilRiesgo(state="TX", newVenture=True)).estado == "elegible"
+    sin_dato = evaluar(m, PerfilRiesgo(state="IL"))
+    assert sin_dato.estado == "elegible" and sin_dato.de("falta_dato")
+
+
+def test_conditional_rule_can_remove_only_one_coverage():
+    m = _market(coverages={"offered": ["AL", "MTC"]},
+                conditionalRules=[{"unitsUnder": 10, "removesCoverages": ["AL"], "effect": "excluded", "note": "sin AL"}])
+    both = evaluar(m, PerfilRiesgo(state="TX", powerUnits=2, requestedCoverages=["AL", "MTC"]))
+    assert both.estado == "revisar" and both.coberturasCubiertas == ["MTC"] and "AL" in both.coberturasNoOfrecidas
+    assert evaluar(m, PerfilRiesgo(state="TX", powerUnits=2, requestedCoverages=["AL"])).estado == "descartado"
+    assert evaluar(m, PerfilRiesgo(state="TX", powerUnits=2, requestedCoverages=["MTC"])).estado == "elegible"
+
+
+def test_loader_rejects_excluded_state_left_in_prefilter():
+    general = {"slug": "mga", "accessStates": {"states": {"excluded": ["MA"]}}}
+    assert _excluded_states_leaked({"states": ["MA", "TX"]}, [general])
+    assert _excluded_states_leaked({"statesMode": "all_licensed"}, [general])
+    assert not _excluded_states_leaked({"states": ["TX"]}, [general])
+    specific = {"slug": "carrier", "accessStates": {"states": {"states": ["MA"]}}}
+    assert not _excluded_states_leaked({"states": ["MA"]}, [general, specific])
+
+
+def test_market_without_coverages_is_not_offered_as_option(cat):
+    r = tools.buscar_mercados(cat, PerfilRiesgo(state="TX", requestedCoverages=["AL"]), today=TODAY,
+                              incluir_alternativos=True)
+    assert "amwins-spinnaker" in [x["market"] for x in r["alternativos"]["markets"]]
+    assert "amwins-spinnaker" not in [x["market"] for x in r["elegibles"] + r["revisar"]]
+
+
+def test_freberg_needs_hazmat_and_a_listed_state(cat):
+    assert _eval(cat, "rps-freberg-arch", state="OH", commodities=["GENERAL_FREIGHT"]).estado == "descartado"
+    assert _eval(cat, "rps-freberg-arch", state="OH", commodities=["HAZMAT"]).estado != "descartado"
+    assert _eval(cat, "rps-freberg-arch", state="HI", commodities=["HAZMAT"]).estado == "descartado"
+    assert _eval(cat, "rps-freberg-arch", state="CA", commodities=["FUEL"]).estado == "descartado"

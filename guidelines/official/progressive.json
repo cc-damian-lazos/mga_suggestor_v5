@@ -353,7 +353,7 @@
             "rawText": "-Negocios nuevos que soliciten filings federales con menos de 500 millas son inaceptables, el sistema no permitirá continuar.",
             "needsReview": false
           },
-          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Opera por fuera de un rango de 100 millas.", "needsReview": false }
+          { "file": "progressive_6.png", "slide": 6, "section": "Expediter", "rawText": "-Opera por fuera de un rango de 100 millas.", "needsReview": false, "ambiguityNote": "Aclaración de la agencia (2026-12-09): las 100 millas definen a un expediter; no son requisito de las flotas." }
         ],
         "miles": {
           "min": null,
@@ -393,7 +393,7 @@
         "raw": [
           { "file": "progressive_2.png", "slide": 2, "section": "Generalidades", "rawText": "-En el portal de Progressive contamos la posibilidad de cotizar un máximo de 9 unidades de motor y hasta 31 trailers.", "needsReview": false },
           { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Hasta 20 unidades y 20 trailers (Cada tractor debe tener un trailer listado)… 40 en total", "needsReview": false },
-          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Si son unidades completas, pueden tomar hasta 40 unidades.", "needsReview": false },
+          { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Si son unidades completas, pueden tomar hasta 40 unidades.", "needsReview": false, "ambiguityNote": "Aclaración de la agencia (2026-12-09): solo unidades de potencia (sin trailer): máximo 20; unidades completas (unidad de potencia + trailer): hasta 40." },
           { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-No toman flotas de más de 20 unidades.", "needsReview": false },
           { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-El número de unidades no puede ser mayor al número de drivers.", "needsReview": false },
           { "file": "progressive_1.png", "slide": 1, "section": "Inaceptable", "rawText": "-Endosos de más de 3 unidades en un periodo de 6 meses.", "needsReview": false },
@@ -492,7 +492,7 @@
             "section": "Flotas",
             "rawText": "-Aceptan Licencia Mexicana en los estados (Alabama (AL), Arkansas (AR), Colorado (CO), Florida (FL), Georgia (GA), Illinois (IL), Minnesota (MN), Missouri (MO), North Carolina (NC), Pennsylvania (PA),South Carolina  (SC), Tennessee (TN)... EnTexas (TX) permite agregarlo, no va a ser cubierto en caso de un Claim.",
             "needsReview": true,
-            "ambiguityNote": "MO (Missouri) aparece en la lista de licencia mexicana pero NO está en los accessStates del slide 1. TX: se permite agregar la licencia pero no cubre en claim (accepted_without_coverage)."
+            "ambiguityNote": "MO (Missouri) aparece en la lista de licencia mexicana pero NO está en los accessStates del slide 1. TX: se permite agregar la licencia pero no cubre en claim (accepted_without_coverage). | Aclaración de la agencia (2026-12-09): solo en esos estados se pueden agregar drivers con licencia mexicana, sean flotas o no."
           },
           { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-Es necesario someter los MVRs actualizados de todos los drivers.", "needsReview": false },
           { "file": "progressive_6.png", "slide": 6, "section": "Flotas", "rawText": "-MVRs actualizados para activar, pueden dar quotes sujetas a MVRs limpios", "needsReview": false }
@@ -1289,11 +1289,9 @@
         "states": ["TX", "FL", "AZ", "NM", "NV", "CO", "GA", "NC", "OK", "IL", "AR", "DE", "ID", "ME", "MN", "MS", "MT", "ND", "NE", "NH", "RI", "SC", "TN", "UT", "VA", "WV", "WY", "VT", "AL", "NJ", "KS", "MD", "PA", "KY"],
         "statesMode": "listed",
         "postalCode": { "excluded": [], "only": [] },
-        "geoRestrictions": [
-          { "level": "state", "rule": "garaging_distance" }
-        ],
+        "geoRestrictions": [],
         "yearsInBusiness": { "min": null, "max": null, "newBusiness": "case_by_case", "noLapse": false, "preferredMin": null },
-        "units": { "min": null, "max": 20, "trailersMax": 20 },
+        "units": { "min": null, "max": 20, "trailersMax": 20, "maxWithTrailers": 40 },
         "operationRadius": {
           "unlimitedAllowed": true,
           "minMiles": null,
@@ -1304,21 +1302,21 @@
           "intrastateAllowed": null,
           "interstateRequired": false
         },
-        "commodities": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "Sin lista restrictiva; expediter no puede cargar autos; restricciones de basura/escombros y logging/dirt/sand/gravel son de descuentos, no de appetite." },
+        "commodities": { "allowAny": true, "accepted": ["SAND_GRAVEL", "DIRT", "TIMBER_LOGS", "HOUSEHOLD_GOODS"], "excluded": [], "caseByCase": [], "note": "Sin lista restrictiva; expediter no puede cargar autos; restricciones de basura/escombros y logging/dirt/sand/gravel son de descuentos, no de appetite." },
         "operationTypes": {
           "allowAny": true,
-          "accepted": [],
-          "excluded": ["BUSES", "HOUSEHOLD_GOODS"],
+          "accepted": ["HOTSHOT", "AUTO_HAULER", "TOWING", "DUMP", "SAND_GRAVEL", "LOGGING", "EXPEDITER", "HOUSEHOLD_GOODS"],
+          "excluded": ["BUSES", "CHARTER_BUS", "SCHOOL_BUS"],
           "caseByCase": [],
           "note": "any auto en trucker operation EXC (solo business auto); private property cargando vehículos EXC; grúas = Towing (no Auto Hauler); auto haulers fuera del estado mín $1M liability FMCSA; expediter >16,000 lbs GVW sin tractores, fuera de 100 millas, bienes no autos (si no, Other Trucking For Hire); MTC Household Movers: el sistema lo permite pero no cubre y se remueve."
         },
-        "unitTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "Sin allow-list general; NTL restringe a tractors/straight trucks/vans/pickups fifth-wheel (hotshotters) y refrigerated/flatbed/dump/stake >16,000 lbs GVW; expediter excluye tractores." },
+        "unitTypes": { "allowAny": true, "accepted": ["TRACTOR", "STRAIGHT_TRUCK", "BOX_TRUCK", "PICKUP", "VAN"], "excluded": ["BUS"], "caseByCase": [], "note": "Sin allow-list general; NTL restringe a tractors/straight trucks/vans/pickups fifth-wheel (hotshotters) y refrigerated/flatbed/dump/stake >16,000 lbs GVW; expediter excluye tractores." },
         "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "Flotas: cada tractor debe tener un trailer listado; hasta 20 trailers (portal 31)." },
         "vehicleAge": { "maxYears": null, "minModelYear": null },
         "gvwLbs": { "min": null, "max": null },
         "annualMileagePerUnitMax": null,
         "lossHistory": { "lossRatioMaxPct": null, "noLossesYears": null },
-        "coverages": { "offered": ["AL", "APD", "MTC", "NTL", "TI", "GL"], "notOffered": [], "monolineAllowed": false },
+        "coverages": { "offered": ["AL", "APD", "MTC", "NTL", "TI", "GL"], "notOffered": [], "monolineAllowed": null, "monolineNotAllowed": ["TI"] },
         "additionalContracts": { "offered": ["ADDITIONAL_INSURED", "WAIVER_OF_SUBROGATION", "FEDERAL_FILING"], "blanketOffered": ["ADDITIONAL_INSURED", "WAIVER_OF_SUBROGATION"], "blanketNotOffered": [], "notOffered": ["BMC_34", "UIIA"] },
         "drivers": {
           "minAge": null,
@@ -1338,7 +1336,7 @@
           "maxAccidents36m": null,
           "maxAlerts": null,
           "unsafeAlertDecline": false,
-          "issScoreMax": null
+          "issScoreMax": null, "mexicanStates": ["AL", "AR", "CO", "FL", "GA", "IL", "MN", "MO", "NC", "PA", "SC", "TN", "TX"], "mexicanNoCoverageStates": ["TX"]
         },
         "stateRules": [
           { "states": ["NM"], "note": "Límite AL por entidad (Individual/Sole Proprietorship) × units: ver coverages.limitTiers; corporaciones sin restricción." },
@@ -1349,48 +1347,7 @@
           { "states": ["TX", "OK"], "note": "Blanket Waiver y blanket Additional Insured sólo disponibles aquí (additionalContracts.items con states TX/OK)." },
           { "states": ["FL"], "note": "Pólizas personales: EXC >=3 claims PIP en los últimos 60 meses." }
         ],
-        "reviewFlags": [
-          "garaging_proof_over_15_miles",
-          "fleet_min_3_years_in_business (>=10 unidades)",
-          "newBusiness_federal_filings_radius_min_500 (sistema no continúa si <500)",
-          "expediter_radius_over_100_miles",
-          "portal_max_9_power_units_31_trailers",
-          "units_add_over_3_in_6_months_alert_cancel",
-          "camaleones_shared_units_excluded",
-          "parking_multiple_states_regular_vs_fleet",
-          "drivers_bad_history_add_or_remove_excluded",
-          "drivers_exclusion_forms_CA_FL_TX",
-          "drivers.mexican_TX_no_coverage",
-          "drivers.mexican_MO_outside_accessStates",
-          "NM_limit_tiers_individual_sole_proprietorship",
-          "auto_hauler_out_of_state_min_1M_FMCSA",
-          "MTC_household_movers_no_coverage_removed",
-          "GL_installations_excluded",
-          "personal_auto_requires_liability",
-          "no_two_policies_same_client_NTL_with_liability",
-          "TI_monoline_excluded",
-          "TI_limit_80k_ded_2k_contract_call",
-          "crossMarket.no_requote_Progressive_or_UW_cancelled",
-          "crossMarket.UIIA_required_excluded",
-          "crossMarket.Safer_OUT_OF_SERVICE_excluded",
-          "crossMarket.USDOT_match_required_third_thursday_refresh",
-          "lossHistory.CP_prefix_CAIP_loss_runs",
-          "lossHistory.FL_personal_3plus_PIP_claims_60m_excluded",
-          "bor.call_Progressive_not_FAO_QC_Dotribe",
-          "bor.MD_suspended_counterAOR_15_days",
-          "bor.midterm_no_commission_no_portal",
-          "bor.digital_signature_hellosign_conditions",
-          "smartHaul_excluded_no_USDOT_or_no_AL",
-          "discounts_paid_in_full_ES_vs_EN",
-          "financing.American_Express_excluded",
-          "financing.EIN_required_corporation_binder",
-          "financing.financial_responsible_same_insured",
-          "filings_policy_info_mismatch_excluded",
-          "filings_quote_without_permits_excluded",
-          "filings_omit_client_units_excluded",
-          "blanket_AI_WAIVER_only_TX_OK",
-          "submission_fleet_15_business_days_45_for_3pct"
-        ]
+        "reviewFlags": ["garaging_proof_over_15_miles", "fleet_min_3_years_in_business (>=10 unidades)", "newBusiness_federal_filings_radius_min_500 (sistema no continúa si <500)", "expediter_radius_over_100_miles", "portal_max_9_power_units_31_trailers", "units_add_over_3_in_6_months_alert_cancel", "camaleones_shared_units_excluded", "parking_multiple_states_regular_vs_fleet", "drivers_bad_history_add_or_remove_excluded", "drivers_exclusion_forms_CA_FL_TX", "drivers.mexican_TX_no_coverage", "drivers.mexican_MO_outside_accessStates", "NM_limit_tiers_individual_sole_proprietorship", "auto_hauler_out_of_state_min_1M_FMCSA", "MTC_household_movers_no_coverage_removed", "GL_installations_excluded", "personal_auto_requires_liability", "no_two_policies_same_client_NTL_with_liability", "TI_monoline_excluded", "TI_limit_80k_ded_2k_contract_call", "crossMarket.no_requote_Progressive_or_UW_cancelled", "crossMarket.UIIA_required_excluded", "crossMarket.Safer_OUT_OF_SERVICE_excluded", "crossMarket.USDOT_match_required_third_thursday_refresh", "lossHistory.CP_prefix_CAIP_loss_runs", "lossHistory.FL_personal_3plus_PIP_claims_60m_excluded", "bor.call_Progressive_not_FAO_QC_Dotribe", "bor.MD_suspended_counterAOR_15_days", "bor.midterm_no_commission_no_portal", "bor.digital_signature_hellosign_conditions", "smartHaul_excluded_no_USDOT_or_no_AL", "discounts_paid_in_full_ES_vs_EN", "financing.American_Express_excluded", "financing.EIN_required_corporation_binder", "financing.financial_responsible_same_insured", "filings_policy_info_mismatch_excluded", "filings_quote_without_permits_excluded", "filings_omit_client_units_excluded", "blanket_AI_WAIVER_only_TX_OK", "submission_fleet_15_business_days_45_for_3pct", "Pedir prueba de garaging si parquea a más de 15 millas de la dirección de mailing", "Negocios nuevos con filings federales y menos de 500 millas: inaceptables"], "conditionalRules": [{"operationTypes": ["HOUSEHOLD_GOODS"], "commodities": ["HOUSEHOLD_GOODS"], "removesCoverages": ["MTC"], "effect": "excluded", "note": "Progressive: no asegura MTC a mudanzas (progressive_1)"}, {"underYears": 3, "unitsOver": 9, "effect": "excluded", "note": "Progressive flotas (10+ unidades): mínimo 3 años en el negocio (progressive_6)"}, {"unitsOverDrivers": true, "effect": "excluded", "note": "Progressive: no puede haber más unidades que conductores (progressive_1)"}], "stateVariants": [{"states": ["FL", "AZ", "NM", "NV", "CO", "GA", "NC", "IL", "AR", "DE", "ID", "ME", "MN", "MS", "MT", "ND", "NE", "NH", "RI", "SC", "TN", "UT", "VA", "WV", "WY", "VT", "AL", "NJ", "KS", "MD", "PA", "KY"], "note": "Blanket AI y Waiver de Progressive solo en TX y OK", "replace": {"additionalContracts": {"offered": ["ADDITIONAL_INSURED", "WAIVER_OF_SUBROGATION", "FEDERAL_FILING"], "blanketOffered": [], "blanketNotOffered": ["ADDITIONAL_INSURED", "WAIVER_OF_SUBROGATION"], "notOffered": ["BMC_34", "UIIA"]}}}]
       },
       "amBestRating": "A+ (Superior)",
       "admittedStatus": "admitted",

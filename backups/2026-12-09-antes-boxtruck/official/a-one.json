@@ -1,0 +1,1135 @@
+{
+  "organizations": [
+    {
+      "slug": "a-one",
+      "name": "A-ONE RRG",
+      "legalName": "A-One Commercial Insurance RRG Inc.",
+      "type": "carrier",
+      "aliases": ["A ONE Commercial Insurance RRG Inc.", "A-ONE"],
+      "amBestRating": null,
+      "admittedStatus": "non_rated",
+      "notes": [
+        "Risk Retention Group (RRG); rating AM Best no impreso en los slides.",
+        "Apetito similar al de MTM: son del mismo dueño y suelen ser los mismos UW."
+      ],
+      "active": true
+    }
+  ],
+  "guidelineSets": [
+    {
+      "slug": "a-one-direct",
+      "scope": "carrier",
+      "ownerOrg": "a-one",
+      "carrierOrg": "a-one",
+      "displayName": "A-ONE RRG — directo (RRG)",
+      "accessStates": {
+        "states": {
+          "mode": "listed",
+          "states": ["AZ", "AL", "CA", "GA", "IL", "IN", "PA", "NV", "NJ", "TN", "TX", "VA", "OH"]
+        },
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Estados",
+            "rawText": "Estados: Arizona (AZ) , Alabama (AL), California (CA), Georgia (GA), Illinois (IL), Indiana (IN), Pennsylvania (PA), Nevada (NV), New Jersey (NJ), Tennessee (TN),Texas (TX), Virginia (VA) , Ohio (OH)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "coverages": {
+        "offered": {
+          "mode": "allow_list",
+          "accepted": ["AL", "GL", "UM_UIM", "PIP"],
+          "otherLabels": ["Non-owned Auto", "Hired Auto"],
+          "note": "Non-owned Auto y Hired Auto ofrecidos: se debe proporcionar el número total de empleados y el costo anual de contratación. No ofrecen AL con límite de $500,000."
+        },
+        "limits": [
+          {
+            "coverage": "AL",
+            "states": ["NJ"],
+            "limitMax": 1500000,
+            "limitOptions": ["$1.5MM"],
+            "note": "Hacen $1.5M de límite en New Jersey para la AL"
+          }
+        ],
+        "notes": [
+          "EXC: no ofrecen AL con límite de $500,000.",
+          "Non-owned Auto y Hired Auto (fuera del enum COVERAGE_TYPES): requieren número total de empleados y costo anual de contratación.",
+          "CPUC Filing aparece en la lista de coberturas del slide; no es cobertura: se modela en additionalContracts (STATE_FILING \"CPUC Filing\")."
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Coberturas",
+            "rawText": "Coberturas: AL - GL - UM/UIM - PIP - CPUC Filing",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-$1.5 MM en NJ para la AL",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Hacen $1.5M de limite en New Jersey para la AL",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Ofrecen cobertura Non-owned Auto y Hired Auto, se debe proporcionar el número total de empleados y el costo anual de contratación",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-No ofrece AL con límite de $500,000",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "businessExperience": {
+        "yearsInBusiness": {
+          "min": null,
+          "unit": "years",
+          "disposition": "preferred",
+          "note": "Preferiblemente 3 años en el negocio (preferencia suave, no mínimo duro)"
+        },
+        "preferredMinYears": 3,
+        "newBusiness": "accepted",
+        "newBusinessConditions": [
+          "Los dueños deben tener 5 años de experiencia en administración o conducción de negocios de trucking, así no sea en U.S.A.",
+          "Debe demostrar experiencia previa con: MVR antiguo, CDL antigua, W-2, tax return, o una violación en la CDL antigua.",
+          "NO aceptan una carta de experiencia como prueba.",
+          "Cuentas de 0-1 años en el negocio: el owner debe tener 3 años con CDL.",
+          "Más de 4 unidades para nuevos negocios es inaceptable."
+        ],
+        "tiers": [
+          {
+            "when": {
+              "yearsInBusinessMin": 0,
+              "yearsInBusinessMax": 1,
+              "note": "Cuentas de 0-1 años en el negocio"
+            },
+            "then": {
+              "note": "El owner debe tener 3 años con CDL"
+            },
+            "overridesPrevious": false,
+            "raw": [
+              {
+                "file": "a-one_1.png",
+                "slide": 1,
+                "section": "A tener en cuenta",
+                "rawText": "-Cuentas de 0-1 años en el negocio, el owner debe tener 3 años con CDL",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "when": {
+              "yearsInBusinessMin": 0,
+              "yearsInBusinessMax": 1,
+              "note": "Nuevos negocios"
+            },
+            "then": {
+              "unitsMax": 4,
+              "note": "Más de 4 unidades para nuevos negocios es inaceptable"
+            },
+            "overridesPrevious": false,
+            "raw": [
+              {
+                "file": "a-one_1.png",
+                "slide": 1,
+                "section": "A tener en cuenta",
+                "rawText": "-Más de 4 unidades para nuevos negocios es inaceptable",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              },
+              {
+                "file": "a-one_2.png",
+                "slide": 2,
+                "section": "Inaceptable",
+                "rawText": "-Más de 4 unidades para nuevos negocios es inaceptable",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              },
+              {
+                "file": "a-one_2.png",
+                "slide": 2,
+                "section": "Aceptable",
+                "rawText": "-Más de 4 unidades para nuevos negocios",
+                "capturedAt": "2025-12-01",
+                "version": "02",
+                "needsReview": true,
+                "ambiguityNote": "Bullet truncado al final de la lista Aceptable del slide 2; el texto completo aparece como Inaceptable en slides 1 y 2. Se modela como exclusión (unitsMax 4 para nuevos negocios); pendiente de confirmación."
+              }
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Preferiblemente 3 años en el negocio.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Nuevo negocio: Aceptan",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Para nuevos negocios : Que los dueños tengan 5 años de experiencia en administración o conducción de negocios de trucking así no sea en U.S.A, pero debe demostrar experiencia previa con: MVR antiguo, CDL antigua, W-2, tax return, o una violación en la CDL antigua, NO aceptan una carta de experiencia como prueba",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "commodities": {
+        "list": {
+          "mode": "exclude_list",
+          "accepted": ["HOUSEHOLD_GOODS"],
+          "excluded": ["GRAIN", "FEED_HAY", "HAZMAT", "SAND_GRAVEL", "GARBAGE_REFUSE", "MILK"],
+          "otherLabels": ["cajas", "motores", "cereal"],
+          "note": "Aceptan negocios que carguen cajas, motores, cereal (fuera de enum, ver otherLabels). 'cereal' ACC vs 'No grain/feed/hay' EXC: posible distinción cereal humano vs alimento animal, pendiente. Hazardous Materials excluidos (radioactivos, gases volátiles a presión, químicos). Milk Tanks excluidos."
+        },
+        "raw": [
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Pueden tomar negocios que carguen cajas, motores, cereal.",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": true,
+            "ambiguityNote": "'cereal' aceptable aquí, pero el slide 2 también dice 'No grain/feed/hay' (excluido). Posible distinción cereal humano vs feed/hay animal; ambos textos conservados, pendiente de confirmación."
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-No grain/feed/hay",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": true,
+            "ambiguityNote": "Contradice 'cereal' en la lista Aceptable del mismo slide; ambos textos conservados, pendiente de confirmación."
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-Hazardous Materials (i.e. radioactive materials, volatile gasses under pressure, chemicals, etc.)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-No aceptan basura (garbage/refuse hauler)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-Milk Tanks",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Pueden cotizar household goods movers.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "operationRadius": {
+        "miles": { "min": null, "max": null, "unit": "miles", "note": "Radio de operación no mencionado explícitamente en los slides" },
+        "haulTypes": {
+          "mode": "allow_list",
+          "accepted": ["LOCAL", "INTERMEDIATE", "LONG_HAUL"]
+        },
+        "raw": [
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Local, Intermediate, Long Haul.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "vehicles": {
+        "acceptedUnitTypes": {
+          "mode": "exclude_list",
+          "accepted": ["TRACTOR", "BOX_TRUCK", "STRAIGHT_TRUCK", "VAN"],
+          "excluded": ["PICKUP", "WRECKER", "MOBILE_HOME_TOTTER"],
+          "otherLabels": ["Heavy and Extra Heavy Trucks", "Boxtrucks con DL"],
+          "note": "Trucks/Tractors y Box Trucks con GVW igual o superior a 19,000 lbs; Heavy/Extra Heavy Trucks y Truck Tractors; Vans solo si pesan más de 26,000 lbs; Boxtrucks con DL. Excluidos: Pickup trucks, Tow Trucks (cualquier tipo), Mobile Homes; Triple tractor-trailer trucks excluidos (ver acceptedTrailerTypes)."
+        },
+        "acceptedTrailerTypes": {
+          "mode": "all_except",
+          "excluded": ["TRIPLE_TRACTOR_TRAILER"],
+          "note": "Trailers aceptados ('Heavy and Extra Heavy Trucks, Truck Tractors and Trailers'); excluidos los triple tractor-trailer trucks ('-Triple tractor-trailer trucks.' en Inaceptable)"
+        },
+        "age": {
+          "max": 20,
+          "unit": "years",
+          "note": "Slide 1: año máximo de las unidades 20 años. Slide 2: unidades mayores a 15 años entran bajo consideración del UW (CBC). Se modela 20 como tope y >15 como umbral CBC (ver tiers); pendiente de confirmación."
+        },
+        "gvwLbs": {
+          "min": 19000,
+          "max": 33000,
+          "unit": "lbs",
+          "note": "Mínimo 19,000 lbs aplica a Box Trucks; Vans deben pesar más de 26,000 lbs; tope general: aceptan unidades de hasta GVW 33,000"
+        },
+        "unitsCannotExceedDrivers": true,
+        "tiers": [
+          {
+            "when": {
+              "note": "Unidades mayores a 15 años"
+            },
+            "then": {
+              "note": "Entran bajo consideración del UW (case_by_case); el tope duro del slide 1 es 20 años"
+            },
+            "overridesPrevious": false,
+            "raw": [
+              {
+                "file": "a-one_2.png",
+                "slide": 2,
+                "section": "Inaceptable",
+                "rawText": "-Unidades mayores a 15 años, unidades mayores entran bajo consideración del UW",
+                "capturedAt": "2025-12-01",
+                "version": "02",
+                "needsReview": false,
+                "ambiguityNote": "Slide 1 fija año máximo de unidades en 20 años; slide 2 somete las unidades >15 años a consideración del UW. Se modela 15 como umbral CBC y 20 como tope; pendiente de confirmación. | Aclaración de la agencia (2026-12-09): se aceptan unidades de hasta 20 años; de más de 15 las revisa el underwriter."
+              }
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Año máximo de las unidades: 20 años",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": false,
+            "ambiguityNote": "Contradice parcialmente el slide 2 ('unidades mayores a 15 años entran bajo consideración del UW'); ambos textos conservados."
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Tipo de unidades: Trucks / Tractors, Box Trucks con un GVW igual o superior a 19,000 lbs.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Heavy and Extra Heavy Trucks, Truck Tractors and Trailers.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Cada uno de los vehículos debe tener su driver.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Pueden tomar Vans mientras que el vehículo cumpla con los guidelines. (Pese más de 26,000 lbs)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Pueden aceptar unidades de hasta GVW 33,000",
+            "capturedAt": "2025-12-01",
+            "version": "02", "ambiguityNote": "Aclaración de la agencia (2026-12-09): el tope de GVW 33,000 aplica a todos los tipos de unidad que aceptan."
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Boxtrucks con DL",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-Triple tractor-trailer trucks.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-No Mobile Homes",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-Pickup trucks",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-Tow Trucks",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "drivers": {
+        "age": { "min": 25, "max": 65, "unit": "years" },
+        "minCdlYears": 3,
+        "outOfStateLicense": "accepted",
+        "internationalDrivers": "excluded",
+        "ownerExcludable": "excluded",
+        "ownerExclusionConditions": [
+          "Owner excluido con CDL: no aceptan",
+          "CDL fuera del estado base: aceptan, pero no el Owner"
+        ],
+        "violations": [
+          {
+            "type": "minor",
+            "maxCount": 4,
+            "windowMonths": 36,
+            "disposition": "accepted",
+            "note": "Violaciones máx menores: 4 en últimos 36 meses"
+          },
+          {
+            "type": "accident",
+            "maxCount": 3,
+            "windowMonths": 36,
+            "disposition": "accepted",
+            "note": "Accidentes máx: 3 en últimos 36 meses"
+          },
+          {
+            "type": "major",
+            "maxCount": 0,
+            "windowMonths": 60,
+            "disposition": "excluded",
+            "note": "Violaciones máx mayores: 0 en últimos 5 años"
+          },
+          {
+            "type": "other",
+            "disposition": "case_by_case",
+            "condition": "Cuentas con múltiples strikes (Limit Losses, MVR Issues, CAB alerts...)",
+            "note": "Aceptan caso por caso, no siempre"
+          }
+        ],
+        "stateRules": [
+          {
+            "states": ["NJ"],
+            "note": "Aceptan drivers con licencia de New York (NY) en el estado de New Jersey (NJ)",
+            "raw": [
+              {
+                "file": "a-one_2.png",
+                "slide": 2,
+                "section": "Aceptable",
+                "rawText": "-Drivers con licencia de New York (NY) en el estado de New Jersey (NJ)",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "CDL fuera del estado base: aceptan, pero no el Owner.",
+          "Mínima experiencia de driver: 3 años — el propio slide marca 'verificar'.",
+          "El conviction date del MVR define la antigüedad de las violaciones (ver others).",
+          "Cada vehículo debe tener su driver (units <= drivers, ver vehicles)."
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Driver Internacionales: No Aceptan",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-No aceptan drivers internacionales.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-CDL fuera del estado base: Aceptan - No el Owner",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Mínima Experiencia de Driver: 3 años - verificar",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": true,
+            "ambiguityNote": "El slide marca 'verificar' sobre la experiencia mínima de 3 años; pendiente de confirmación."
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Owner Excluido con CDL: No Aceptan",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Edad Mínima: 25 Años",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Edad Maxima: 65 Años",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Violaciones Max menores: 4 - ultimos 36 meses",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Accidentes Max: 3 - ultimos 36 meses",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Violaciones Max Mayores: 0 - ultimos 5 años",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Cuentas con multiples strikes (Limit Losses, MVR Issues, CAB alerts…): Aceptan caso por caso, no siempre",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "operationTypes": {
+        "list": {
+          "mode": "exclude_list",
+          "accepted": ["FOR_HIRE", "PRIVATE_CARRIER", "LOCAL", "INTERMEDIATE", "LONG_HAUL", "AUTO_HAULER", "US_MAIL", "HOUSEHOLD_GOODS"],
+          "excluded": ["PASSENGERS", "TOWING", "DUMP", "PUBLIC_AUTO", "MIXERS", "DRIVEAWAY", "GARBAGE_WASTE", "MOBILE_HOME"],
+          "otherLabels": ["Broker Authorities"],
+          "note": "Auto haulers aceptados siempre y cuando no sean pickups; US Mail solo liability; Local Dump Trucks excluidos (junto con Sand & Gravel); Broker Authorities excluidos (fuera de enum); household goods movers aceptados (cotizables)."
+        },
+        "raw": [
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-For-Hire and Private Carrier.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Pueden tomar auto haulers, siempre y cuando no sean pickups",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "-Pueden hacer liability para US Mail.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-Pasajeros.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-Towing.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-Sand & Gravel / Local Dump Trucks / Public Transportation / Broker Authorities/MIXERS.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_2.png",
+            "slide": 2,
+            "section": "Inaceptable",
+            "rawText": "-No aceptan Driveaway Business",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "bor": {
+        "allowed": "accepted",
+        "leadTimeHours": 48,
+        "letterRequirements": [
+          "Acord form firmado por el asegurado"
+        ],
+        "counterBorBlocksResend": false,
+        "commissionNote": "Con cuentas activas: si en 48 horas no se consigue un contra-BOR, entregarán la póliza al otro agente, pero la comisión continuará siendo nuestra.",
+        "notes": [
+          "Para nuevas submissions no necesitan un BOR: le entregarán el precio a todos los agentes.",
+          "Se toman 48 horas para entregar la quote de renovación."
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Pueden hacer BORs y es necesario enviar un acord form firmado por el asegurado, se toman 48 horas para entregar la quote de renovación.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Para nuevas submissions no necesitan un BOR, le entregarán el precio a todos los agentes.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Con cuentas que estén activas, necesitarán un acord form y en 48 horas si no se consigue un contra BOR entregarán la póliza al otro agente, pero la comisión continuará siendo nuestra.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "lossHistory": {
+        "lossRatioMaxPct": 50,
+        "notes": [
+          "Más del 50% de loss ratio: aceptable caso por caso, no siempre (CBC, no exclusión dura).",
+          "Los open claims afectan el precio (ver pricing)."
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Pérdidas: Más del 50% de loss ratio Aceptable caso por caso, no siempre",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "submission": {
+        "acordForms": ["125", "126"],
+        "applications": [
+          { "name": "Aplicación A-One", "note": "Documentos para binder e instructivo vienen en la FAQ" },
+          { "name": "Supplemental para Household good movers" }
+        ],
+        "documents": [
+          "Documentos para Binder e Instructivo (vienen en la FAQ)"
+        ],
+        "notes": [
+          "Accord 125 y 126 para GL."
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Documentos para Binder e Instructivo",
+            "rawText": "-Vienen en la FAQ",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Documentos para Binder e Instructivo",
+            "rawText": "-Aplicación A-One.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Documentos para Binder e Instructivo",
+            "rawText": "-Supplemental para Household good movers.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Documentos para Binder e Instructivo",
+            "rawText": "-Accord 125 y 126 para GL",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "pricing": {
+        "estimates": [
+          "Min Rates (sin fees y taxes): los precios para los nuevos negocios y open claims están entre $16K a $20K"
+        ],
+        "notes": [
+          "Open claims: aplica el rango de min rates $16K–$20K igual que nuevos negocios."
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Min Rates (Sin fees y Taxes)",
+            "rawText": "-Los precios para los nuevos negocios y open claims están entre $16K a $20K",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "financing": {
+        "ownFinancing": false,
+        "faDownPaymentPct": 20,
+        "dpUpfront": true,
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Pueden aceptar FA con 20% de Down Payment",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-No tienen opciones propias de financiamiento.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Es necesario pago del DP por adelantado",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "service": {
+        "responseTime": "1 semana",
+        "notes": [
+          "IFTAS requerido."
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-IFTAS: Requerido",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "-Tiempo de Respuesta: 1 Semana",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "endorsements": {
+        "notes": ["Para activar un endoso piden revisar y firmar el invoice como confirmación."],
+        "allowed": "accepted",
+        "process": { "confirmationRequired": "Revisar y firmar el invoice como confirmación para activar el endoso" },
+        "rules": [
+          {
+            "type": "ADD_DRIVER",
+            "disposition": "accepted",
+            "conditions": ["En pólizas de 1 unidad pueden endosar 2 drivers"],
+            "maxCount": 2,
+            "overLimitConsequence": "Si no se ingresa otro vehículo, pueden generar sobrecargos",
+            "mayTriggerSurcharge": true,
+            "note": "maxCount = drivers en pólizas de 1 unidad",
+            "raw": [
+              {
+                "file": "a-one_1.png",
+                "slide": 1,
+                "section": "Endosos",
+                "rawText": "-Pueden endosar 2 drivers en pólizas de 1 unidad, pero si no se ingresa otro vehículo, pueden generar sobrecargos.",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "type": "ADD_ADDITIONAL_INTEREST",
+            "disposition": "accepted",
+            "contractTypes": ["ADDITIONAL_INSURED"],
+            "fees": [
+              {
+                "amount": 100,
+                "currency": "USD",
+                "per": "occurrence",
+                "note": "$100.00 por cada Additional Insured (ver additionalContracts)"
+              }
+            ],
+            "note": "Solo AI individual (scheduled); no ofrecen blanket.",
+            "raw": [
+              {
+                "file": "a-one_1.png",
+                "slide": 1,
+                "section": "Endosos",
+                "rawText": "-Cada Additional Insured tendrá un costo de $100.00",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              },
+              {
+                "file": "a-one_1.png",
+                "slide": 1,
+                "section": "Endosos",
+                "rawText": "-No ofrecen blanket insured",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          }
+        ],
+        "reinstatement": {
+          "allowed": "accepted",
+          "afterNonPaymentOnly": true,
+          "freeOccurrences": 1,
+          "fees": [
+            {
+              "amount": 50,
+              "currency": "USD",
+              "per": "occurrence",
+              "note": "De la segunda reinstalación en adelante; la primera no tiene costo"
+            }
+          ],
+          "note": "Reinstalación luego de cancelación por no pago: la 1ª sin costo, de la 2ª en adelante $50.00.",
+          "raw": [
+            {
+              "file": "a-one_1.png",
+              "slide": 1,
+              "section": "Endosos",
+              "rawText": "-Luego de que se cancela una póliza por no pago y se reciba una reinstalación, la primera reinstalación no tendrá ningún costo, de la segunda en adelante la reinstalación tendrá un costo de $50.00.",
+              "capturedAt": "2025-12-01",
+              "version": "02"
+            }
+          ]
+        },
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "Endosos",
+            "rawText": "-Para activar el endoso nos van a pedir revisar y firmar el invoice como confirmación.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "additionalContracts": {
+        "items": [
+          {
+            "type": "ADDITIONAL_INSURED",
+            "disposition": "accepted",
+            "issuance": "scheduled",
+            "blanketDisposition": "excluded",
+            "scheduledDisposition": "accepted",
+            "pricing": [
+              {
+                "amount": 100,
+                "currency": "USD",
+                "per": "each",
+                "included": false,
+                "note": "Cada Additional Insured $100.00"
+              }
+            ],
+            "note": "\"No ofrecen blanket insured\": se interpreta como blanket Additional Insured no disponible; solo AI individual a $100 c/u.",
+            "raw": [
+              {
+                "file": "a-one_1.png",
+                "slide": 1,
+                "section": "Endosos",
+                "rawText": "-Cada Additional Insured tendrá un costo de $100.00",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              },
+              {
+                "file": "a-one_1.png",
+                "slide": 1,
+                "section": "Endosos",
+                "rawText": "-No ofrecen blanket insured",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "type": "STATE_FILING",
+            "label": "CPUC Filing",
+            "disposition": "accepted",
+            "states": {
+              "mode": "listed",
+              "states": ["CA"],
+              "excluded": [],
+              "note": "CPUC = California Public Utilities Commission"
+            },
+            "note": "Listado como 'cobertura' en el slide de coberturas.",
+            "raw": [
+              {
+                "file": "a-one_1.png",
+                "slide": 1,
+                "section": "Coberturas",
+                "rawText": "Coberturas: AL - GL - UM/UIM - PIP - CPUC Filing",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          },
+          {
+            "type": "UIIA",
+            "disposition": "accepted",
+            "note": "UIIA: aceptan.",
+            "raw": [
+              {
+                "file": "a-one_1.png",
+                "slide": 1,
+                "section": "Información General",
+                "rawText": "-UIIA: Aceptan",
+                "capturedAt": "2025-12-01",
+                "version": "02"
+              }
+            ]
+          }
+        ]
+      },
+      "others": {
+        "notes": [
+          "Apetito similar al de MTM: son del mismo dueño y suelen ser los mismos UW.",
+          "El conviction date en el MVR es la fecha que tienen en cuenta para determinar la antigüedad de las violaciones."
+        ],
+        "raw": [
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-Apetito similar al de MTM, son del mismo dueño y suelen ser los mismos UW",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "a-one_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "-El conviction date en el MVR, es la fecha que tienen en cuenta para determinar la antigüedad de las violaciones.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "status": "active",
+      "needsReview": true,
+      "reviewNotes": ["Commodity 'cereal' aceptable vs 'No grain/feed/hay' excluido en el mismo slide 2; ambos raw conservados.", "'Más de 4 unidades para nuevos negocios' aparece truncado en la lista Aceptable (slide 2) y completo como Inaceptable (slides 1 y 2); se toma como exclusión.", "'Mínima Experiencia de Driver: 3 años - verificar': el slide marca verificar."]
+    }
+  ],
+  "markets": [
+    {
+      "slug": "a-one-direct",
+      "displayName": "A-ONE RRG (directo)",
+      "mga": null,
+      "carrier": "a-one",
+      "isDirect": true,
+      "guidelineSets": ["a-one-direct"],
+      "mgaGeneralSet": null,
+      "amBestRating": null,
+      "admittedStatus": "non_rated",
+      "responseTime": "1 semana",
+      "status": "active",
+      "prefilter": {
+        "states": ["AZ", "AL", "CA", "GA", "IL", "IN", "PA", "NV", "NJ", "TN", "TX", "VA", "OH"],
+        "statesMode": "listed",
+        "yearsInBusiness": { "min": null, "max": null, "newBusiness": "accepted", "noLapse": false, "preferredMin": 3 },
+        "units": { "min": null, "max": null, "trailersMax": null },
+        "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": true, "intermediateAllowed": true, "longHaulAllowed": true, "intrastateAllowed": null, "interstateRequired": false },
+        "commodities": {
+          "allowAny": true,
+          "accepted": ["HOUSEHOLD_GOODS"],
+          "excluded": ["GRAIN", "FEED_HAY", "HAZMAT", "SAND_GRAVEL", "GARBAGE_REFUSE", "MILK"],
+          "caseByCase": [],
+          "note": "cajas/motores/cereal aceptados (otherLabels); cereal vs grain/feed/hay pendiente de confirmación"
+        },
+        "operationTypes": {
+          "allowAny": true,
+          "accepted": ["FOR_HIRE", "PRIVATE_CARRIER", "LOCAL", "INTERMEDIATE", "LONG_HAUL", "AUTO_HAULER", "US_MAIL", "HOUSEHOLD_GOODS"],
+          "excluded": ["PASSENGERS", "TOWING", "DUMP", "PUBLIC_AUTO", "MIXERS", "DRIVEAWAY", "GARBAGE_WASTE", "MOBILE_HOME"],
+          "caseByCase": [],
+          "note": "auto haulers solo si no son pickups; US Mail solo liability; Broker Authorities excluidos (otherLabel)"
+        },
+        "unitTypes": {
+          "allowAny": true,
+          "accepted": ["TRACTOR", "BOX_TRUCK", "STRAIGHT_TRUCK", "VAN"],
+          "excluded": ["PICKUP", "WRECKER", "TRIPLE_TRACTOR_TRAILER", "MOBILE_HOME_TOTTER"],
+          "caseByCase": [],
+          "note": "Box Trucks GVW >=19,000 lbs; Vans >26,000 lbs; Tow Trucks excluidos en cualquier tipo"
+        },
+        "trailerTypes": {
+          "allowAny": true,
+          "accepted": [],
+          "excluded": ["TRIPLE_TRACTOR_TRAILER"],
+          "caseByCase": [],
+          "note": "trailers aceptados; triple tractor-trailer trucks excluidos"
+        },
+        "vehicleAge": { "maxYears": 20, "minModelYear": null, "reviewOverYears": 15 },
+        "gvwLbs": { "min": null, "max": 33000 },
+        "lossHistory": { "lossRatioMaxPct": 50, "noLossesYears": null },
+        "coverages": { "offered": ["AL", "GL", "UM_UIM", "PIP"], "notOffered": [], "monolineAllowed": null },
+        "additionalContracts": {
+          "offered": ["ADDITIONAL_INSURED", "STATE_FILING", "UIIA"],
+          "blanketOffered": [],
+          "blanketNotOffered": ["ADDITIONAL_INSURED"],
+          "notOffered": []
+        },
+        "drivers": {
+          "minAge": 25,
+          "maxAge": 65,
+          "minCdlYears": 3,
+          "usLicenseRequired": false,
+          "baseStateLicenseRequired": false,
+          "mexican": "not_applicable",
+          "international": "excluded",
+          "outOfStateLicense": "accepted",
+          "ownerMustDrive": false,
+          "ownerExcludable": "excluded",
+          "maxMinor36m": 4,
+          "maxMajor36m": 0,
+          "maxAccidents36m": 3,
+          "maxAlerts": null,
+          "unsafeAlertDecline": false,
+          "issScoreMax": null
+        },
+        "stateRules": [
+          { "states": ["NJ"], "note": "AL hasta $1.5MM; drivers con licencia de NY aceptados en NJ" },
+          {
+            "states": ["CA"],
+            "note": "CPUC Filing (additionalContracts STATE_FILING) aplica a California."
+          }
+        ],
+        "reviewFlags": [
+          "vehicle_age_over_15_cbc",
+          "cereal_vs_grain_feed_hay",
+          "new_business_max_4_units",
+          "new_business_owner_experience_proof",
+          "owner_3_years_cdl_if_0_1_years",
+          "loss_ratio_over_50_cbc",
+          "multiple_strikes_cbc",
+          "major_violations_0_in_60m",
+          "al_500k_limit_not_offered",
+          "auto_hauler_not_pickups",
+          "box_truck_gvw_min_19000",
+          "van_gvw_over_26000",
+          "out_of_state_cdl_not_owner",
+          "driver_min_experience_verify",
+          "non_owned_hired_auto_employee_data"
+        ], "conditionalRules": [{"underYears": 1, "unitsOver": 4, "effect": "excluded", "note": "A-One: new ventures con más de 4 unidades son inaceptables (a-one_1)"}, {"unitsOverDrivers": true, "effect": "excluded", "note": "A-One: cada vehículo debe tener su driver (a-one_2)"}]
+      },
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": true,
+      "reviewNotes": ["cereal ACC vs grain/feed/hay EXC.", "Bullet truncado 'Más de 4 unidades para nuevos negocios' en lista Aceptable.", "Experiencia mínima de driver marcada 'verificar' por el slide."]
+    }
+  ]
+}

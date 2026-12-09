@@ -63,7 +63,7 @@ Todas las tools son de solo lectura:
 
 | Tool | Para qué |
 |---|---|
-| `buscar_mercados(perfil)` | Evalúa los markets activos contra el perfil del riesgo → `elegibles`, `revisar`, `descartados`, cada uno con sus razones |
+| `buscar_mercados(perfil, incluirAlternativos?)` | Evalúa los markets activos contra el perfil del riesgo → `elegibles` y `revisar` (las opciones), `alternativos` (solo la cantidad; nombres si el vendedor los pide) y `descartados` |
 | `obtener_guidelines(market, categorias?, incluirRaw?)` | Reglas completas de un market: sus sets en orden de precedencia, con el texto original |
 | `consultar_contratos_adicionales(market, tipo?)` | AI / WOS / PNC / filings: si se ofrecen, si son blanket, emisión y costo |
 | `consultar_endosos(market, tipo?)` | Endosos post-venta, cancelación y reinstalación |
@@ -83,7 +83,11 @@ Cada regla del `prefilter` produce `excluye`, `caso_por_caso` o `falta_dato`:
 - **Un dato que falta nunca descarta**: aparece en `faltaConfirmar`.
 - Las reglas por estado (`stateRules`) no descartan solas, porque suelen mezclar condición y
   consecuencia. Si relajan un mínimo global, el descarte pasa a caso por caso (p.ej. Canal Test Drive).
-- Una mercancía fuera de una allow-list, y los topes de pérdidas, son caso por caso.
+- Los topes de pérdidas son caso por caso.
+- Información no especificada (regla de la agencia): si los guidelines no dicen algo que podría
+  descartar al cliente (rasgo como dumps o box truck, new venture, licencia extranjera, contrato
+  pedido, estados, valor fuera de una allow-list, sin coberturas), el market es **alternativo**, no
+  una opción.
 - Coberturas: se descarta solo si el market no ofrece ninguna de las pedidas.
 
 ### Probarlo
@@ -95,6 +99,9 @@ Cada regla del `prefilter` produce `excluye`, `caso_por_caso` o `falta_dato`:
   `mga_suggestor_5` Claude pide aprobarlo una vez.
 - **Claude Desktop:** agrega el mismo bloque `mga-suggestor` de `.mcp.json` a
   `~/Library/Application Support/Claude/claude_desktop_config.json` y reinicia la app.
+
+- **OpenCode:** el archivo `../opencode.json` registra el mismo servidor; comprueba la conexión
+  con `opencode mcp list` desde `mga_suggestor_5`.
 
 Requiere `mongod` corriendo y la base cargada con `mga-load`.
 

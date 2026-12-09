@@ -375,10 +375,11 @@ Todo documento que la póliza entrega **a favor de otro**: Additional Insured, W
 | capturedAt / sourceVersion / prefilterVersion | metadatos; prefilterVersion sube al recalcular. |
 | needsReview / reviewNotes | pendientes heredados. |
 
-### prefilter (proyección determinista; se CALCULA del merge, no se escribe a mano)
+### prefilter (proyección determinista; hoy se ESCRIBE A MANO, salvo la comprobación de additionalContracts — ver [09](09-construccion-documento-oficial.md))
 | Campo | Qué va / propósito |
 |---|---|
 | states / statesMode | estados concretos expandidos + modo; filtro de estado. |
+| excludedStates | estados excluidos cuando statesMode es all_licensed. |
 | postalCode | ZIP excluidos / only. |
 | geoRestrictions | versión ligera de GeoRestriction para etapa 2. |
 | yearsInBusiness | min/max + newBusiness + noLapse + preferredMin; filtro de experiencia. |
@@ -390,7 +391,9 @@ Todo documento que la póliza entrega **a favor de otro**: Additional Insured, W
 | coverages | offered/notOffered/monolineAllowed; filtro de cobertura. |
 | additionalContracts | offered / blanketOffered / blanketNotOffered / notOffered (ADDITIONAL_CONTRACT_TYPES), derivados de `additionalContracts.items` del merge (un set posterior sobrescribe el mismo `type`). offered = disposition accepted/CBC/preferred; blanketOffered = blanketDisposition accepted/CBC o issuance blanket/both no excluido; blanketNotOffered = blanketDisposition excluded; notOffered = disposition excluded. Items limitados a ciertos estados se explican en `stateRules[].note`. `endorsements` no se proyecta. |
 | drivers | subconjunto determinista (edad, CDL, MX/internacional + %, outOfState, owner, violaciones 36m, alertas, ISS); filtro de drivers. |
-| stateRules | overrides por estado para etapa 2. |
+| requiresAny | programas de nicho: el cliente debe coincidir en al menos una unidad/trailer/operación/mercancía. |
+| conditionalRules | reglas con condiciones combinadas (estado, años, unidades, radio, owner, operación) que excluyen, dejan caso por caso o quitan coberturas. |
+| stateRules | overrides por estado para etapa 2; no descartan. |
 | reviewFlags | aspectos CBC/pendientes que pasan a la etapa AI (no filtran duro). |
 
 ## 6. Reglas de decisión (dónde poner cada cosa)
@@ -407,3 +410,22 @@ Todo documento que la póliza entrega **a favor de otro**: Additional Insured, W
 - **AI / WOS / PNC / Loss Payee / Additional Interest / filings / UIIA / COIs** → `additionalContracts.items` (o `certificates`). Nunca en `coverages.offered`.
 - **Texto que no encaja** → `others.notes` + `others.raw`. Nunca se bota.
 - **El prefilter no se llena a mano**: se deriva del merge de los `guidelineSets`. Si editas un set, recalcula el prefilter de sus markets.
+## Campos de `markets.prefilter` agregados el 2026-12-09
+
+| Campo | Qué significa |
+|---|---|
+| `units.maxWithTrailers` | Tope mayor que `units.max` si cada unidad de potencia lleva su trailer |
+| `vehicleAge.reviewOverYears` | Unidades más viejas que esto no descartan: las revisa el underwriter |
+| `drivers.mexicanStates` / `mexicanNoCoverageStates` | Licencia mexicana solo en esos estados / se agrega sin cobertura |
+| `geoRestrictions[].excludeUnderYears` | En esa zona: con menos años se descarta, con más es caso por caso |
+| `conditionalRules[].unitsOver` / `lossRatioOver` / `radiusMilesOver` | La regla aplica si el cliente supera ese número |
+| `conditionalRules[].unless` | La regla no aplica si el cliente coincide con esas señales |
+| `conditionalRules[]` condiciones nuevas | `unitsOverDrivers`, `driverAgeUnder`, `cdlYearsUnder`, `minorOver`, `majorOver`, `accidentsOver`, `vehicleAgeOver`, `modelYearBefore`, `radiusMilesUnder`, `ownerExcluded`, `coveragesBeyond`; `unless.trailerTypes` |
+| `drivers.reviewUnderAge` / `reviewOverAge` / `reviewUnderCdlYears` | Fuera de ese umbral lo revisa el underwriter |
+| `coverages.monolineNotAllowed` | Coberturas que no se venden solas |
+| `stateVariants[]` | Láminas con distinta lista de estados: en `states` se reemplazan los campos de `replace`, y lo listado en `notDocumented` deja al market como alternativo |
+| `yearsInBusiness.newBusiness = not_specified` | El guideline no dice si acepta new ventures → alternativo |
+
+Una lista `accepted` vacía de menciones hace que el market salga como alternativo para clientes con ese
+rasgo (ver `_RASGOS` en `backend/src/mga_suggestor/matching.py`): al cargar un guideline, anota en
+`accepted` todo lo que el texto diga que toma.

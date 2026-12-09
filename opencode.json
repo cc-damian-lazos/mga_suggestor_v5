@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "mga-suggestor": {
+        "type": "local",
+        "command": ["/Users/damian/Documents/codecraft/mga-suggestor/mga_suggestor_5/backend/.venv/bin/mga-mcp"],
+        "environment": {
+          "MONGODB_URI": "mongodb://localhost:27017",
+          "MONGODB_DB": "mga_suggestor"
+        },
+        "codemode": false
+      }
+    }
+  }
+}

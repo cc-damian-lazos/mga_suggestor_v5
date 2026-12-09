@@ -31,7 +31,7 @@ def _progressive() -> dict:
 def test_official_documents_are_valid():
     plan = build_plan(OFFICIAL)
     assert plan.errors == []
-    assert plan.count() == {"organizations": 50, "guidelineSets": 65, "markets": 60}
+    assert plan.count() == {"organizations": 51, "guidelineSets": 65, "markets": 60}
 
 
 def test_enums_come_from_single_source():

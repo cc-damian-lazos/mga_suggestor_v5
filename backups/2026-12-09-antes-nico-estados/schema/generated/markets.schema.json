@@ -1,0 +1,2851 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "GENERADO por scripts/generate-json-schema.js desde schema/*.js + schema/enums.json. No editar a mano.",
+  "title": "Market",
+  "x-collection": "markets",
+  "x-indexes": [
+    {
+      "fields": {
+        "slug": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "fields": {
+        "mga": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "carrier": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.states": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.yearsInBusiness.min": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.units.max": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.operationRadius.maxMiles": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.commodities.excluded": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.coverages.offered": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.additionalContracts.blanketOffered": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.drivers.mexican": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.drivers.minCdlYears": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.unitTypes.excluded": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.trailerTypes.excluded": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "status": 1,
+        "prefilter.lossHistory.lossRatioMaxPct": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "mga": 1,
+        "carrier": 1,
+        "program.name": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "prefilter.stateRules.states": 1
+      },
+      "options": {}
+    },
+    {
+      "fields": {
+        "carrier": 1,
+        "status": 1
+      },
+      "options": {}
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "displayName": {
+      "type": "string"
+    },
+    "mga": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-bsonType": "objectId",
+      "x-ref": "Organization",
+      "default": null
+    },
+    "carrier": {
+      "type": "string",
+      "x-bsonType": "objectId",
+      "x-ref": "Organization"
+    },
+    "program": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-kind": "nested"
+    },
+    "isDirect": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "guidelineSets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-bsonType": "objectId",
+        "x-ref": "GuidelineSet"
+      }
+    },
+    "mgaGeneralSet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-bsonType": "objectId",
+      "x-ref": "GuidelineSet",
+      "default": null
+    },
+    "prefilter": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AL",
+              "AK",
+              "AZ",
+              "AR",
+              "CA",
+              "CO",
+              "CT",
+              "DE",
+              "DC",
+              "FL",
+              "GA",
+              "HI",
+              "ID",
+              "IL",
+              "IN",
+              "IA",
+              "KS",
+              "KY",
+              "LA",
+              "ME",
+              "MD",
+              "MA",
+              "MI",
+              "MN",
+              "MS",
+              "MO",
+              "MT",
+              "NE",
+              "NV",
+              "NH",
+              "NJ",
+              "NM",
+              "NY",
+              "NC",
+              "ND",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "UT",
+              "VT",
+              "VA",
+              "WA",
+              "WV",
+              "WI",
+              "WY"
+            ]
+          },
+          "default": []
+        },
+        "statesMode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "listed",
+            "all_except",
+            "all_licensed",
+            null
+          ],
+          "default": "listed"
+        },
+        "excludedStates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AL",
+              "AK",
+              "AZ",
+              "AR",
+              "CA",
+              "CO",
+              "CT",
+              "DE",
+              "DC",
+              "FL",
+              "GA",
+              "HI",
+              "ID",
+              "IL",
+              "IN",
+              "IA",
+              "KS",
+              "KY",
+              "LA",
+              "ME",
+              "MD",
+              "MA",
+              "MI",
+              "MN",
+              "MS",
+              "MO",
+              "MT",
+              "NE",
+              "NV",
+              "NH",
+              "NJ",
+              "NM",
+              "NY",
+              "NC",
+              "ND",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "UT",
+              "VT",
+              "VA",
+              "WA",
+              "WV",
+              "WI",
+              "WY"
+            ]
+          },
+          "default": []
+        },
+        "postalCode": {
+          "type": "object",
+          "properties": {
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "only": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "geoRestrictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "state",
+                  "county",
+                  "city",
+                  "zip",
+                  null
+                ]
+              },
+              "state": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "AR",
+                  "CA",
+                  "CO",
+                  "CT",
+                  "DE",
+                  "DC",
+                  "FL",
+                  "GA",
+                  "HI",
+                  "ID",
+                  "IL",
+                  "IN",
+                  "IA",
+                  "KS",
+                  "KY",
+                  "LA",
+                  "ME",
+                  "MD",
+                  "MA",
+                  "MI",
+                  "MN",
+                  "MS",
+                  "MO",
+                  "MT",
+                  "NE",
+                  "NV",
+                  "NH",
+                  "NJ",
+                  "NM",
+                  "NY",
+                  "NC",
+                  "ND",
+                  "OH",
+                  "OK",
+                  "OR",
+                  "PA",
+                  "RI",
+                  "SC",
+                  "SD",
+                  "TN",
+                  "TX",
+                  "UT",
+                  "VT",
+                  "VA",
+                  "WA",
+                  "WV",
+                  "WI",
+                  "WY",
+                  null
+                ]
+              },
+              "names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "zips": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "rule": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "excluded",
+                  "only",
+                  "mileage_cap",
+                  "program_only",
+                  "garaging_distance",
+                  null
+                ]
+              },
+              "maxMileagePct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "program": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "excludeUnderYears": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "x-kind": "subdocument"
+          },
+          "default": []
+        },
+        "yearsInBusiness": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "newBusiness": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "accepted",
+                "excluded",
+                "case_by_case",
+                "not_specified",
+                null
+              ],
+              "default": "case_by_case"
+            },
+            "noLapse": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "preferredMin": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "units": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "trailersMax": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "maxWithTrailers": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "operationRadius": {
+          "type": "object",
+          "properties": {
+            "unlimitedAllowed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "minMiles": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "maxMiles": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "localAllowed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": null
+            },
+            "intermediateAllowed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": null
+            },
+            "longHaulAllowed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": null
+            },
+            "intrastateAllowed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": null
+            },
+            "interstateRequired": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "commodities": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "allowAny": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "accepted": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "GENERAL_FREIGHT",
+                  "GRAIN",
+                  "FEED_HAY",
+                  "SAND_GRAVEL",
+                  "DIRT",
+                  "STONE",
+                  "READY_MIX",
+                  "FRAC_SAND",
+                  "HAZMAT",
+                  "DIESEL",
+                  "FUEL",
+                  "PROPANE",
+                  "BULK_GASES",
+                  "BULK_LIQUIDS",
+                  "LIVESTOCK",
+                  "GARBAGE_REFUSE",
+                  "MOBILE_HOMES",
+                  "RV_TRAVEL_TRAILER",
+                  "BOATS",
+                  "TIMBER_LOGS",
+                  "PULPWOOD",
+                  "HAY",
+                  "WATER",
+                  "BRINE",
+                  "CEMENT",
+                  "ASPHALT",
+                  "SCRAP_METAL",
+                  "RECYCLE_METAL",
+                  "AMAZON_PACKAGES",
+                  "REEFER_GOODS",
+                  "DRY_VAN",
+                  "FLATBED_FREIGHT",
+                  "AUTOS_NEW",
+                  "AUTOS_USED",
+                  "AUTOS_SCRAP",
+                  "HOUSEHOLD_GOODS",
+                  "DEBRIS",
+                  "DSG",
+                  "MILK",
+                  "CHEMICALS",
+                  "EXPLOSIVES",
+                  "CONTAMINATED_SOIL",
+                  "PETROLEUM",
+                  "FERTILIZER",
+                  "USED_OIL",
+                  "AGGREGATES",
+                  "AGRICULTURAL",
+                  "OVERSIZE_OVERWEIGHT",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "GENERAL_FREIGHT",
+                  "GRAIN",
+                  "FEED_HAY",
+                  "SAND_GRAVEL",
+                  "DIRT",
+                  "STONE",
+                  "READY_MIX",
+                  "FRAC_SAND",
+                  "HAZMAT",
+                  "DIESEL",
+                  "FUEL",
+                  "PROPANE",
+                  "BULK_GASES",
+                  "BULK_LIQUIDS",
+                  "LIVESTOCK",
+                  "GARBAGE_REFUSE",
+                  "MOBILE_HOMES",
+                  "RV_TRAVEL_TRAILER",
+                  "BOATS",
+                  "TIMBER_LOGS",
+                  "PULPWOOD",
+                  "HAY",
+                  "WATER",
+                  "BRINE",
+                  "CEMENT",
+                  "ASPHALT",
+                  "SCRAP_METAL",
+                  "RECYCLE_METAL",
+                  "AMAZON_PACKAGES",
+                  "REEFER_GOODS",
+                  "DRY_VAN",
+                  "FLATBED_FREIGHT",
+                  "AUTOS_NEW",
+                  "AUTOS_USED",
+                  "AUTOS_SCRAP",
+                  "HOUSEHOLD_GOODS",
+                  "DEBRIS",
+                  "DSG",
+                  "MILK",
+                  "CHEMICALS",
+                  "EXPLOSIVES",
+                  "CONTAMINATED_SOIL",
+                  "PETROLEUM",
+                  "FERTILIZER",
+                  "USED_OIL",
+                  "AGGREGATES",
+                  "AGRICULTURAL",
+                  "OVERSIZE_OVERWEIGHT",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "caseByCase": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "GENERAL_FREIGHT",
+                  "GRAIN",
+                  "FEED_HAY",
+                  "SAND_GRAVEL",
+                  "DIRT",
+                  "STONE",
+                  "READY_MIX",
+                  "FRAC_SAND",
+                  "HAZMAT",
+                  "DIESEL",
+                  "FUEL",
+                  "PROPANE",
+                  "BULK_GASES",
+                  "BULK_LIQUIDS",
+                  "LIVESTOCK",
+                  "GARBAGE_REFUSE",
+                  "MOBILE_HOMES",
+                  "RV_TRAVEL_TRAILER",
+                  "BOATS",
+                  "TIMBER_LOGS",
+                  "PULPWOOD",
+                  "HAY",
+                  "WATER",
+                  "BRINE",
+                  "CEMENT",
+                  "ASPHALT",
+                  "SCRAP_METAL",
+                  "RECYCLE_METAL",
+                  "AMAZON_PACKAGES",
+                  "REEFER_GOODS",
+                  "DRY_VAN",
+                  "FLATBED_FREIGHT",
+                  "AUTOS_NEW",
+                  "AUTOS_USED",
+                  "AUTOS_SCRAP",
+                  "HOUSEHOLD_GOODS",
+                  "DEBRIS",
+                  "DSG",
+                  "MILK",
+                  "CHEMICALS",
+                  "EXPLOSIVES",
+                  "CONTAMINATED_SOIL",
+                  "PETROLEUM",
+                  "FERTILIZER",
+                  "USED_OIL",
+                  "AGGREGATES",
+                  "AGRICULTURAL",
+                  "OVERSIZE_OVERWEIGHT",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "subdocument",
+          "default": {}
+        },
+        "operationTypes": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "allowAny": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "accepted": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FOR_HIRE",
+                  "PRIVATE_CARRIER",
+                  "OWNER_OPERATOR",
+                  "LOCAL",
+                  "INTERMEDIATE",
+                  "LONG_HAUL",
+                  "INTRASTATE",
+                  "INTERSTATE",
+                  "EXPEDITER",
+                  "HOTSHOT",
+                  "DUMP",
+                  "AUTO_HAULER",
+                  "TOWING",
+                  "REPOSSESSION",
+                  "HOUSEHOLD_GOODS",
+                  "MOBILE_HOME",
+                  "LIVESTOCK",
+                  "HAZMAT",
+                  "LOGGING",
+                  "CONSTRUCTION_DEBRIS",
+                  "GARBAGE_WASTE",
+                  "SAND_GRAVEL",
+                  "READY_MIX",
+                  "FRAC_SAND",
+                  "OILFIELD",
+                  "WATER_HAULING",
+                  "FUEL_HAULING",
+                  "MIXERS",
+                  "GRAIN",
+                  "INTERMODAL",
+                  "TANKER",
+                  "NON_HAZMAT_TANKER",
+                  "PASSENGERS",
+                  "PUBLIC_AUTO",
+                  "BUSES",
+                  "CHARTER_BUS",
+                  "SCHOOL_BUS",
+                  "NEMT",
+                  "LAST_MILE",
+                  "COURIER",
+                  "AMAZON_DELIVERY",
+                  "APP_BASED",
+                  "DRIVEAWAY",
+                  "RENTAL_LEASING",
+                  "CRANE",
+                  "ESCORT",
+                  "OVERSIZE_OVERWEIGHT",
+                  "SNOW_REMOVAL",
+                  "STREET_CLEANING",
+                  "US_MAIL",
+                  "DRIVING_SCHOOL",
+                  "TEAM_DRIVING",
+                  "SLIP_SEAT",
+                  "BOAT_HAULING",
+                  "RV_TRAVEL_TRAILER",
+                  "RECYCLE_METAL",
+                  "SCRAP_METAL",
+                  "CANNABIS",
+                  "LANDFILL_EXPOSURE",
+                  "QUARRY_EXPOSURE",
+                  "RESIDENTIAL_DELIVERY",
+                  "FRACKING",
+                  "WELL_DRILLING",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FOR_HIRE",
+                  "PRIVATE_CARRIER",
+                  "OWNER_OPERATOR",
+                  "LOCAL",
+                  "INTERMEDIATE",
+                  "LONG_HAUL",
+                  "INTRASTATE",
+                  "INTERSTATE",
+                  "EXPEDITER",
+                  "HOTSHOT",
+                  "DUMP",
+                  "AUTO_HAULER",
+                  "TOWING",
+                  "REPOSSESSION",
+                  "HOUSEHOLD_GOODS",
+                  "MOBILE_HOME",
+                  "LIVESTOCK",
+                  "HAZMAT",
+                  "LOGGING",
+                  "CONSTRUCTION_DEBRIS",
+                  "GARBAGE_WASTE",
+                  "SAND_GRAVEL",
+                  "READY_MIX",
+                  "FRAC_SAND",
+                  "OILFIELD",
+                  "WATER_HAULING",
+                  "FUEL_HAULING",
+                  "MIXERS",
+                  "GRAIN",
+                  "INTERMODAL",
+                  "TANKER",
+                  "NON_HAZMAT_TANKER",
+                  "PASSENGERS",
+                  "PUBLIC_AUTO",
+                  "BUSES",
+                  "CHARTER_BUS",
+                  "SCHOOL_BUS",
+                  "NEMT",
+                  "LAST_MILE",
+                  "COURIER",
+                  "AMAZON_DELIVERY",
+                  "APP_BASED",
+                  "DRIVEAWAY",
+                  "RENTAL_LEASING",
+                  "CRANE",
+                  "ESCORT",
+                  "OVERSIZE_OVERWEIGHT",
+                  "SNOW_REMOVAL",
+                  "STREET_CLEANING",
+                  "US_MAIL",
+                  "DRIVING_SCHOOL",
+                  "TEAM_DRIVING",
+                  "SLIP_SEAT",
+                  "BOAT_HAULING",
+                  "RV_TRAVEL_TRAILER",
+                  "RECYCLE_METAL",
+                  "SCRAP_METAL",
+                  "CANNABIS",
+                  "LANDFILL_EXPOSURE",
+                  "QUARRY_EXPOSURE",
+                  "RESIDENTIAL_DELIVERY",
+                  "FRACKING",
+                  "WELL_DRILLING",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "caseByCase": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FOR_HIRE",
+                  "PRIVATE_CARRIER",
+                  "OWNER_OPERATOR",
+                  "LOCAL",
+                  "INTERMEDIATE",
+                  "LONG_HAUL",
+                  "INTRASTATE",
+                  "INTERSTATE",
+                  "EXPEDITER",
+                  "HOTSHOT",
+                  "DUMP",
+                  "AUTO_HAULER",
+                  "TOWING",
+                  "REPOSSESSION",
+                  "HOUSEHOLD_GOODS",
+                  "MOBILE_HOME",
+                  "LIVESTOCK",
+                  "HAZMAT",
+                  "LOGGING",
+                  "CONSTRUCTION_DEBRIS",
+                  "GARBAGE_WASTE",
+                  "SAND_GRAVEL",
+                  "READY_MIX",
+                  "FRAC_SAND",
+                  "OILFIELD",
+                  "WATER_HAULING",
+                  "FUEL_HAULING",
+                  "MIXERS",
+                  "GRAIN",
+                  "INTERMODAL",
+                  "TANKER",
+                  "NON_HAZMAT_TANKER",
+                  "PASSENGERS",
+                  "PUBLIC_AUTO",
+                  "BUSES",
+                  "CHARTER_BUS",
+                  "SCHOOL_BUS",
+                  "NEMT",
+                  "LAST_MILE",
+                  "COURIER",
+                  "AMAZON_DELIVERY",
+                  "APP_BASED",
+                  "DRIVEAWAY",
+                  "RENTAL_LEASING",
+                  "CRANE",
+                  "ESCORT",
+                  "OVERSIZE_OVERWEIGHT",
+                  "SNOW_REMOVAL",
+                  "STREET_CLEANING",
+                  "US_MAIL",
+                  "DRIVING_SCHOOL",
+                  "TEAM_DRIVING",
+                  "SLIP_SEAT",
+                  "BOAT_HAULING",
+                  "RV_TRAVEL_TRAILER",
+                  "RECYCLE_METAL",
+                  "SCRAP_METAL",
+                  "CANNABIS",
+                  "LANDFILL_EXPOSURE",
+                  "QUARRY_EXPOSURE",
+                  "RESIDENTIAL_DELIVERY",
+                  "FRACKING",
+                  "WELL_DRILLING",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "subdocument",
+          "default": {}
+        },
+        "unitTypes": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "allowAny": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "accepted": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TRACTOR",
+                  "TRAILER",
+                  "BOX_TRUCK",
+                  "STRAIGHT_TRUCK",
+                  "PICKUP",
+                  "DUALLY",
+                  "CARGO_VAN",
+                  "VAN",
+                  "HOTSHOT_RIG",
+                  "DUMP_TRUCK",
+                  "TANKER",
+                  "MIXER",
+                  "FLATBED",
+                  "REEFER",
+                  "DRY_VAN",
+                  "HOPPER_BOTTOM",
+                  "PNEUMATIC_TRAILER",
+                  "TOW_FLATBED",
+                  "TOW_ROLLBACK",
+                  "TOW_HOOK_CHAIN",
+                  "TOW_TILT_BED",
+                  "WRECKER",
+                  "BUS",
+                  "MOBILE_HOME_TOTTER",
+                  "FIFTH_WHEEL_HITCH",
+                  "BUMPER_PULL",
+                  "TRIPLE_TRACTOR_TRAILER",
+                  "DOUBLES_TRIPLES",
+                  "CRANE_BOOM",
+                  "BELLY_DUMP",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TRACTOR",
+                  "TRAILER",
+                  "BOX_TRUCK",
+                  "STRAIGHT_TRUCK",
+                  "PICKUP",
+                  "DUALLY",
+                  "CARGO_VAN",
+                  "VAN",
+                  "HOTSHOT_RIG",
+                  "DUMP_TRUCK",
+                  "TANKER",
+                  "MIXER",
+                  "FLATBED",
+                  "REEFER",
+                  "DRY_VAN",
+                  "HOPPER_BOTTOM",
+                  "PNEUMATIC_TRAILER",
+                  "TOW_FLATBED",
+                  "TOW_ROLLBACK",
+                  "TOW_HOOK_CHAIN",
+                  "TOW_TILT_BED",
+                  "WRECKER",
+                  "BUS",
+                  "MOBILE_HOME_TOTTER",
+                  "FIFTH_WHEEL_HITCH",
+                  "BUMPER_PULL",
+                  "TRIPLE_TRACTOR_TRAILER",
+                  "DOUBLES_TRIPLES",
+                  "CRANE_BOOM",
+                  "BELLY_DUMP",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "caseByCase": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TRACTOR",
+                  "TRAILER",
+                  "BOX_TRUCK",
+                  "STRAIGHT_TRUCK",
+                  "PICKUP",
+                  "DUALLY",
+                  "CARGO_VAN",
+                  "VAN",
+                  "HOTSHOT_RIG",
+                  "DUMP_TRUCK",
+                  "TANKER",
+                  "MIXER",
+                  "FLATBED",
+                  "REEFER",
+                  "DRY_VAN",
+                  "HOPPER_BOTTOM",
+                  "PNEUMATIC_TRAILER",
+                  "TOW_FLATBED",
+                  "TOW_ROLLBACK",
+                  "TOW_HOOK_CHAIN",
+                  "TOW_TILT_BED",
+                  "WRECKER",
+                  "BUS",
+                  "MOBILE_HOME_TOTTER",
+                  "FIFTH_WHEEL_HITCH",
+                  "BUMPER_PULL",
+                  "TRIPLE_TRACTOR_TRAILER",
+                  "DOUBLES_TRIPLES",
+                  "CRANE_BOOM",
+                  "BELLY_DUMP",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "subdocument",
+          "default": {}
+        },
+        "trailerTypes": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "allowAny": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "accepted": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TRAILER",
+                  "DRY_VAN",
+                  "REEFER",
+                  "FLATBED",
+                  "HOPPER_BOTTOM",
+                  "PNEUMATIC_TRAILER",
+                  "BELLY_DUMP",
+                  "TANKER",
+                  "DOUBLES_TRIPLES",
+                  "TRIPLE_TRACTOR_TRAILER"
+                ]
+              },
+              "default": []
+            },
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TRAILER",
+                  "DRY_VAN",
+                  "REEFER",
+                  "FLATBED",
+                  "HOPPER_BOTTOM",
+                  "PNEUMATIC_TRAILER",
+                  "BELLY_DUMP",
+                  "TANKER",
+                  "DOUBLES_TRIPLES",
+                  "TRIPLE_TRACTOR_TRAILER"
+                ]
+              },
+              "default": []
+            },
+            "caseByCase": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TRAILER",
+                  "DRY_VAN",
+                  "REEFER",
+                  "FLATBED",
+                  "HOPPER_BOTTOM",
+                  "PNEUMATIC_TRAILER",
+                  "BELLY_DUMP",
+                  "TANKER",
+                  "DOUBLES_TRIPLES",
+                  "TRIPLE_TRACTOR_TRAILER"
+                ]
+              },
+              "default": []
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "subdocument",
+          "default": {}
+        },
+        "vehicleAge": {
+          "type": "object",
+          "properties": {
+            "maxYears": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "minModelYear": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "reviewOverYears": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "gvwLbs": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "annualMileagePerUnitMax": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null
+        },
+        "lossHistory": {
+          "type": "object",
+          "properties": {
+            "lossRatioMaxPct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "noLossesYears": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "coverages": {
+          "type": "object",
+          "properties": {
+            "offered": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AL",
+                  "APD",
+                  "MTC",
+                  "NTL",
+                  "GL",
+                  "WC",
+                  "TI",
+                  "UM_UIM",
+                  "PIP",
+                  "POLLUTION",
+                  "EXCESS",
+                  "UMBRELLA",
+                  "DRIVE_AWAY",
+                  "GARAGE_DEALERS",
+                  "GARAGE_LIABILITY",
+                  "DEALERS_OPEN_LOT",
+                  "GARAGE_KEEPERS",
+                  "OCCUPATIONAL_ACCIDENT",
+                  "BPP",
+                  "EMPLOYERS_LIABILITY",
+                  "CONTINGENT_CARGO",
+                  "CONTINGENT_AUTO",
+                  "HIRED_PHYSICAL_DAMAGE",
+                  "GAP",
+                  "WATER_DAMAGE_EXCLUSION",
+                  "RENTAL_REIMBURSEMENT",
+                  "DOWNTIME_RENTAL",
+                  "ROADSIDE_ASSISTANCE",
+                  "CARGO",
+                  "EXCESS_CARGO",
+                  "ENVIRONMENTAL_LIABILITY",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "notOffered": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AL",
+                  "APD",
+                  "MTC",
+                  "NTL",
+                  "GL",
+                  "WC",
+                  "TI",
+                  "UM_UIM",
+                  "PIP",
+                  "POLLUTION",
+                  "EXCESS",
+                  "UMBRELLA",
+                  "DRIVE_AWAY",
+                  "GARAGE_DEALERS",
+                  "GARAGE_LIABILITY",
+                  "DEALERS_OPEN_LOT",
+                  "GARAGE_KEEPERS",
+                  "OCCUPATIONAL_ACCIDENT",
+                  "BPP",
+                  "EMPLOYERS_LIABILITY",
+                  "CONTINGENT_CARGO",
+                  "CONTINGENT_AUTO",
+                  "HIRED_PHYSICAL_DAMAGE",
+                  "GAP",
+                  "WATER_DAMAGE_EXCLUSION",
+                  "RENTAL_REIMBURSEMENT",
+                  "DOWNTIME_RENTAL",
+                  "ROADSIDE_ASSISTANCE",
+                  "CARGO",
+                  "EXCESS_CARGO",
+                  "ENVIRONMENTAL_LIABILITY",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "monolineAllowed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "additionalContracts": {
+          "type": "object",
+          "properties": {
+            "offered": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ADDITIONAL_INSURED",
+                  "WAIVER_OF_SUBROGATION",
+                  "PRIMARY_NON_CONTRIBUTORY",
+                  "LOSS_PAYEE",
+                  "LENDERS_LOSS_PAYABLE",
+                  "ADDITIONAL_INTEREST",
+                  "CERTIFICATE_HOLDER",
+                  "NOTICE_OF_CANCELLATION_THIRD_PARTY",
+                  "MCS_90",
+                  "BMC_91X",
+                  "BMC_34",
+                  "FORM_E",
+                  "FORM_H",
+                  "STATE_FILING",
+                  "FEDERAL_FILING",
+                  "CARGO_FILING",
+                  "UIIA",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "blanketOffered": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ADDITIONAL_INSURED",
+                  "WAIVER_OF_SUBROGATION",
+                  "PRIMARY_NON_CONTRIBUTORY",
+                  "LOSS_PAYEE",
+                  "LENDERS_LOSS_PAYABLE",
+                  "ADDITIONAL_INTEREST",
+                  "CERTIFICATE_HOLDER",
+                  "NOTICE_OF_CANCELLATION_THIRD_PARTY",
+                  "MCS_90",
+                  "BMC_91X",
+                  "BMC_34",
+                  "FORM_E",
+                  "FORM_H",
+                  "STATE_FILING",
+                  "FEDERAL_FILING",
+                  "CARGO_FILING",
+                  "UIIA",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "blanketNotOffered": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ADDITIONAL_INSURED",
+                  "WAIVER_OF_SUBROGATION",
+                  "PRIMARY_NON_CONTRIBUTORY",
+                  "LOSS_PAYEE",
+                  "LENDERS_LOSS_PAYABLE",
+                  "ADDITIONAL_INTEREST",
+                  "CERTIFICATE_HOLDER",
+                  "NOTICE_OF_CANCELLATION_THIRD_PARTY",
+                  "MCS_90",
+                  "BMC_91X",
+                  "BMC_34",
+                  "FORM_E",
+                  "FORM_H",
+                  "STATE_FILING",
+                  "FEDERAL_FILING",
+                  "CARGO_FILING",
+                  "UIIA",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "notOffered": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ADDITIONAL_INSURED",
+                  "WAIVER_OF_SUBROGATION",
+                  "PRIMARY_NON_CONTRIBUTORY",
+                  "LOSS_PAYEE",
+                  "LENDERS_LOSS_PAYABLE",
+                  "ADDITIONAL_INTEREST",
+                  "CERTIFICATE_HOLDER",
+                  "NOTICE_OF_CANCELLATION_THIRD_PARTY",
+                  "MCS_90",
+                  "BMC_91X",
+                  "BMC_34",
+                  "FORM_E",
+                  "FORM_H",
+                  "STATE_FILING",
+                  "FEDERAL_FILING",
+                  "CARGO_FILING",
+                  "UIIA",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "drivers": {
+          "type": "object",
+          "properties": {
+            "minAge": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "maxAge": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "minCdlYears": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "usLicenseRequired": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "baseStateLicenseRequired": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "mexican": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "accepted",
+                "excluded",
+                "case_by_case",
+                "not_applicable",
+                "accepted_without_coverage",
+                "suspended",
+                "preferred",
+                null
+              ],
+              "default": "not_applicable"
+            },
+            "maxMexicanPct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "mexicanStates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "AR",
+                  "CA",
+                  "CO",
+                  "CT",
+                  "DE",
+                  "DC",
+                  "FL",
+                  "GA",
+                  "HI",
+                  "ID",
+                  "IL",
+                  "IN",
+                  "IA",
+                  "KS",
+                  "KY",
+                  "LA",
+                  "ME",
+                  "MD",
+                  "MA",
+                  "MI",
+                  "MN",
+                  "MS",
+                  "MO",
+                  "MT",
+                  "NE",
+                  "NV",
+                  "NH",
+                  "NJ",
+                  "NM",
+                  "NY",
+                  "NC",
+                  "ND",
+                  "OH",
+                  "OK",
+                  "OR",
+                  "PA",
+                  "RI",
+                  "SC",
+                  "SD",
+                  "TN",
+                  "TX",
+                  "UT",
+                  "VT",
+                  "VA",
+                  "WA",
+                  "WV",
+                  "WI",
+                  "WY"
+                ]
+              },
+              "default": []
+            },
+            "mexicanNoCoverageStates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "AR",
+                  "CA",
+                  "CO",
+                  "CT",
+                  "DE",
+                  "DC",
+                  "FL",
+                  "GA",
+                  "HI",
+                  "ID",
+                  "IL",
+                  "IN",
+                  "IA",
+                  "KS",
+                  "KY",
+                  "LA",
+                  "ME",
+                  "MD",
+                  "MA",
+                  "MI",
+                  "MN",
+                  "MS",
+                  "MO",
+                  "MT",
+                  "NE",
+                  "NV",
+                  "NH",
+                  "NJ",
+                  "NM",
+                  "NY",
+                  "NC",
+                  "ND",
+                  "OH",
+                  "OK",
+                  "OR",
+                  "PA",
+                  "RI",
+                  "SC",
+                  "SD",
+                  "TN",
+                  "TX",
+                  "UT",
+                  "VT",
+                  "VA",
+                  "WA",
+                  "WV",
+                  "WI",
+                  "WY"
+                ]
+              },
+              "default": []
+            },
+            "international": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "accepted",
+                "excluded",
+                "case_by_case",
+                "not_applicable",
+                "accepted_without_coverage",
+                "suspended",
+                "preferred",
+                null
+              ],
+              "default": "not_applicable"
+            },
+            "maxInternationalPct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "outOfStateLicense": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "accepted",
+                "excluded",
+                "case_by_case",
+                "not_applicable",
+                "accepted_without_coverage",
+                "suspended",
+                "preferred",
+                null
+              ],
+              "default": "not_applicable"
+            },
+            "ownerMustDrive": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "ownerExcludable": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "accepted",
+                "excluded",
+                "case_by_case",
+                "not_applicable",
+                "accepted_without_coverage",
+                "suspended",
+                "preferred",
+                null
+              ],
+              "default": "not_applicable"
+            },
+            "maxMinor36m": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "maxMajor36m": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "maxAccidents36m": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "maxAlerts": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            },
+            "unsafeAlertDecline": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "default": false
+            },
+            "issScoreMax": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "requiresAny": {
+          "type": "object",
+          "properties": {
+            "unitTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TRACTOR",
+                  "TRAILER",
+                  "BOX_TRUCK",
+                  "STRAIGHT_TRUCK",
+                  "PICKUP",
+                  "DUALLY",
+                  "CARGO_VAN",
+                  "VAN",
+                  "HOTSHOT_RIG",
+                  "DUMP_TRUCK",
+                  "TANKER",
+                  "MIXER",
+                  "FLATBED",
+                  "REEFER",
+                  "DRY_VAN",
+                  "HOPPER_BOTTOM",
+                  "PNEUMATIC_TRAILER",
+                  "TOW_FLATBED",
+                  "TOW_ROLLBACK",
+                  "TOW_HOOK_CHAIN",
+                  "TOW_TILT_BED",
+                  "WRECKER",
+                  "BUS",
+                  "MOBILE_HOME_TOTTER",
+                  "FIFTH_WHEEL_HITCH",
+                  "BUMPER_PULL",
+                  "TRIPLE_TRACTOR_TRAILER",
+                  "DOUBLES_TRIPLES",
+                  "CRANE_BOOM",
+                  "BELLY_DUMP",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "trailerTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TRAILER",
+                  "DRY_VAN",
+                  "REEFER",
+                  "FLATBED",
+                  "HOPPER_BOTTOM",
+                  "PNEUMATIC_TRAILER",
+                  "BELLY_DUMP",
+                  "TANKER",
+                  "DOUBLES_TRIPLES",
+                  "TRIPLE_TRACTOR_TRAILER"
+                ]
+              },
+              "default": []
+            },
+            "operationTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FOR_HIRE",
+                  "PRIVATE_CARRIER",
+                  "OWNER_OPERATOR",
+                  "LOCAL",
+                  "INTERMEDIATE",
+                  "LONG_HAUL",
+                  "INTRASTATE",
+                  "INTERSTATE",
+                  "EXPEDITER",
+                  "HOTSHOT",
+                  "DUMP",
+                  "AUTO_HAULER",
+                  "TOWING",
+                  "REPOSSESSION",
+                  "HOUSEHOLD_GOODS",
+                  "MOBILE_HOME",
+                  "LIVESTOCK",
+                  "HAZMAT",
+                  "LOGGING",
+                  "CONSTRUCTION_DEBRIS",
+                  "GARBAGE_WASTE",
+                  "SAND_GRAVEL",
+                  "READY_MIX",
+                  "FRAC_SAND",
+                  "OILFIELD",
+                  "WATER_HAULING",
+                  "FUEL_HAULING",
+                  "MIXERS",
+                  "GRAIN",
+                  "INTERMODAL",
+                  "TANKER",
+                  "NON_HAZMAT_TANKER",
+                  "PASSENGERS",
+                  "PUBLIC_AUTO",
+                  "BUSES",
+                  "CHARTER_BUS",
+                  "SCHOOL_BUS",
+                  "NEMT",
+                  "LAST_MILE",
+                  "COURIER",
+                  "AMAZON_DELIVERY",
+                  "APP_BASED",
+                  "DRIVEAWAY",
+                  "RENTAL_LEASING",
+                  "CRANE",
+                  "ESCORT",
+                  "OVERSIZE_OVERWEIGHT",
+                  "SNOW_REMOVAL",
+                  "STREET_CLEANING",
+                  "US_MAIL",
+                  "DRIVING_SCHOOL",
+                  "TEAM_DRIVING",
+                  "SLIP_SEAT",
+                  "BOAT_HAULING",
+                  "RV_TRAVEL_TRAILER",
+                  "RECYCLE_METAL",
+                  "SCRAP_METAL",
+                  "CANNABIS",
+                  "LANDFILL_EXPOSURE",
+                  "QUARRY_EXPOSURE",
+                  "RESIDENTIAL_DELIVERY",
+                  "FRACKING",
+                  "WELL_DRILLING",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            },
+            "commodities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "GENERAL_FREIGHT",
+                  "GRAIN",
+                  "FEED_HAY",
+                  "SAND_GRAVEL",
+                  "DIRT",
+                  "STONE",
+                  "READY_MIX",
+                  "FRAC_SAND",
+                  "HAZMAT",
+                  "DIESEL",
+                  "FUEL",
+                  "PROPANE",
+                  "BULK_GASES",
+                  "BULK_LIQUIDS",
+                  "LIVESTOCK",
+                  "GARBAGE_REFUSE",
+                  "MOBILE_HOMES",
+                  "RV_TRAVEL_TRAILER",
+                  "BOATS",
+                  "TIMBER_LOGS",
+                  "PULPWOOD",
+                  "HAY",
+                  "WATER",
+                  "BRINE",
+                  "CEMENT",
+                  "ASPHALT",
+                  "SCRAP_METAL",
+                  "RECYCLE_METAL",
+                  "AMAZON_PACKAGES",
+                  "REEFER_GOODS",
+                  "DRY_VAN",
+                  "FLATBED_FREIGHT",
+                  "AUTOS_NEW",
+                  "AUTOS_USED",
+                  "AUTOS_SCRAP",
+                  "HOUSEHOLD_GOODS",
+                  "DEBRIS",
+                  "DSG",
+                  "MILK",
+                  "CHEMICALS",
+                  "EXPLOSIVES",
+                  "CONTAMINATED_SOIL",
+                  "PETROLEUM",
+                  "FERTILIZER",
+                  "USED_OIL",
+                  "AGGREGATES",
+                  "AGRICULTURAL",
+                  "OVERSIZE_OVERWEIGHT",
+                  "OTHER"
+                ]
+              },
+              "default": []
+            }
+          },
+          "additionalProperties": false,
+          "x-kind": "nested"
+        },
+        "conditionalRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "AL",
+                    "AK",
+                    "AZ",
+                    "AR",
+                    "CA",
+                    "CO",
+                    "CT",
+                    "DE",
+                    "DC",
+                    "FL",
+                    "GA",
+                    "HI",
+                    "ID",
+                    "IL",
+                    "IN",
+                    "IA",
+                    "KS",
+                    "KY",
+                    "LA",
+                    "ME",
+                    "MD",
+                    "MA",
+                    "MI",
+                    "MN",
+                    "MS",
+                    "MO",
+                    "MT",
+                    "NE",
+                    "NV",
+                    "NH",
+                    "NJ",
+                    "NM",
+                    "NY",
+                    "NC",
+                    "ND",
+                    "OH",
+                    "OK",
+                    "OR",
+                    "PA",
+                    "RI",
+                    "SC",
+                    "SD",
+                    "TN",
+                    "TX",
+                    "UT",
+                    "VT",
+                    "VA",
+                    "WA",
+                    "WV",
+                    "WI",
+                    "WY"
+                  ]
+                },
+                "default": []
+              },
+              "underYears": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unitsUnder": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unitsOver": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lossRatioOver": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "radiusMilesOver": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unless": {
+                "type": "object",
+                "properties": {
+                  "unitTypes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "TRACTOR",
+                        "TRAILER",
+                        "BOX_TRUCK",
+                        "STRAIGHT_TRUCK",
+                        "PICKUP",
+                        "DUALLY",
+                        "CARGO_VAN",
+                        "VAN",
+                        "HOTSHOT_RIG",
+                        "DUMP_TRUCK",
+                        "TANKER",
+                        "MIXER",
+                        "FLATBED",
+                        "REEFER",
+                        "DRY_VAN",
+                        "HOPPER_BOTTOM",
+                        "PNEUMATIC_TRAILER",
+                        "TOW_FLATBED",
+                        "TOW_ROLLBACK",
+                        "TOW_HOOK_CHAIN",
+                        "TOW_TILT_BED",
+                        "WRECKER",
+                        "BUS",
+                        "MOBILE_HOME_TOTTER",
+                        "FIFTH_WHEEL_HITCH",
+                        "BUMPER_PULL",
+                        "TRIPLE_TRACTOR_TRAILER",
+                        "DOUBLES_TRIPLES",
+                        "CRANE_BOOM",
+                        "BELLY_DUMP",
+                        "OTHER"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "operationTypes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "FOR_HIRE",
+                        "PRIVATE_CARRIER",
+                        "OWNER_OPERATOR",
+                        "LOCAL",
+                        "INTERMEDIATE",
+                        "LONG_HAUL",
+                        "INTRASTATE",
+                        "INTERSTATE",
+                        "EXPEDITER",
+                        "HOTSHOT",
+                        "DUMP",
+                        "AUTO_HAULER",
+                        "TOWING",
+                        "REPOSSESSION",
+                        "HOUSEHOLD_GOODS",
+                        "MOBILE_HOME",
+                        "LIVESTOCK",
+                        "HAZMAT",
+                        "LOGGING",
+                        "CONSTRUCTION_DEBRIS",
+                        "GARBAGE_WASTE",
+                        "SAND_GRAVEL",
+                        "READY_MIX",
+                        "FRAC_SAND",
+                        "OILFIELD",
+                        "WATER_HAULING",
+                        "FUEL_HAULING",
+                        "MIXERS",
+                        "GRAIN",
+                        "INTERMODAL",
+                        "TANKER",
+                        "NON_HAZMAT_TANKER",
+                        "PASSENGERS",
+                        "PUBLIC_AUTO",
+                        "BUSES",
+                        "CHARTER_BUS",
+                        "SCHOOL_BUS",
+                        "NEMT",
+                        "LAST_MILE",
+                        "COURIER",
+                        "AMAZON_DELIVERY",
+                        "APP_BASED",
+                        "DRIVEAWAY",
+                        "RENTAL_LEASING",
+                        "CRANE",
+                        "ESCORT",
+                        "OVERSIZE_OVERWEIGHT",
+                        "SNOW_REMOVAL",
+                        "STREET_CLEANING",
+                        "US_MAIL",
+                        "DRIVING_SCHOOL",
+                        "TEAM_DRIVING",
+                        "SLIP_SEAT",
+                        "BOAT_HAULING",
+                        "RV_TRAVEL_TRAILER",
+                        "RECYCLE_METAL",
+                        "SCRAP_METAL",
+                        "CANNABIS",
+                        "LANDFILL_EXPOSURE",
+                        "QUARRY_EXPOSURE",
+                        "RESIDENTIAL_DELIVERY",
+                        "FRACKING",
+                        "WELL_DRILLING",
+                        "OTHER"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "commodities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "GENERAL_FREIGHT",
+                        "GRAIN",
+                        "FEED_HAY",
+                        "SAND_GRAVEL",
+                        "DIRT",
+                        "STONE",
+                        "READY_MIX",
+                        "FRAC_SAND",
+                        "HAZMAT",
+                        "DIESEL",
+                        "FUEL",
+                        "PROPANE",
+                        "BULK_GASES",
+                        "BULK_LIQUIDS",
+                        "LIVESTOCK",
+                        "GARBAGE_REFUSE",
+                        "MOBILE_HOMES",
+                        "RV_TRAVEL_TRAILER",
+                        "BOATS",
+                        "TIMBER_LOGS",
+                        "PULPWOOD",
+                        "HAY",
+                        "WATER",
+                        "BRINE",
+                        "CEMENT",
+                        "ASPHALT",
+                        "SCRAP_METAL",
+                        "RECYCLE_METAL",
+                        "AMAZON_PACKAGES",
+                        "REEFER_GOODS",
+                        "DRY_VAN",
+                        "FLATBED_FREIGHT",
+                        "AUTOS_NEW",
+                        "AUTOS_USED",
+                        "AUTOS_SCRAP",
+                        "HOUSEHOLD_GOODS",
+                        "DEBRIS",
+                        "DSG",
+                        "MILK",
+                        "CHEMICALS",
+                        "EXPLOSIVES",
+                        "CONTAMINATED_SOIL",
+                        "PETROLEUM",
+                        "FERTILIZER",
+                        "USED_OIL",
+                        "AGGREGATES",
+                        "AGRICULTURAL",
+                        "OVERSIZE_OVERWEIGHT",
+                        "OTHER"
+                      ]
+                    },
+                    "default": []
+                  }
+                },
+                "additionalProperties": false,
+                "x-kind": "nested"
+              },
+              "interstate": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "limitedRadius": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "ownerDrives": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "unitTypes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "TRACTOR",
+                    "TRAILER",
+                    "BOX_TRUCK",
+                    "STRAIGHT_TRUCK",
+                    "PICKUP",
+                    "DUALLY",
+                    "CARGO_VAN",
+                    "VAN",
+                    "HOTSHOT_RIG",
+                    "DUMP_TRUCK",
+                    "TANKER",
+                    "MIXER",
+                    "FLATBED",
+                    "REEFER",
+                    "DRY_VAN",
+                    "HOPPER_BOTTOM",
+                    "PNEUMATIC_TRAILER",
+                    "TOW_FLATBED",
+                    "TOW_ROLLBACK",
+                    "TOW_HOOK_CHAIN",
+                    "TOW_TILT_BED",
+                    "WRECKER",
+                    "BUS",
+                    "MOBILE_HOME_TOTTER",
+                    "FIFTH_WHEEL_HITCH",
+                    "BUMPER_PULL",
+                    "TRIPLE_TRACTOR_TRAILER",
+                    "DOUBLES_TRIPLES",
+                    "CRANE_BOOM",
+                    "BELLY_DUMP",
+                    "OTHER"
+                  ]
+                },
+                "default": []
+              },
+              "trailerTypes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "TRAILER",
+                    "DRY_VAN",
+                    "REEFER",
+                    "FLATBED",
+                    "HOPPER_BOTTOM",
+                    "PNEUMATIC_TRAILER",
+                    "BELLY_DUMP",
+                    "TANKER",
+                    "DOUBLES_TRIPLES",
+                    "TRIPLE_TRACTOR_TRAILER"
+                  ]
+                },
+                "default": []
+              },
+              "operationTypes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "FOR_HIRE",
+                    "PRIVATE_CARRIER",
+                    "OWNER_OPERATOR",
+                    "LOCAL",
+                    "INTERMEDIATE",
+                    "LONG_HAUL",
+                    "INTRASTATE",
+                    "INTERSTATE",
+                    "EXPEDITER",
+                    "HOTSHOT",
+                    "DUMP",
+                    "AUTO_HAULER",
+                    "TOWING",
+                    "REPOSSESSION",
+                    "HOUSEHOLD_GOODS",
+                    "MOBILE_HOME",
+                    "LIVESTOCK",
+                    "HAZMAT",
+                    "LOGGING",
+                    "CONSTRUCTION_DEBRIS",
+                    "GARBAGE_WASTE",
+                    "SAND_GRAVEL",
+                    "READY_MIX",
+                    "FRAC_SAND",
+                    "OILFIELD",
+                    "WATER_HAULING",
+                    "FUEL_HAULING",
+                    "MIXERS",
+                    "GRAIN",
+                    "INTERMODAL",
+                    "TANKER",
+                    "NON_HAZMAT_TANKER",
+                    "PASSENGERS",
+                    "PUBLIC_AUTO",
+                    "BUSES",
+                    "CHARTER_BUS",
+                    "SCHOOL_BUS",
+                    "NEMT",
+                    "LAST_MILE",
+                    "COURIER",
+                    "AMAZON_DELIVERY",
+                    "APP_BASED",
+                    "DRIVEAWAY",
+                    "RENTAL_LEASING",
+                    "CRANE",
+                    "ESCORT",
+                    "OVERSIZE_OVERWEIGHT",
+                    "SNOW_REMOVAL",
+                    "STREET_CLEANING",
+                    "US_MAIL",
+                    "DRIVING_SCHOOL",
+                    "TEAM_DRIVING",
+                    "SLIP_SEAT",
+                    "BOAT_HAULING",
+                    "RV_TRAVEL_TRAILER",
+                    "RECYCLE_METAL",
+                    "SCRAP_METAL",
+                    "CANNABIS",
+                    "LANDFILL_EXPOSURE",
+                    "QUARRY_EXPOSURE",
+                    "RESIDENTIAL_DELIVERY",
+                    "FRACKING",
+                    "WELL_DRILLING",
+                    "OTHER"
+                  ]
+                },
+                "default": []
+              },
+              "commodities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "GENERAL_FREIGHT",
+                    "GRAIN",
+                    "FEED_HAY",
+                    "SAND_GRAVEL",
+                    "DIRT",
+                    "STONE",
+                    "READY_MIX",
+                    "FRAC_SAND",
+                    "HAZMAT",
+                    "DIESEL",
+                    "FUEL",
+                    "PROPANE",
+                    "BULK_GASES",
+                    "BULK_LIQUIDS",
+                    "LIVESTOCK",
+                    "GARBAGE_REFUSE",
+                    "MOBILE_HOMES",
+                    "RV_TRAVEL_TRAILER",
+                    "BOATS",
+                    "TIMBER_LOGS",
+                    "PULPWOOD",
+                    "HAY",
+                    "WATER",
+                    "BRINE",
+                    "CEMENT",
+                    "ASPHALT",
+                    "SCRAP_METAL",
+                    "RECYCLE_METAL",
+                    "AMAZON_PACKAGES",
+                    "REEFER_GOODS",
+                    "DRY_VAN",
+                    "FLATBED_FREIGHT",
+                    "AUTOS_NEW",
+                    "AUTOS_USED",
+                    "AUTOS_SCRAP",
+                    "HOUSEHOLD_GOODS",
+                    "DEBRIS",
+                    "DSG",
+                    "MILK",
+                    "CHEMICALS",
+                    "EXPLOSIVES",
+                    "CONTAMINATED_SOIL",
+                    "PETROLEUM",
+                    "FERTILIZER",
+                    "USED_OIL",
+                    "AGGREGATES",
+                    "AGRICULTURAL",
+                    "OVERSIZE_OVERWEIGHT",
+                    "OTHER"
+                  ]
+                },
+                "default": []
+              },
+              "effect": {
+                "type": "string",
+                "enum": [
+                  "excluded",
+                  "case_by_case"
+                ]
+              },
+              "removesCoverages": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "AL",
+                    "APD",
+                    "MTC",
+                    "NTL",
+                    "GL",
+                    "WC",
+                    "TI",
+                    "UM_UIM",
+                    "PIP",
+                    "POLLUTION",
+                    "EXCESS",
+                    "UMBRELLA",
+                    "DRIVE_AWAY",
+                    "GARAGE_DEALERS",
+                    "GARAGE_LIABILITY",
+                    "DEALERS_OPEN_LOT",
+                    "GARAGE_KEEPERS",
+                    "OCCUPATIONAL_ACCIDENT",
+                    "BPP",
+                    "EMPLOYERS_LIABILITY",
+                    "CONTINGENT_CARGO",
+                    "CONTINGENT_AUTO",
+                    "HIRED_PHYSICAL_DAMAGE",
+                    "GAP",
+                    "WATER_DAMAGE_EXCLUSION",
+                    "RENTAL_REIMBURSEMENT",
+                    "DOWNTIME_RENTAL",
+                    "ROADSIDE_ASSISTANCE",
+                    "CARGO",
+                    "EXCESS_CARGO",
+                    "ENVIRONMENTAL_LIABILITY",
+                    "OTHER"
+                  ]
+                },
+                "default": []
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "effect",
+              "note"
+            ],
+            "additionalProperties": false,
+            "x-kind": "subdocument"
+          },
+          "default": []
+        },
+        "stateRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "AL",
+                    "AK",
+                    "AZ",
+                    "AR",
+                    "CA",
+                    "CO",
+                    "CT",
+                    "DE",
+                    "DC",
+                    "FL",
+                    "GA",
+                    "HI",
+                    "ID",
+                    "IL",
+                    "IN",
+                    "IA",
+                    "KS",
+                    "KY",
+                    "LA",
+                    "ME",
+                    "MD",
+                    "MA",
+                    "MI",
+                    "MN",
+                    "MS",
+                    "MO",
+                    "MT",
+                    "NE",
+                    "NV",
+                    "NH",
+                    "NJ",
+                    "NM",
+                    "NY",
+                    "NC",
+                    "ND",
+                    "OH",
+                    "OK",
+                    "OR",
+                    "PA",
+                    "RI",
+                    "SC",
+                    "SD",
+                    "TN",
+                    "TX",
+                    "UT",
+                    "VT",
+                    "VA",
+                    "WA",
+                    "WV",
+                    "WI",
+                    "WY"
+                  ]
+                },
+                "default": []
+              },
+              "program": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "yearsMin": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unitsMax": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "vehicleAgeMaxYears": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "x-kind": "subdocument"
+          },
+          "default": []
+        },
+        "reviewFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false,
+      "x-kind": "subdocument",
+      "default": {}
+    },
+    "amBestRating": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "admittedStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "admitted",
+        "non_admitted",
+        "non_rated",
+        "rated_non_standard",
+        "unknown",
+        null
+      ],
+      "default": "unknown"
+    },
+    "responseTime": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "active",
+        "inactive",
+        "suspended",
+        null
+      ],
+      "default": "active"
+    },
+    "capturedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "x-bsonType": "date"
+    },
+    "sourceVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prefilterVersion": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": 1
+    },
+    "needsReview": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "reviewNotes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-bsonType": "objectId"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "x-bsonType": "date"
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "x-bsonType": "date"
+    },
+    "__v": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "slug",
+    "displayName",
+    "carrier"
+  ],
+  "additionalProperties": false
+}

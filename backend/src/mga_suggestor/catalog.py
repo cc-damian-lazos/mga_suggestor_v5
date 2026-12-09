@@ -36,6 +36,10 @@ class Catalog:
     def from_mongo(cls, db: Database) -> "Catalog":
         return cls.from_docs({c: list(db[c].find({})) for c in ("organizations", "guidelineSets", "markets")})
 
+    def agency_states(self) -> list[str]:
+        """Estados donde la agencia puede vender (organización 'agencia'). Vacío = no registrados."""
+        return next((o.get("licensedStates") or [] for o in self.orgs.values() if o["slug"] == "agencia"), [])
+
     # ---- búsquedas
     def market(self, slug: str) -> dict:
         for m in self.markets:
