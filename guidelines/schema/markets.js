@@ -65,6 +65,12 @@ const PfConditionalRuleSchema = new Schema({
   lossFreeYearsUnder: { type: Number }, // menos de N años seguidos sin pérdidas
   licenseClassBelow: { type: String, enum: ['A', 'B'] }, // algún conductor con licencia inferior a esta clase
   unitsOverDrivers: { type: Boolean }, // más unidades de potencia que conductores
+  driversOverUnits: { type: Boolean }, // más conductores que unidades de potencia
+  driversUnder: { type: Number },      // menos de N conductores
+  coverageLapse: { type: Boolean },    // tuvo un lapso de cobertura reciente
+  gvwUnder: { type: Number },          // la unidad más liviana pesa menos de N lbs
+  drugAlcoholUnderMonths: { type: Number }, // violación por drogas o alcohol hace menos de N meses
+  drugAlcoholViolation: { type: Boolean },  // algún conductor tiene (true) esa violación, sin importar cuándo
   driverAgeUnder: { type: Number },    // el conductor más joven tiene menos de N años
   cdlYearsUnder: { type: Number },     // algún conductor con menos de N años de CDL
   minorOver: { type: Number },         // más de N violaciones menores (36 meses)
@@ -92,6 +98,18 @@ const PfConditionalRuleSchema = new Schema({
   effect: { type: String, enum: ['excluded', 'case_by_case'], required: true },
   removesCoverages: { type: [String], enum: COVERAGE_TYPES, default: [] }, // solo quita estas coberturas
   note: { type: String, required: true },   // regla original resumida y de qué set viene
+}, { _id: false });
+
+/** Cobertura ofrecida con reparos: si el cliente la pide, el market queda en "revisar" con `note`. */
+const PfCoverageReviewSchema = new Schema({
+  coverage: { type: String, enum: COVERAGE_TYPES, required: true },
+  note: { type: String, required: true },
+}, { _id: false });
+
+/** `coverage` solo se cotiza junto con `needs` (TI con MTC). Pedirla sin la otra deja el market en "revisar". */
+const PfCoverageRequiresSchema = new Schema({
+  coverage: { type: String, enum: COVERAGE_TYPES, required: true },
+  needs: { type: String, enum: COVERAGE_TYPES, required: true },
 }, { _id: false });
 
 /** La MGA publica una lámina por lista de estados: en estos estados rige solo parte de la ficha. */
@@ -172,6 +190,8 @@ const PrefilterSchema = new Schema({
     notOffered: { type: [String], enum: COVERAGE_TYPES, default: [] },
     monolineAllowed: { type: Boolean, default: null },
     monolineNotAllowed: { type: [String], enum: COVERAGE_TYPES, default: [] }, // solo estas no se venden solas
+    requiresWith: { type: [PfCoverageRequiresSchema], default: [] },
+    review: { type: [PfCoverageReviewSchema], default: [] }, // si la piden, hay que confirmar
   },
 
   // contratos adicionales / filings (proyección de guidelineSets.additionalContracts.items).

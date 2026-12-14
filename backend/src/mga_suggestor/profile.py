@@ -45,6 +45,10 @@ class PerfilConductores(_Base):
     outOfStateLicense: bool | None = Field(None, description="¿Algún conductor con licencia de otro estado (distinto al de operación)?")
     ownerDrives: bool | None = Field(None, description="¿El dueño maneja?")
     ownerExcluded: bool | None = Field(None, description="¿Se pide excluir al dueño como conductor?")
+    drugAlcoholViolation: bool | None = Field(
+        None, description="¿Algún conductor tiene violaciones por drogas o alcohol (DUI/DWI)?")
+    monthsSinceDrugAlcoholViolation: int | None = Field(
+        None, ge=0, description="Meses desde la violación por drogas o alcohol más reciente, si hay alguna")
     maxMinorViolations36m: int | None = Field(None, ge=0, description="Máximo de violaciones menores (36 meses) de un conductor")
     maxMajorViolations36m: int | None = Field(None, ge=0, description="Máximo de violaciones mayores (36 meses) de un conductor")
     maxAccidents36m: int | None = Field(None, ge=0, description="Máximo de accidentes (36 meses) de un conductor")
@@ -76,13 +80,18 @@ class PerfilRiesgo(_Base):
 
     # operación
     operationTypes: list[OperationType] = Field(default_factory=list, description="Tipos de operación")
-    commodities: list[Commodity] = Field(default_factory=list, description="Mercancías que transporta")
+    commodities: list[Commodity] = Field(
+        default_factory=list,
+        description="Mercancías que transporta. Tierra, arena y grava (dirt, sand & gravel, DSG) es SAND_GRAVEL; "
+                    "troncos en bruto (logs, logging) es TIMBER_LOGS; madera aserrada o procesada (lumber, tablas, "
+                    "vigas) es LUMBER")
     unitTypes: list[VehicleType] = Field(default_factory=list, description="Tipos de unidad de potencia")
     trailerTypes: list[TrailerType] = Field(default_factory=list, description="Tipos de trailer")
 
     # vehículos
     oldestModelYear: int | None = Field(None, ge=1950, le=2100, description="Año-modelo de la unidad más vieja")
     maxGvwLbs: int | None = Field(None, ge=0, description="GVW máximo de la flota (lbs)")
+    minGvwLbs: int | None = Field(None, ge=0, description="GVW de la unidad de potencia más liviana (lbs)")
     annualMileagePerUnit: int | None = Field(None, ge=0, description="Millas anuales por unidad")
 
     # pérdidas
@@ -90,7 +99,9 @@ class PerfilRiesgo(_Base):
     yearsWithoutLosses: float | None = Field(None, ge=0, description="Años consecutivos sin pérdidas")
 
     # lo que pide
-    requestedCoverages: list[Coverage] = Field(default_factory=list, description="Coberturas que busca")
+    requestedCoverages: list[Coverage] = Field(default_factory=list, description=(
+        "Coberturas que busca. PhD = APD. Gap coverage = GAP; Hired Auto = HIRED_AUTO; Non-owned Auto = "
+        "NON_OWNED_AUTO; Hired Physical Damage = HIRED_PHYSICAL_DAMAGE; On Hook = ON_HOOK; Med Pay = MEDPAY"))
     additionalContracts: list[ContractType] = Field(
         default_factory=list, description="Contratos/filings que necesita (AI, WOS, MCS_90, UIIA…)")
     blanketContracts: list[ContractType] = Field(

@@ -877,6 +877,10 @@
                   "CARGO",
                   "EXCESS_CARGO",
                   "ENVIRONMENTAL_LIABILITY",
+                  "NON_OWNED_AUTO",
+                  "HIRED_AUTO",
+                  "ON_HOOK",
+                  "MEDPAY",
                   "OTHER"
                 ]
               },
@@ -918,6 +922,10 @@
                   "CARGO",
                   "EXCESS_CARGO",
                   "ENVIRONMENTAL_LIABILITY",
+                  "NON_OWNED_AUTO",
+                  "HIRED_AUTO",
+                  "ON_HOOK",
+                  "MEDPAY",
                   "OTHER"
                 ]
               },
@@ -959,6 +967,10 @@
                   "CARGO",
                   "EXCESS_CARGO",
                   "ENVIRONMENTAL_LIABILITY",
+                  "NON_OWNED_AUTO",
+                  "HIRED_AUTO",
+                  "ON_HOOK",
+                  "MEDPAY",
                   "OTHER"
                 ]
               },
@@ -1024,6 +1036,10 @@
                   "CARGO",
                   "EXCESS_CARGO",
                   "ENVIRONMENTAL_LIABILITY",
+                  "NON_OWNED_AUTO",
+                  "HIRED_AUTO",
+                  "ON_HOOK",
+                  "MEDPAY",
                   "OTHER",
                   null
                 ]
@@ -1310,6 +1326,10 @@
                       "CARGO",
                       "EXCESS_CARGO",
                       "ENVIRONMENTAL_LIABILITY",
+                      "NON_OWNED_AUTO",
+                      "HIRED_AUTO",
+                      "ON_HOOK",
+                      "MEDPAY",
                       "OTHER",
                       null
                     ]
@@ -1904,6 +1924,10 @@
                       "CARGO",
                       "EXCESS_CARGO",
                       "ENVIRONMENTAL_LIABILITY",
+                      "NON_OWNED_AUTO",
+                      "HIRED_AUTO",
+                      "ON_HOOK",
+                      "MEDPAY",
                       "OTHER",
                       null
                     ]
@@ -2393,6 +2417,7 @@
                   "BOATS",
                   "TIMBER_LOGS",
                   "PULPWOOD",
+                  "LUMBER",
                   "HAY",
                   "WATER",
                   "BRINE",
@@ -2451,6 +2476,7 @@
                   "BOATS",
                   "TIMBER_LOGS",
                   "PULPWOOD",
+                  "LUMBER",
                   "HAY",
                   "WATER",
                   "BRINE",
@@ -2509,6 +2535,7 @@
                   "BOATS",
                   "TIMBER_LOGS",
                   "PULPWOOD",
+                  "LUMBER",
                   "HAY",
                   "WATER",
                   "BRINE",
@@ -4195,6 +4222,10 @@
                       "CARGO",
                       "EXCESS_CARGO",
                       "ENVIRONMENTAL_LIABILITY",
+                      "NON_OWNED_AUTO",
+                      "HIRED_AUTO",
+                      "ON_HOOK",
+                      "MEDPAY",
                       "OTHER",
                       null
                     ]
@@ -4860,6 +4891,10 @@
                       "CARGO",
                       "EXCESS_CARGO",
                       "ENVIRONMENTAL_LIABILITY",
+                      "NON_OWNED_AUTO",
+                      "HIRED_AUTO",
+                      "ON_HOOK",
+                      "MEDPAY",
                       "OTHER",
                       null
                     ]
@@ -7080,6 +7115,10 @@
                       "CARGO",
                       "EXCESS_CARGO",
                       "ENVIRONMENTAL_LIABILITY",
+                      "NON_OWNED_AUTO",
+                      "HIRED_AUTO",
+                      "ON_HOOK",
+                      "MEDPAY",
                       "OTHER",
                       null
                     ]
@@ -8168,6 +8207,10 @@
                     "CARGO",
                     "EXCESS_CARGO",
                     "ENVIRONMENTAL_LIABILITY",
+                    "NON_OWNED_AUTO",
+                    "HIRED_AUTO",
+                    "ON_HOOK",
+                    "MEDPAY",
                     "OTHER"
                   ]
                 },
@@ -9286,6 +9329,10 @@
                     "CARGO",
                     "EXCESS_CARGO",
                     "ENVIRONMENTAL_LIABILITY",
+                    "NON_OWNED_AUTO",
+                    "HIRED_AUTO",
+                    "ON_HOOK",
+                    "MEDPAY",
                     "OTHER"
                   ]
                 },

@@ -41,8 +41,8 @@
       "coverages": {
         "offered": {
           "mode": "allow_list",
-          "accepted": ["AL", "GL", "UM_UIM", "PIP"],
-          "otherLabels": ["Non-owned Auto", "Hired Auto"],
+          "accepted": ["AL", "GL", "UM_UIM", "PIP", "NON_OWNED_AUTO", "HIRED_AUTO"],
+          "otherLabels": [],
           "note": "Non-owned Auto y Hired Auto ofrecidos: se debe proporcionar el número total de empleados y el costo anual de contratación. No ofrecen AL con límite de $500,000."
         },
         "limits": [
@@ -1075,7 +1075,7 @@
         "vehicleAge": { "maxYears": 20, "minModelYear": null, "reviewOverYears": 15 },
         "gvwLbs": { "min": null, "max": 33000 },
         "lossHistory": { "lossRatioMaxPct": 50, "noLossesYears": null },
-        "coverages": { "offered": ["AL", "GL", "UM_UIM", "PIP"], "notOffered": [], "monolineAllowed": null },
+        "coverages": { "offered": ["AL", "GL", "UM_UIM", "PIP", "NON_OWNED_AUTO", "HIRED_AUTO"], "notOffered": [], "monolineAllowed": null },
         "additionalContracts": {
           "offered": ["ADDITIONAL_INSURED", "STATE_FILING", "UIIA"],
           "blanketOffered": [],
@@ -1123,7 +1123,7 @@
           "out_of_state_cdl_not_owner",
           "driver_min_experience_verify",
           "non_owned_hired_auto_employee_data"
-        ], "conditionalRules": [{"underYears": 1, "unitsOver": 4, "effect": "excluded", "note": "A-One: new ventures con más de 4 unidades son inaceptables (a-one_1)"}, {"unitsOverDrivers": true, "effect": "excluded", "note": "A-One: cada vehículo debe tener su driver (a-one_2)"}]
+        ], "conditionalRules": [{"unitTypes": ["BOX_TRUCK"], "gvwUnder": 19000, "effect": "excluded", "note": "A-One: box trucks con GVW igual o superior a 19,000 lbs (a-one_1)"}, {"unitTypes": ["VAN"], "gvwUnder": 26000, "effect": "excluded", "note": "A-One: las vans deben pesar más de 26,000 lbs (a-one_2)"}, {"underYears": 1, "unitsOver": 4, "effect": "excluded", "note": "A-One: new ventures con más de 4 unidades son inaceptables (a-one_1)"}, {"unitsOverDrivers": true, "effect": "excluded", "note": "A-One: cada vehículo debe tener su driver (a-one_2)"}]
       },
       "capturedAt": "2025-12-01",
       "sourceVersion": "02",

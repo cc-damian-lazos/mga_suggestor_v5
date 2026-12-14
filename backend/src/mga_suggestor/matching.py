@@ -318,6 +318,25 @@ _NUMERICAS = (
 )
 
 
+def _peso_bajo(p: PerfilRiesgo, lim: int) -> bool | None:
+    """¿Alguna unidad pesa menos de `lim` lbs? None = no se sabe."""
+    if p.minGvwLbs is not None:
+        return p.minGvwLbs < lim
+    if p.maxGvwLbs is not None and p.maxGvwLbs < lim:
+        return True
+    if lim <= 26000 and p.unitTypes and set(p.unitTypes) <= {"TRACTOR"}:
+        return False   # un tracto es clase 7 u 8: no hace falta preguntar su peso
+    return None
+
+
+def _drogas_alcohol(p: PerfilRiesgo, meses: int) -> bool | None:
+    """¿Hay una violación por drogas o alcohol de hace menos de `meses`? None = no se sabe."""
+    d = p.drivers
+    if d and d.monthsSinceDrugAlcoholViolation is not None:
+        return d.monthsSinceDrugAlcoholViolation < meses
+    return False if d and d.drugAlcoholViolation is False else None
+
+
 def _condiciones(r: dict, p: PerfilRiesgo, today: date) -> list[tuple[str, bool | None]]:
     """(dato, se cumple) por cada condición de la regla; None = el perfil no lo dice."""
     out: list[tuple[str, bool | None]] = []
@@ -353,6 +372,27 @@ def _condiciones(r: dict, p: PerfilRiesgo, today: date) -> list[tuple[str, bool 
         n = p.drivers.count if p.drivers else None
         out.append(("número de unidades y de conductores",
                     None if n is None or p.powerUnits is None else p.powerUnits > n))
+    if r.get("driversOverUnits"):
+        n = p.drivers.count if p.drivers else None
+        out.append(("número de unidades y de conductores",
+                    None if n is None or p.powerUnits is None else n > p.powerUnits))
+    if r.get("driversUnder") is not None:
+        n = p.drivers.count if p.drivers else None
+        out.append(("número de conductores", None if n is None else n < r["driversUnder"]))
+    if r.get("coverageLapse") is not None:
+        x = p.coverageLapse
+        out.append(("si tuvo lapso de cobertura", None if x is None else x == r["coverageLapse"]))
+    if r.get("gvwUnder") is not None:
+        out.append(("peso (GVW) de la unidad más liviana", _peso_bajo(p, r["gvwUnder"])))
+    if r.get("drugAlcoholUnderMonths") is not None:
+        out.append(("violaciones por drogas o alcohol y hace cuántos meses",
+                    _drogas_alcohol(p, r["drugAlcoholUnderMonths"])))
+    if r.get("drugAlcoholViolation") is not None:
+        d = p.drivers
+        x = d.drugAlcoholViolation if d else None
+        if x is None and d and d.monthsSinceDrugAlcoholViolation is not None:
+            x = True
+        out.append(("violaciones por drogas o alcohol", None if x is None else x == r["drugAlcoholViolation"]))
     if r.get("ownerExcluded") is not None:
         x = p.drivers.ownerExcluded if p.drivers else None
         out.append(("si se excluye al dueño", None if x is None else x == r["ownerExcluded"]))
@@ -504,6 +544,13 @@ def _coberturas(pf, p: PerfilRiesgo, H: _H) -> tuple[list[str], list[str]]:
         H.cbc("coberturas", "No acepta monoline (una sola cobertura)")
     if len(req) == 1 and _canon(req[0]) in _canon_set(cov.get("monolineNotAllowed")):
         H.excl("coberturas", f"{req[0]} no se vende como única cobertura")
+    pedidas = _canon_set(req)
+    for r in cov.get("requiresWith") or []:
+        if _canon(r["coverage"]) in pedidas & offered and _canon(r["needs"]) not in pedidas:
+            H.cbc("coberturas", f"{r['coverage']} debe cotizarse junto con {r['needs']}: agregar {r['needs']}")
+    for r in cov.get("review") or []:
+        if _canon(r["coverage"]) in pedidas & offered:
+            H.cbc("coberturas", r["note"])
     return cubiertas, no
 
 
@@ -598,20 +645,47 @@ def _conductores(pf, p: PerfilRiesgo, H: _H) -> None:
 
 # ---------------------------------------------------------------- silencios
 
-# Nombres distintos para el mismo vehículo (confirmado por la agencia): deben dar el mismo resultado.
-_UNIDADES_SINONIMAS = {"BOX_TRUCK": "STRAIGHT_TRUCK"}
+# Nombres distintos para lo mismo (confirmado por la agencia): deben dar el mismo resultado.
+_NOMBRES_SINONIMOS = {
+    "unitTypes": {"BOX_TRUCK": "STRAIGHT_TRUCK"},
+    "commodities": {"DSG": "SAND_GRAVEL", "DIRT": "SAND_GRAVEL"},   # tierra, arena y grava
+}
+# Lo mismo escrito como mercancía o como tipo de operación: (commodity, operationType)
+_CARGA_Y_OPERACION = (("SAND_GRAVEL", "SAND_GRAVEL"), ("TIMBER_LOGS", "LOGGING"))   # troncos en bruto = logging; lumber no
 
 
-def _unificar_unidades(x, clave: str = ""):
-    """Copia de la ficha con un solo nombre por vehículo en todas sus listas `unitTypes`."""
+def _unificar_nombres(x, clave: str = ""):
+    """Copia de la ficha (o del perfil) con un solo nombre en sus listas `unitTypes` y `commodities`."""
     if isinstance(x, dict):
-        dentro_de_unidades = clave == "unitTypes"
-        return {k: _unificar_unidades(v, clave if dentro_de_unidades else k) for k, v in x.items()}
+        dentro_de_lista = clave in _NOMBRES_SINONIMOS
+        return {k: _unificar_nombres(v, clave if dentro_de_lista else k) for k, v in x.items()}
     if isinstance(x, list):
-        if clave == "unitTypes":
-            return list(dict.fromkeys(_UNIDADES_SINONIMAS.get(v, v) for v in x))
-        return [_unificar_unidades(v, clave) for v in x]
+        nombres = _NOMBRES_SINONIMOS.get(clave)
+        if nombres:
+            return list(dict.fromkeys(nombres.get(v, v) for v in x))
+        return [_unificar_nombres(v, clave) for v in x]
     return x
+
+
+def _ficha_nombra(pf, clave: str, nombre: str) -> bool:
+    lista = pf.get(clave) or {}
+    if any(nombre in (lista.get(c) or []) for c in ("accepted", "excluded", "caseByCase")):
+        return True
+    grupos = [pf.get("requiresAny") or {}]
+    for r in pf.get("conditionalRules") or []:
+        grupos += [r, r.get("unless") or {}]
+    return any(nombre in (g.get(clave) or []) for g in grupos)
+
+
+def _completar_perfil(pf, p: PerfilRiesgo) -> PerfilRiesgo:
+    """Añade el otro nombre (mercancía ↔ operación) cuando la ficha habla usando ese nombre."""
+    cargas, ops = list(p.commodities), list(p.operationTypes)
+    for carga, op in _CARGA_Y_OPERACION:
+        if carga in p.commodities and op not in ops and _ficha_nombra(pf, "operationTypes", op):
+            ops.append(op)
+        if op in p.operationTypes and carga not in cargas and _ficha_nombra(pf, "commodities", carga):
+            cargas.append(carga)
+    return p.model_copy(update={"commodities": cargas, "operationTypes": ops})
 
 
 def _rasgo(op="", carga="", unidad="", trailer="") -> dict[str, set[str]]:
@@ -690,12 +764,14 @@ def _silencios(pf, p: PerfilRiesgo, H: _H) -> None:
 
 def evaluar(market: dict[str, Any], perfil: PerfilRiesgo, carrier_licensed_states: list[str] | None = None,
             today: date | None = None) -> Evaluacion:
-    pf = _unificar_unidades(market.get("prefilter") or {})
-    perfil = perfil.model_copy(update=_unificar_unidades({"unitTypes": list(perfil.unitTypes)}))
+    pf = _unificar_nombres(market.get("prefilter") or {})
+    perfil = perfil.model_copy(update=_unificar_nombres(
+        {"unitTypes": list(perfil.unitTypes), "commodities": list(perfil.commodities)}))
     today = today or date.today()
     variantes = [v for v in pf.get("stateVariants") or [] if perfil.state in (v.get("states") or [])]
     for v in variantes:
         pf = {**pf, **(v.get("replace") or {})}
+    perfil = _completar_perfil(pf, perfil)
     state_rules = [r for r in pf.get("stateRules") or [] if perfil.state in (r.get("states") or [])]
     H = _H()
     _estados(pf, perfil, carrier_licensed_states or [], H)

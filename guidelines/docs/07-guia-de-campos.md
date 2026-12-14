@@ -425,6 +425,8 @@ Todo documento que la póliza entrega **a favor de otro**: Additional Insured, W
 | `conditionalRules[].licenseClassBelow` | La regla aplica si algún conductor tiene licencia inferior a la clase indicada (perfil: `drivers.lowestLicenseClass`) |
 | `drivers.reviewUnderAge` / `reviewOverAge` / `reviewUnderCdlYears` | Fuera de ese umbral lo revisa el underwriter |
 | `coverages.monolineNotAllowed` | Coberturas que no se venden solas |
+| `coverages.requiresWith` | Cobertura que solo se cotiza junto con otra (`coverage`, `needs`) |
+| `conditionalRules[]` condiciones añadidas | `driversOverUnits`, `coverageLapse`, `gvwUnder`, `drugAlcoholUnderMonths`, `drugAlcoholViolation` |
 | `stateVariants[]` | Láminas con distinta lista de estados: en `states` se reemplazan los campos de `replace`, y lo listado en `notDocumented` deja al market como alternativo |
 | `yearsInBusiness.newBusiness = not_specified` | El guideline no dice si acepta new ventures → alternativo |
 

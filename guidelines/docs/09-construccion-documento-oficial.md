@@ -99,6 +99,11 @@ venture). Si los guidelines de una compañía aclaran algo distinto, así es com
 | "Sin pérdidas en los últimos 36 meses" (para una operación) | `conditionalRules` con `lossFreeYearsUnder: 3` + operación |
 | "Licencia mínimo clase B" | `conditionalRules` con `licenseClassBelow: "B"` |
 | "Sin lapso de cobertura" (para todo el market) | `yearsInBusiness.noLapse` |
+| Lapso no aceptado solo en un estado u operación, o que se revisa | `conditionalRules` con `coverageLapse: true` |
+| "Menos de 19,500 lbs" / "box trucks de 19,000 o más" | `conditionalRules` con `gvwUnder` (no `gvwLbs.min` si se revisa) |
+| "Las unidades deben ser igual a los drivers" | dos reglas: `unitsOverDrivers` y `driversOverUnits` |
+| "TI siempre con MTC" | `coverages.requiresWith` (queda "revisar": agregar la otra) |
+| "DUI debe tener más de 5 años" | `conditionalRules` con `drugAlcoholUnderMonths: 60` |
 | "Drivers de 21–22 someter a consideración" | `drivers.minAge` + `reviewUnderAge` (igual `reviewOverAge`, `reviewUnderCdlYears`) |
 | "Solo NTL/APD pueden ser new venture" | `conditionalRules` con `coveragesBeyond` |
 | "No es posible cotizar Monoline Trailer Interchange" | `coverages.monolineNotAllowed` |
@@ -119,6 +124,14 @@ Equivalencias y trampas:
   siempre el mismo resultado. El buscador los trata como un solo vehículo (`_UNIDADES_SINONIMAS` en `matching.py`),
   así que basta anotar la palabra que use el texto. No los pongas uno en `accepted` y el otro en `excluded`: si una
   lámina dice "en este programa sí se aceptan box trucks", quita también `STRAIGHT_TRUCK` de `excluded`.
+- **DSG, "dirt, sand and gravel", tierra, arena y grava son lo mismo** (confirmado por la agencia). El buscador trata
+  `DSG`, `DIRT` y `SAND_GRAVEL` como una sola mercancía (`_NOMBRES_SINONIMOS`), y la operación `SAND_GRAVEL` cuenta
+  como la mercancía y al revés. No pongas uno en `accepted` y otro en `excluded`.
+- **Logging y lumber son cosas distintas** (confirmado por la agencia). *Logging* es cortar, extraer y transportar
+  troncos en bruto desde el bosque: mercancía `TIMBER_LOGS`, que cuenta también como la operación `LOGGING`
+  (`_CARGA_Y_OPERACION`). *Lumber* es madera aserrada o procesada (tablas, vigas, productos madereros): `LUMBER`.
+  Un market que excluye logging sí puede llevar lumber; solo se excluye `LUMBER` si su texto lo dice
+  ("Logging or Lumber Products").
 - Un tope escrito bajo una operación (dumps) es de esa operación, no del market entero.
 
 ## 6. Qué descarta, qué queda para revisar y qué es "alternativo"
@@ -173,7 +186,8 @@ Especificaciones por vehículo:
 ```
 
 Condiciones (se unen con **Y**): `states`, `underYears`, `lossFreeYearsUnder`, `licenseClassBelow`,
-`unitsUnder`, `unitsOver`, `unitsOverDrivers`,
+`unitsUnder`, `unitsOver`, `unitsOverDrivers`, `driversOverUnits`, `coverageLapse`, `gvwUnder`,
+`drugAlcoholUnderMonths`, `drugAlcoholViolation`,
 `lossRatioOver`, `radiusMilesOver`, `radiusMilesUnder`, `interstate`, `limitedRadius`, `ownerDrives`,
 `ownerExcluded`, `driverAgeUnder`, `cdlYearsUnder`, `minorOver`, `majorOver`, `accidentsOver`,
 `vehicleAgeOver`, `modelYearBefore`, `coveragesBeyond`. Las listas `unitTypes`, `trailerTypes`,
@@ -216,6 +230,7 @@ Específicas (no generalizar sin preguntar):
 | Market | Criterio |
 |---|---|
 | RPS general | Los new ventures se aceptan bajo revisión (`rps_13`, `rps_14`), salvo los carriers que exigen años |
+| A-One | Las vans deben pesar más de 26,000 lbs (`a-one_2`; confirmado por la agencia, 2026-12-14) |
 | Canal AmWINS | Con 1 año o menos no hay hotshot, auto hauler ni pickups; pickups sin esas operaciones: 3+ años |
 | Canal AmWINS | Box trucks y straight trucks: no se aceptan (no tienen sección propia, como sí las pickups y dumps) |
 | Canal AmWINS | Los requisitos de `amwins_7` son solo para dumps. "Arkansas (AK)" es Arkansas (AR) |
@@ -245,7 +260,9 @@ Específicas (no generalizar sin preguntar):
 3. Preguntar a la agencia con las dos versiones y una propuesta.
 4. Al recibir respuesta: **no tocar `rawText`**; agregar en `ambiguityNote`
    `Aclaración de la agencia (AAAA-MM-DD): ...`, quitar `needsReview` y la nota pendiente, ajustar la ficha
-   en todos los markets afectados y agregar una prueba.
+   en todos los markets afectados y agregar una prueba. Única excepción: si la agencia confirma que un texto
+   está en la lámina **por error**, se quita del `rawText` y la `ambiguityNote` dice qué se quitó (Pegaso,
+   `pegaso_6`: tabla de Auto Liability ya eliminada).
 
 ## 10. Pasos para agregar o modificar
 
@@ -298,6 +315,8 @@ Si cambia `schema/*.js`, correr `npm run gen:schema` en `guidelines/`.
 - Datos solo del owner (edad, violaciones, experiencia), alertas CAB, ISS, inspecciones OOS.
 - Aseguradora actual (NICO no cotiza si está con BHHC o Redwood).
 - Ciudad "o alrededores": se marca `case_by_case` para el estado entero.
+- Duración exacta de un lapso ("hasta 30 días"): el perfil solo dice si lo hubo.
+- Si un DUI fue en vehículo comercial o personal: el perfil solo guarda hace cuánto fue.
 
 Van en `reviewFlags` o en la `note` para que el agente las pregunte. Si empiezan a causar errores, hay que
 ampliar el esquema y el perfil.

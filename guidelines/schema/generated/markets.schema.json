@@ -677,6 +677,7 @@
                   "BOATS",
                   "TIMBER_LOGS",
                   "PULPWOOD",
+                  "LUMBER",
                   "HAY",
                   "WATER",
                   "BRINE",
@@ -735,6 +736,7 @@
                   "BOATS",
                   "TIMBER_LOGS",
                   "PULPWOOD",
+                  "LUMBER",
                   "HAY",
                   "WATER",
                   "BRINE",
@@ -793,6 +795,7 @@
                   "BOATS",
                   "TIMBER_LOGS",
                   "PULPWOOD",
+                  "LUMBER",
                   "HAY",
                   "WATER",
                   "BRINE",
@@ -1420,6 +1423,10 @@
                   "CARGO",
                   "EXCESS_CARGO",
                   "ENVIRONMENTAL_LIABILITY",
+                  "NON_OWNED_AUTO",
+                  "HIRED_AUTO",
+                  "ON_HOOK",
+                  "MEDPAY",
                   "OTHER"
                 ]
               },
@@ -1461,6 +1468,10 @@
                   "CARGO",
                   "EXCESS_CARGO",
                   "ENVIRONMENTAL_LIABILITY",
+                  "NON_OWNED_AUTO",
+                  "HIRED_AUTO",
+                  "ON_HOOK",
+                  "MEDPAY",
                   "OTHER"
                 ]
               },
@@ -1509,8 +1520,168 @@
                   "CARGO",
                   "EXCESS_CARGO",
                   "ENVIRONMENTAL_LIABILITY",
+                  "NON_OWNED_AUTO",
+                  "HIRED_AUTO",
+                  "ON_HOOK",
+                  "MEDPAY",
                   "OTHER"
                 ]
+              },
+              "default": []
+            },
+            "requiresWith": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "coverage": {
+                    "type": "string",
+                    "enum": [
+                      "AL",
+                      "APD",
+                      "MTC",
+                      "NTL",
+                      "GL",
+                      "WC",
+                      "TI",
+                      "UM_UIM",
+                      "PIP",
+                      "POLLUTION",
+                      "EXCESS",
+                      "UMBRELLA",
+                      "DRIVE_AWAY",
+                      "GARAGE_DEALERS",
+                      "GARAGE_LIABILITY",
+                      "DEALERS_OPEN_LOT",
+                      "GARAGE_KEEPERS",
+                      "OCCUPATIONAL_ACCIDENT",
+                      "BPP",
+                      "EMPLOYERS_LIABILITY",
+                      "CONTINGENT_CARGO",
+                      "CONTINGENT_AUTO",
+                      "HIRED_PHYSICAL_DAMAGE",
+                      "GAP",
+                      "WATER_DAMAGE_EXCLUSION",
+                      "RENTAL_REIMBURSEMENT",
+                      "DOWNTIME_RENTAL",
+                      "ROADSIDE_ASSISTANCE",
+                      "CARGO",
+                      "EXCESS_CARGO",
+                      "ENVIRONMENTAL_LIABILITY",
+                      "NON_OWNED_AUTO",
+                      "HIRED_AUTO",
+                      "ON_HOOK",
+                      "MEDPAY",
+                      "OTHER"
+                    ]
+                  },
+                  "needs": {
+                    "type": "string",
+                    "enum": [
+                      "AL",
+                      "APD",
+                      "MTC",
+                      "NTL",
+                      "GL",
+                      "WC",
+                      "TI",
+                      "UM_UIM",
+                      "PIP",
+                      "POLLUTION",
+                      "EXCESS",
+                      "UMBRELLA",
+                      "DRIVE_AWAY",
+                      "GARAGE_DEALERS",
+                      "GARAGE_LIABILITY",
+                      "DEALERS_OPEN_LOT",
+                      "GARAGE_KEEPERS",
+                      "OCCUPATIONAL_ACCIDENT",
+                      "BPP",
+                      "EMPLOYERS_LIABILITY",
+                      "CONTINGENT_CARGO",
+                      "CONTINGENT_AUTO",
+                      "HIRED_PHYSICAL_DAMAGE",
+                      "GAP",
+                      "WATER_DAMAGE_EXCLUSION",
+                      "RENTAL_REIMBURSEMENT",
+                      "DOWNTIME_RENTAL",
+                      "ROADSIDE_ASSISTANCE",
+                      "CARGO",
+                      "EXCESS_CARGO",
+                      "ENVIRONMENTAL_LIABILITY",
+                      "NON_OWNED_AUTO",
+                      "HIRED_AUTO",
+                      "ON_HOOK",
+                      "MEDPAY",
+                      "OTHER"
+                    ]
+                  }
+                },
+                "required": [
+                  "coverage",
+                  "needs"
+                ],
+                "additionalProperties": false,
+                "x-kind": "subdocument"
+              },
+              "default": []
+            },
+            "review": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "coverage": {
+                    "type": "string",
+                    "enum": [
+                      "AL",
+                      "APD",
+                      "MTC",
+                      "NTL",
+                      "GL",
+                      "WC",
+                      "TI",
+                      "UM_UIM",
+                      "PIP",
+                      "POLLUTION",
+                      "EXCESS",
+                      "UMBRELLA",
+                      "DRIVE_AWAY",
+                      "GARAGE_DEALERS",
+                      "GARAGE_LIABILITY",
+                      "DEALERS_OPEN_LOT",
+                      "GARAGE_KEEPERS",
+                      "OCCUPATIONAL_ACCIDENT",
+                      "BPP",
+                      "EMPLOYERS_LIABILITY",
+                      "CONTINGENT_CARGO",
+                      "CONTINGENT_AUTO",
+                      "HIRED_PHYSICAL_DAMAGE",
+                      "GAP",
+                      "WATER_DAMAGE_EXCLUSION",
+                      "RENTAL_REIMBURSEMENT",
+                      "DOWNTIME_RENTAL",
+                      "ROADSIDE_ASSISTANCE",
+                      "CARGO",
+                      "EXCESS_CARGO",
+                      "ENVIRONMENTAL_LIABILITY",
+                      "NON_OWNED_AUTO",
+                      "HIRED_AUTO",
+                      "ON_HOOK",
+                      "MEDPAY",
+                      "OTHER"
+                    ]
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "coverage",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "x-kind": "subdocument"
               },
               "default": []
             }
@@ -2108,6 +2279,7 @@
                   "BOATS",
                   "TIMBER_LOGS",
                   "PULPWOOD",
+                  "LUMBER",
                   "HAY",
                   "WATER",
                   "BRINE",
@@ -2268,6 +2440,42 @@
                   "null"
                 ]
               },
+              "driversOverUnits": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "driversUnder": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "coverageLapse": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "gvwUnder": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "drugAlcoholUnderMonths": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "drugAlcoholViolation": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "driverAgeUnder": {
                 "type": [
                   "number",
@@ -2352,6 +2560,10 @@
                     "CARGO",
                     "EXCESS_CARGO",
                     "ENVIRONMENTAL_LIABILITY",
+                    "NON_OWNED_AUTO",
+                    "HIRED_AUTO",
+                    "ON_HOOK",
+                    "MEDPAY",
                     "OTHER"
                   ]
                 },
@@ -2518,6 +2730,7 @@
                         "BOATS",
                         "TIMBER_LOGS",
                         "PULPWOOD",
+                        "LUMBER",
                         "HAY",
                         "WATER",
                         "BRINE",
@@ -2730,6 +2943,7 @@
                     "BOATS",
                     "TIMBER_LOGS",
                     "PULPWOOD",
+                    "LUMBER",
                     "HAY",
                     "WATER",
                     "BRINE",
@@ -2805,6 +3019,10 @@
                     "CARGO",
                     "EXCESS_CARGO",
                     "ENVIRONMENTAL_LIABILITY",
+                    "NON_OWNED_AUTO",
+                    "HIRED_AUTO",
+                    "ON_HOOK",
+                    "MEDPAY",
                     "OTHER"
                   ]
                 },
@@ -3094,6 +3312,7 @@
                         "BOATS",
                         "TIMBER_LOGS",
                         "PULPWOOD",
+                        "LUMBER",
                         "HAY",
                         "WATER",
                         "BRINE",

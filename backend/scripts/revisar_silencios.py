@@ -11,7 +11,7 @@ PAT = {
  "auto hauler": r"auto ?haul|car haul|transportistas? de (autos|autom)", "mudanzas": r"household|mudanza|enseres|movers",
  "materiales peligrosos / combustible": r"haz ?-?mat|hazardous|peligros|combustible|fuel|chemical",
  "pasajeros": r"pasajer|passenger|\bbus(es)?\b|public auto|nemt", "grúas": r"tow|gr[uú]as|wrecker|remolque|reposses",
- "box trucks": r"box ?truck|straight truck", "pickups": r"pick ?-?ups?\b|dually", "cargo vans": r"cargo ?vans?",
+ "box / straight trucks": r"box ?truck|straight truck", "pickups": r"pick ?-?ups?\b|dually", "cargo vans": r"cargo ?vans?",
  "reparto / última milla": r"amazon|last ?mile|courier|última milla|paquet|expedit",
  "RVs": r"\brvs?\b|recreativo|travel trailer",
  "licencias mexicanas": r"(?<!new )mexic|\bMX\b",

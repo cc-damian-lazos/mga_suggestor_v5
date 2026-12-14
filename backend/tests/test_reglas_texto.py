@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import pytest
 
-from test_casos import _estado, cat  # noqa: F401  (cat es un fixture)
+from test_casos import _estado, _motivos, cat  # noqa: F401  (cat es un fixture)
 
 CASOS = [
     ('iat box truck = straight truck', 'amwins-iat-specialty', 'descartado', {'state': 'TX', 'unitTypes': ['BOX_TRUCK']}),
@@ -97,6 +97,69 @@ CASOS = [
     ('dump licencia clase C', 'amwins-northland', 'descartado', {'state': 'AR', 'operationTypes': ['DUMP'], 'unitTypes': ['DUMP_TRUCK'], 'yearsInBusiness': 8, 'powerUnits': 2, 'drivers': {'lowestLicenseClass': 'C'}}),
     ('dump fuera de los 4 estados', 'amwins-northland', 'revisar|alternativo', {'state': 'OH', 'operationTypes': ['DUMP'], 'unitTypes': ['DUMP_TRUCK'], 'yearsInBusiness': 8, 'powerUnits': 2, 'yearsWithoutLosses': 1}),
     ('rps: con 1 año sigue siendo new venture (rps_1)', 'rps-travelers', 'descartado', {'state': 'TX', 'unitTypes': ['HOTSHOT_RIG'], 'yearsInBusiness': 1}),
+    ('pegaso cliente base', 'nexus-pegaso-rrg', 'elegible', {'state': 'TX', 'unitTypes': ['TRACTOR']}),
+    ('pegaso estado fuera', 'nexus-pegaso-rrg', 'descartado', {'state': 'GA'}),
+    ('pegaso más de 75 unidades', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'powerUnits': 80}),
+    ('pegaso 5 unidades no pide reasegurador', 'nexus-pegaso-rrg', 'elegible', {'state': 'TX', 'powerUnits': 5}),
+    ('pegaso 6 unidades pide reasegurador', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'powerUnits': 6}),
+    ('pegaso NV 4 unidades', 'nexus-pegaso-rrg', 'elegible|revisar', {'state': 'TX', 'yearsInBusiness': 0, 'powerUnits': 4}),
+    ('pegaso NV 5 unidades', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'yearsInBusiness': 0, 'powerUnits': 5}),
+    ('pegaso NV 1 año de CDL', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'yearsInBusiness': 0, 'drivers': {'minCdlYears': 1}}),
+    ('pegaso NV conductor 22', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'yearsInBusiness': 0, 'drivers': {'youngestAge': 22}}),
+    ('pegaso conductor 20', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'drivers': {'youngestAge': 20}}),
+    ('pegaso box truck licencia C', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'unitTypes': ['BOX_TRUCK'], 'drivers': {'lowestLicenseClass': 'C'}}),
+    ('pegaso straight truck licencia C', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'unitTypes': ['STRAIGHT_TRUCK'], 'drivers': {'lowestLicenseClass': 'C'}}),
+    ('pegaso box truck licencia B', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'unitTypes': ['BOX_TRUCK'], 'drivers': {'lowestLicenseClass': 'B'}}),
+    ('pegaso pickup', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'unitTypes': ['PICKUP']}),
+    ('pegaso hazmat', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'commodities': ['HAZMAT']}),
+    ('pegaso private carrier arena', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'operationTypes': ['PRIVATE_CARRIER'], 'commodities': ['SAND_GRAVEL']}),
+    ('pegaso private carrier tierra', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'operationTypes': ['PRIVATE_CARRIER'], 'commodities': ['DIRT']}),
+    ('pegaso private carrier DSG', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'operationTypes': ['PRIVATE_CARRIER'], 'commodities': ['DSG']}),
+    ('pegaso private carrier arena como operación', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'operationTypes': ['PRIVATE_CARRIER', 'SAND_GRAVEL']}),
+    ('pegaso private carrier cemento', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'operationTypes': ['PRIVATE_CARRIER'], 'commodities': ['CEMENT']}),
+    ('pegaso private carrier carga general', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'operationTypes': ['PRIVATE_CARRIER'], 'commodities': ['GENERAL_FREIGHT']}),
+    ('pegaso troncos = logging', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'commodities': ['TIMBER_LOGS']}),
+    ('pegaso logging', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'operationTypes': ['LOGGING']}),
+    ('pegaso lumber', 'nexus-pegaso-rrg', 'elegible', {'state': 'TX', 'commodities': ['LUMBER']}),
+    ('pegaso NV conductor 23', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'yearsInBusiness': 0, 'drivers': {'youngestAge': 23}}),
+    ('pegaso NV conductor 24', 'nexus-pegaso-rrg', 'elegible|revisar', {'state': 'TX', 'yearsInBusiness': 0, 'drivers': {'youngestAge': 24}}),
+    ('pegaso loss ratio 60%', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'lossRatioPct': 60}),
+    ('pegaso solo TI', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'requestedCoverages': ['TI']}),
+    ('pegaso IL intraestatal', 'nexus-pegaso-rrg', 'descartado', {'state': 'IL', 'interstate': False}),
+    ('pegaso 4 violaciones menores', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'drivers': {'maxMinorViolations36m': 4}}),
+    ('pegaso 2 accidentes', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'drivers': {'maxAccidents36m': 2}}),
+    ('pegaso unidad de más de 35 años', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'oldestModelYear': 1985}),
+    ('pegaso más unidades que drivers', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'drivers': {'count': 2}}),
+    ('pegaso dueño excluido', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'drivers': {'ownerExcluded': True}}),
+    ('pegaso UIIA', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'additionalContracts': ['UIIA']}),
+    ('pegaso AI blanket', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'blanketContracts': ['ADDITIONAL_INSURED']}),
+    ('troncos = logging excluido', 'rps-crum-forster', 'descartado', {'state': 'TX', 'commodities': ['TIMBER_LOGS']}),
+    ('lumber no es logging', 'rps-crum-forster', 'elegible|revisar|alternativo', {'state': 'TX', 'commodities': ['LUMBER']}),
+    ('excluye lumber products', 'rps-usli', 'descartado', {'state': 'TX', 'commodities': ['LUMBER']}),
+    ('excluye lumber products', 'rps-lloyds-atrium', 'descartado', {'state': 'TX', 'commodities': ['LUMBER']}),
+    ('troncos = logging excluido', 'rps-nirvana', 'descartado', {'state': 'TX', 'commodities': ['TIMBER_LOGS']}),
+    ('lumber no es logging', 'rps-nirvana', 'elegible|revisar|alternativo', {'state': 'TX', 'commodities': ['LUMBER']}),
+    ('arena como operación', 'a-one-direct', 'descartado', {'state': 'TX', 'operationTypes': ['SAND_GRAVEL']}),
+    ('tierra entra al programa de dumps', 'rps-canal-dump', 'elegible|revisar', {'state': 'TX', 'commodities': ['DIRT']}),
+    ('pegaso lapso se revisa', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'coverageLapse': True}),
+    ('pegaso sin lapso', 'nexus-pegaso-rrg', 'elegible', {'state': 'TX', 'coverageLapse': False}),
+    ('pegaso unidad liviana', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'unitTypes': ['MIXER'], 'minGvwLbs': 15000}),
+    ('pegaso flota liviana', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'maxGvwLbs': 15000}),
+    ('pegaso unidad pesada', 'nexus-pegaso-rrg', 'elegible', {'state': 'TX', 'unitTypes': ['MIXER'], 'minGvwLbs': 33000}),
+    ('pegaso más drivers que unidades', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'drivers': {'count': 5}}),
+    ('pegaso TI sin MTC', 'nexus-pegaso-rrg', 'revisar', {'state': 'TX', 'requestedCoverages': ['AL', 'TI']}),
+    ('pegaso TI con MTC', 'nexus-pegaso-rrg', 'elegible', {'state': 'TX', 'requestedCoverages': ['AL', 'TI', 'MTC']}),
+    ('pegaso TI con cargo', 'nexus-pegaso-rrg', 'elegible', {'state': 'TX', 'requestedCoverages': ['AL', 'TI', 'CARGO']}),
+    ('pegaso DUI hace 2 años', 'nexus-pegaso-rrg', 'descartado', {'state': 'TX', 'drivers': {'monthsSinceDrugAlcoholViolation': 24}}),
+    ('pegaso DUI hace 6 años', 'nexus-pegaso-rrg', 'elegible', {'state': 'TX', 'drivers': {'drugAlcoholViolation': True, 'monthsSinceDrugAlcoholViolation': 72}}),
+    ('pegaso sin DUI', 'nexus-pegaso-rrg', 'elegible', {'state': 'TX', 'drivers': {'drugAlcoholViolation': False}}),
+    ('nat indemnity TX con lapso', 'amwins-national-indemnity', 'descartado', {'state': 'TX', 'yearsInBusiness': 8, 'coverageLapse': True}),
+    ('nat indemnity dumps con lapso', 'amwins-national-indemnity', 'descartado', {'state': 'OK', 'yearsInBusiness': 8, 'operationTypes': ['DUMP'], 'coverageLapse': True}),
+    ('nat indemnity lapso fuera de TX sin dumps', 'amwins-national-indemnity', 'elegible|revisar|alternativo', {'state': 'CA', 'yearsInBusiness': 8, 'commodities': ['GENERAL_FREIGHT'], 'coverageLapse': True}),
+    ('a-one box truck liviano', 'a-one-direct', 'descartado', {'state': 'TX', 'unitTypes': ['BOX_TRUCK'], 'minGvwLbs': 18000}),
+    ('a-one box truck 20k', 'a-one-direct', 'elegible|revisar', {'state': 'TX', 'unitTypes': ['BOX_TRUCK'], 'minGvwLbs': 20000}),
+    ('a-one van liviana', 'a-one-direct', 'descartado', {'state': 'TX', 'unitTypes': ['VAN'], 'minGvwLbs': 20000}),
+    ('iat rps DUI reciente', 'rps-iat', 'descartado', {'state': 'TX', 'drivers': {'monthsSinceDrugAlcoholViolation': 12}}),
 ]
 
 
@@ -117,3 +180,33 @@ def test_box_truck_y_straight_truck_dan_lo_mismo(cat, extra):
         for slug in [m["slug"] for m in cat.markets]:
             a, b = (_estado(cat, slug, state=state, unitTypes=[u], **base) for u in ("BOX_TRUCK", "STRAIGHT_TRUCK"))
             assert a == b, f"{slug} en {state}: box={a}, straight={b}"
+
+
+@pytest.mark.parametrize("extra", [
+    {}, {"yearsInBusiness": 0}, {"operationTypes": ["PRIVATE_CARRIER"]},
+    {"operationTypes": ["DUMP"], "unitTypes": ["DUMP_TRUCK"]},
+], ids=["solo carga", "new venture", "private carrier", "dump"])
+def test_tierra_arena_grava_y_dsg_dan_lo_mismo(cat, extra):
+    """DSG, dirt y sand & gravel son la misma carga: ningún market puede responder distinto."""
+    base = {"yearsInBusiness": 5, "powerUnits": 1, **extra}
+    for state in ("TX", "CA", "FL", "GA", "OH"):
+        for slug in [m["slug"] for m in cat.markets]:
+            estados = {c: _estado(cat, slug, state=state, commodities=[c], **base)
+                       for c in ("SAND_GRAVEL", "DIRT", "DSG")}
+            assert len(set(estados.values())) == 1, f"{slug} en {state}: {estados}"
+
+
+@pytest.mark.parametrize("market,perfil,motivo", [
+    ("amwins-canal", {"yearsInBusiness": 1.5, "powerUnits": 1, "drivers": {"count": 2}}, "igual al de drivers"),
+    ("amwins-canal-test-drive", {"yearsInBusiness": 1.5, "powerUnits": 1, "drivers": {"count": 2}}, "igual al de drivers"),
+    ("rps-iat", {"drivers": {"monthsSinceDrugAlcoholViolation": 72}}, "vehículo comercial"),
+    ("nexus-pegaso-rrg", {}, "confirmar violaciones por drogas o alcohol"),
+    ("nexus-pegaso-rrg", {"unitTypes": ["MIXER"]}, "peso (GVW) de la unidad más liviana"),
+], ids=["canal", "canal test drive", "iat DUI antiguo", "pegaso pregunta DUI", "pegaso pregunta peso"])
+def test_regla_explica_el_motivo(cat, market, perfil, motivo):
+    assert motivo in _motivos(cat, market, **{"state": "TX", "yearsInBusiness": 5, "powerUnits": 3, **perfil})
+
+
+def test_a_un_tracto_no_se_le_pregunta_el_peso(cat):
+    motivos = _motivos(cat, "nexus-pegaso-rrg", state="TX", yearsInBusiness=5, powerUnits=3, unitTypes=["TRACTOR"])
+    assert "GVW" not in motivos

@@ -1,0 +1,1650 @@
+{
+  "organizations": [
+    {
+      "slug": "nexus-risk-management",
+      "name": "Gold American Risks",
+      "legalName": "Gold American Risks",
+      "type": "mga",
+      "aliases": [
+        "Nexus Risk Management",
+        "Gold American Risks DBA Nexus Risk Management"
+      ],
+      "amBestRating": null,
+      "admittedStatus": "unknown",
+      "contacts": [],
+      "notes": [
+        "Nombre impreso en las láminas: 'GOLD AMERICAN RISKS DBA NEXUS RISK MANAGEMENT'.",
+        "MGA dueña de los guidelines de Pegaso RRG; láminas GMI-G-01 versión 02."
+      ],
+      "active": true
+    },
+    {
+      "slug": "pegaso-rrg",
+      "name": "Pegaso RRG",
+      "legalName": "Pegaso RRG",
+      "type": "carrier",
+      "aliases": [
+        "Pegaso Risk Retention Group"
+      ],
+      "amBestRating": "Non-Rated",
+      "admittedStatus": "non_admitted",
+      "contacts": [],
+      "notes": [
+        "Risk Retention Group (RRG); paper no admitido.",
+        "La lámina 8 confirma que en Illinois no aplica cobertura con paper no admitido / RRG cuando el insured hace IL→IL, tiene ICC Authority o requiere Form E."
+      ],
+      "active": true
+    }
+  ],
+  "guidelineSets": [
+    {
+      "slug": "nexus-pegaso-rrg",
+      "scope": "carrier",
+      "ownerOrg": "nexus-risk-management",
+      "carrierOrg": "pegaso-rrg",
+      "program": {
+        "name": "Pegaso RRG"
+      },
+      "displayName": "Pegaso RRG — Gold American Risks DBA Nexus Risk Management",
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "status": "active",
+      "needsReview": true,
+      "reviewNotes": [
+        "Lámina 2 acepta box trucks clase 6,7; lámina 3 los declara inaceptables junto con pickups y hot shot. Box truck y straight truck quedan como caso por caso hasta aclaración.",
+        "Household good movers bodega-a-bodega se acepta en lámina 2 (no áreas residenciales), pero lámina 3 excluye 'Mobile homes o house movers' y lámina 7 excluye Household Movers/Goods para GL. Queda caso por caso.",
+        "Gap: lámina 2 dice no más de 30 días (o más de 6 meses para cotizar como nuevo negocio); lámina 3 dice que más de 30 días es inaceptable y exige al menos 1 año sin cobertura para reconsiderar; lámina 4 lo hace reconsiderable con sobrecargo mínimo de 100%. No se descarta duro.",
+        "Illinois: si el insured hace IL→IL, tiene ICC Authority o requiere Form E, el paper RRG no aplica; la póliza debe emitirse con carrier admitido en Illinois (lámina 8).",
+        "No hay precios promedio en la base. Las cifras de la lámina 6 son tasas por vehículo y fees, no primas ya cotizadas."
+      ],
+      "accessStates": {
+        "states": {
+          "mode": "listed",
+          "states": [
+            "TX",
+            "CA",
+            "AZ",
+            "CO",
+            "FL",
+            "NV",
+            "NM",
+            "AL",
+            "IL"
+          ],
+          "note": "Nueve estados impresos en las láminas 1-3."
+        },
+        "notes": [
+          "La agencia tiene licencia en los nueve estados de Pegaso (agencia.json)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Estados",
+            "rawText": "Estados: Texas (TX), California (CA), Arizona (AZ), Colorado (CO), Florida (FL), Nevada (NV), New Mexico (NM), Alabama (AL), Illinois (IL).",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Estados",
+            "rawText": "Estados: Texas (TX), California (CA), Arizona (AZ), Colorado (CO), Florida (FL), Nevada (NV), New Mexico (NM), Alabama (AL), Illinois (IL).",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_3.png",
+            "slide": 3,
+            "section": "Estados",
+            "rawText": "Estados: Texas (TX), California (CA), Arizona (AZ), Colorado (CO), Florida (FL), Nevada (NV), New Mexico (NM), Alabama (AL), Illinois (IL).",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_8.png",
+            "slide": 8,
+            "section": "Illinois ICC Authority",
+            "rawText": "Illinois ICC Authority\n1. Si el insured realiza cargas dentro de Illinois (IL → IL), puede requerir ICC Authority.\n2. Si tiene ICC Authority o requiere Form E en Illinois, no aplica cobertura con paper no admitido / RRG.\n3. En estos casos, la póliza debe emitirse con carrier admitido en Illinois.\n4. Si el insured opera solo interstate (cruza estados) y no hace IL → IL, esta restricción no aplica.\n5. El equipo de ventas debe confirmar siempre: ¿hace IL → IL?, ¿tiene ICC Authority?, ¿requiere Form E?",
+            "capturedAt": "2026-03-06",
+            "version": "02"
+          }
+        ]
+      },
+      "coverages": {
+        "offered": {
+          "mode": "allow_list",
+          "accepted": [
+            "AL",
+            "GL",
+            "UM_UIM",
+            "PIP",
+            "MTC",
+            "TI",
+            "MEDPAY"
+          ],
+          "otherLabels": [],
+          "note": "MTC y TI se cotizan juntas."
+        },
+        "limits": [
+          {
+            "coverage": "AL",
+            "limitMax": 1000000,
+            "note": "Cualquier mercancía que requiera más de $1,000,000 de AL es inaceptable (pegaso_3)."
+          },
+          {
+            "coverage": "AL",
+            "deductible": 5000,
+            "note": "Deducible de $5,000; se exime si el claim se reporta dentro de un máximo de 48 horas (pegaso_1)."
+          }
+        ],
+        "mustQuoteWith": [
+          "MTC"
+        ],
+        "notes": [
+          "TI no se vende monoline: siempre debe cotizarse con el MTC (pegaso_1).",
+          "GL se excluye para Private Property, Towing, Hazmat y Household Movers/Goods (pegaso_7); ver conditionalRules del prefilter."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Coberturas",
+            "rawText": "Coberturas: AL - MedPay - UM/UIM - PIP - MTC - TI - GL",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "La AL tiene un deducible de 5,000, pero si el claim se reporta en un máximo de 48 horas se exime del pago de este mismo.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "No aceptan Trailer interchange Monoline, Siempre debe ser cotizado con el MTC.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_3.png",
+            "slide": 3,
+            "section": "Inaceptable",
+            "rawText": "Cualquier mercancía que requiera más de $1,000,000 de AL.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "businessExperience": {
+        "yearsInBusiness": {
+          "min": 0,
+          "max": null,
+          "unit": "years",
+          "disposition": "accepted",
+          "note": "Aceptan nuevo negocio (cero años completos)."
+        },
+        "newBusiness": "accepted",
+        "newBusinessConditions": [
+          "Nuevos negocios de 1 a 4 unidades.",
+          "Los drivers deben tener 2 años con CDL, sin excepciones, en nuevos negocios.",
+          "Los drivers de new ventures deben ser mayores de 23 años.",
+          "Debe cumplir al menos uno de: Work History (New Venture Profile), documento de inspección vehículo/driver, o informe PSP.",
+          "No se pueden añadir más de 3 unidades durante la vigencia de la póliza."
+        ],
+        "maxGapDays": 30,
+        "tiers": [
+          {
+            "when": {
+              "yearsInBusinessMax": 0
+            },
+            "then": {
+              "unitsMax": 4,
+              "note": "Nuevos negocios: de 1 a 4 unidades."
+            }
+          },
+          {
+            "when": {
+              "yearsInBusinessMin": 1
+            },
+            "then": {
+              "unitsMax": 75,
+              "note": "Con 1 año o más en el negocio, máximo 75 unidades."
+            }
+          }
+        ],
+        "notes": [
+          "Gap de cobertura no mayor a 30 días. La lámina 2 también permite más de 6 meses para cotizar como nuevo negocio; la lámina 3 pide al menos 1 año sin cobertura para reconsiderar; la lámina 4 lo hace reconsiderable con sobrecargo mínimo de 100%.",
+          "Movimientos a medio término solo si la otra póliza no se cancela por underwriting o guidelines reasons; deben cumplir los mismos requisitos."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Nuevos negocios, de 1 a 4 unidades. Los drivers deben tener 2 años con CDL años sin excepciones en estos nuevos negocios.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Si tiene 1 año o más en el negocio, el número máximo de unidades es 75.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Gap en cobertura de no más de 30 días. O más de 6 meses para cotizar como nuevo negocio cumpliendo los requisitos y documentación de este tipo de negocios.",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": true,
+            "ambiguityNote": "Contradice parcialmente pegaso_3 (>30 días inaceptable, 1 año sin cobertura para reconsiderar) y pegaso_4 (>30 días reconsiderable con sobrecargo ≥100%). Confirmar el tratamiento del gap."
+          },
+          {
+            "file": "pegaso_3.png",
+            "slide": 3,
+            "section": "Inaceptable",
+            "rawText": "Con GAP de más de 30 días sobre su última póliza es inaceptable, se requiere al menos un año sin cobertura para volverlo a considerar. Excepciones pueden ser revisados con aprobación de Reinsurer.",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": true,
+            "ambiguityNote": "La lámina 4 dice que el gap mayor a 30 días es reconsiderable con aprobación del reasegurador y sobrecargo ≥100%; esta lámina pide 1 año sin cobertura. Confirmar."
+          },
+          {
+            "file": "pegaso_4.png",
+            "slide": 4,
+            "section": "Aspectos inicialmente declinables",
+            "rawText": "GAP en aseguranza por más de 30 días.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_4.png",
+            "slide": 4,
+            "section": "Requisitos adicionales para New Ventures",
+            "rawText": "Requisitos adicionales para New Ventures: Debe cumplir con al menos uno de estos 3 requisitos:\n-Enviar el Work History (New Venture Profile). El owner debe tener experiencia con su propia unidad bajo otra autoridad (O/O), se debe poder verificarla historia de la unidad según la carta de experiencia, también puede mostrar experiencia manejando una unidad específica en los últimos años bajo otro negocio, no aceptan que la experiencia haya sido administrativa o de dispatcher.\n-Un documento válido para demostrar esta experiencia manejando una unidad en otro negocio puede ser una inspección del vehículo/driver Ejemplo.\n-El informe PSP (Pre-Employment Screening Program). El informe está disponible para los empleadores, que incluye a los operadores propietarios. La información sobre cómo obtener el informe está disponible en: LINK.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "Nuevo negocio: Aceptan",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "commodities": {
+        "list": {
+          "mode": "allow_list",
+          "accepted": [
+            "GENERAL_FREIGHT",
+            "REEFER_GOODS",
+            "WATER",
+            "AMAZON_PACKAGES",
+            "SAND_GRAVEL",
+            "DIRT",
+            "FRAC_SAND",
+            "AGGREGATES",
+            "GRAIN",
+            "LIVESTOCK",
+            "ASPHALT",
+            "AGRICULTURAL",
+            "DEBRIS",
+            "AUTOS_NEW",
+            "AUTOS_USED",
+            "CEMENT",
+            "DSG",
+            "LUMBER"
+          ],
+          "excluded": [
+            "HAZMAT",
+            "EXPLOSIVES",
+            "CHEMICALS",
+            "MOBILE_HOMES",
+            "AUTOS_SCRAP",
+            "SCRAP_METAL",
+            "RECYCLE_METAL",
+            "GARBAGE_REFUSE",
+            "OVERSIZE_OVERWEIGHT",
+            "BOATS",
+            "TIMBER_LOGS"
+          ],
+          "caseByCase": [
+            "HOUSEHOLD_GOODS"
+          ],
+          "otherLabels": [
+            "Canned goods",
+            "food & beverages",
+            "productos refrigerados",
+            "Bottled Water",
+            "Building materials",
+            "Wood chips",
+            "pallets",
+            "amazon products (warehouse to warehouse)",
+            "Arena y Grava",
+            "Caliche",
+            "Heavy Machinery",
+            "Bees (Abejas)",
+            "Algodón",
+            "Oilfield Equipment",
+            "Carne congelada colgando (Hanging Meat)"
+          ],
+          "note": "La lámina 2 da una lista de commodities preferidas, no una lista cerrada. Se excluyen las que la lámina 3 prohíbe (hazmat, casas móviles, autos chocados, chatarra/garbage, oversize, botes). Hanging Meat se excluye por texto, aunque REEFER_GOODS esté aceptado. Household goods bodega-a-bodega queda caso por caso por contradicción entre láminas 2, 3 y 7."
+        },
+        "notes": [
+          "Commodities preferidas: canned goods, food & beverages, productos refrigerados, bottled water, building materials, lumber, wood chips, pallets, amazon products (warehouse to warehouse).",
+          "También aceptan dirt, sand and gravel (arena y grava), frac sand, household good movers bodega-a-bodega (no residencial), auto haulers, mixers, heavy machinery, asphalt haulers, livestock (cattle), bees (abejas), box trucks clase 6,7, algodón, caliche, construction debris, oilfield equipment y grain.",
+          "General Freight se acepta, pero la submission debe desglosar los productos que transporta (pegaso_6).",
+          "Cualquier mercancía que requiera más de $1,000,000 de AL es inaceptable (pegaso_3)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Commodities preferidas, Canned goods, food & beverages, productos refrigerados, Bottled Water, Building materials, Lumber, Wood chips, pallets, amazon products (warehouse to warehouse)",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "ambiguityNote": "Aclaración de la agencia (2026-12-14): lumber es madera aserrada o procesada (tablas, vigas, productos madereros); transportar troncos en bruto es logging."
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Dirt, Sand and Gravel. (Arena y Grava) Frac sand.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Household good movers (warehouse to warehouse(De bodega a bodega)) No en áreas residenciales",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": true,
+            "ambiguityNote": "La lámina 3 excluye 'Mobile homes o house movers' y la lámina 7 excluye Household Movers/Goods para GL. Confirmar si aplica solo a mudanzas residenciales o a todo household goods."
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Mixers, Heavy Machinery, Asphalt Haulers, Livestock (cattle), Bees (Abejas)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Algodón.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Caliche\n-Construction Debris, Oilfield Equipment\n-Grain",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_3.png",
+            "slide": 3,
+            "section": "Inaceptable",
+            "rawText": "No se aceptan riesgos cargando materiales peligrosos (hazardous materials)\n-Mobile homes o house movers.\n-Autos chocados.\n-Carne congelada colgando (Hanging Meat)\n-Chatarra, scrap metals, garbage.\n-Oversize/Overweight.\n-Cualquier mercancía que requiera más de $1,000,000 de AL.\n-Botes",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "operationRadius": {
+        "miles": {
+          "min": null,
+          "max": null,
+          "unlimited": true,
+          "unit": "miles",
+          "disposition": "accepted",
+          "note": "Millas locales, intermedias o ilimitadas."
+        },
+        "unlimitedAllowed": true,
+        "haulTypes": {
+          "mode": "allow_list",
+          "accepted": [
+            "LOCAL",
+            "INTERMEDIATE",
+            "LONG_HAUL"
+          ],
+          "note": "Aceptan locales, intermedias e ilimitadas (long haul)."
+        },
+        "intrastateAllowed": null,
+        "interstateRequired": false,
+        "notes": [
+          "No se establece un máximo de millas. La restricción de Illinois aplica solo a IL→IL / ICC Authority / Form E (pegaso_8)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Millas locales, intermedias o ilimitadas.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "vehicles": {
+        "acceptedUnitTypes": {
+          "mode": "exclude_list",
+          "accepted": [
+            "TRACTOR",
+            "MIXER"
+          ],
+          "excluded": [
+            "PICKUP",
+            "HOTSHOT_RIG",
+            "TOW_FLATBED",
+            "TOW_ROLLBACK",
+            "TOW_HOOK_CHAIN",
+            "TOW_TILT_BED",
+            "WRECKER",
+            "MOBILE_HOME_TOTTER",
+            "TANKER",
+            "DOUBLES_TRIPLES",
+            "TRIPLE_TRACTOR_TRAILER"
+          ],
+          "caseByCase": [
+            "BOX_TRUCK",
+            "STRAIGHT_TRUCK"
+          ],
+          "note": "Truck/Tractors clase 6 en adelante. Box trucks clase 6,7 se aceptan en pegaso_2 pero pegaso_3 los declara inaceptables junto con pickups y hot shot: box/straight truck quedan caso por caso. Pickups, hot shot, grúas, casas móviles, tank trucks y dobles/triples excluidos."
+        },
+        "acceptedTrailerTypes": {
+          "mode": "exclude_list",
+          "accepted": [
+            "TRAILER",
+            "DRY_VAN",
+            "REEFER",
+            "FLATBED",
+            "HOPPER_BOTTOM",
+            "PNEUMATIC_TRAILER",
+            "BELLY_DUMP"
+          ],
+          "excluded": [
+            "DOUBLES_TRIPLES",
+            "TRIPLE_TRACTOR_TRAILER",
+            "TANKER"
+          ],
+          "note": "Remolques dobles o triples y tank trailers excluidos. Para tráilers que requieran Reefer Breakdown se necesita inspección de carrocería y control de temperatura (pegaso_6)."
+        },
+        "age": {
+          "max": 35,
+          "unit": "years",
+          "disposition": "accepted",
+          "note": "Año máximo de las unidades: 35 años. Sobre 20 años se debe adjuntar inspección mecánica y fotografías del vehículo."
+        },
+        "gvwLbs": {
+          "min": 19500,
+          "max": null,
+          "unit": "lbs",
+          "disposition": "case_by_case",
+          "note": "Class 6 en adelante. Vehículos que pesen menos de 19,500 libras son inicialmente declinables pero reconsiderables con aprobación del reasegurador y sobrecargo mínimo de 100%."
+        },
+        "powerUnits": {
+          "min": null,
+          "max": 75,
+          "unit": "units",
+          "note": "Máximo 75 unidades con 1 año o más; nuevos negocios 1 a 4 unidades."
+        },
+        "trailers": {},
+        "unitsMustEqualDrivers": true,
+        "unitsCannotExceedDrivers": true,
+        "inspectionRequiredOverYears": 20,
+        "notes": [
+          "El número de drivers debe ser igual al número de unidades (pegaso_1). Más unidades que drivers no es aceptable; más drivers que unidades es reconsiderable con sobrecargo ≥100% (pegaso_4).",
+          "6 unidades en adelante requieren aprobación del reasegurador (mínimo 5 días hábiles)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "Año máximo de las unidades: 35 años\n-Tipo de unidades: Truck/Tractors - Class 6 en adelante",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Se aceptan box trucks clase 6,7. El driver debe tener licencia comercial al menos clase B. Preferiblemente adjuntar registración para comprobar el peso de la unidad.",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": true,
+            "ambiguityNote": "La lámina 3 declara inaceptables los box trucks, pick-up trucks y hot shot. Confirmar si el programa acepta box trucks clase 6,7 o no."
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Unidades mayor a 20 años, pero se debe adjuntar inspección mecánica y fotografías del vehículo.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_3.png",
+            "slide": 3,
+            "section": "Inaceptable",
+            "rawText": "Autos chocados.\n-Box trucks, Pick-up trucks u operaciones Hot shot.\n-Remolques dobles o triples.\n-Tanks Trucks",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "needsReview": true,
+            "ambiguityNote": "Contradice la aceptación de box trucks clase 6,7 de pegaso_2. Se dejan box/straight truck como caso por caso."
+          },
+          {
+            "file": "pegaso_4.png",
+            "slide": 4,
+            "section": "Aspectos inicialmente declinables",
+            "rawText": "Vehículos que pesen menos de 19,500 libras.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "drivers": {
+        "age": {
+          "min": 21,
+          "max": null,
+          "unit": "years",
+          "disposition": "accepted",
+          "note": "Edad mínima 21. Mayores de 65 requieren certificado médico. En new ventures los drivers deben ser mayores de 23 años."
+        },
+        "minCdlYears": 0.5,
+        "usLicenseRequired": false,
+        "baseStateLicenseRequired": false,
+        "outOfStateLicense": "accepted",
+        "mexicanDrivers": "case_by_case",
+        "internationalDrivers": "accepted",
+        "ownerMustBeDriver": false,
+        "ownerExcludable": "excluded",
+        "violations": [
+          {
+            "type": "minor",
+            "maxCount": 3,
+            "windowMonths": null,
+            "disposition": "excluded",
+            "note": "Máximo 3 violaciones menores. Las suspensiones de licencia cuentan como violaciones menores (pegaso_5)."
+          },
+          {
+            "type": "major",
+            "maxCount": 2,
+            "windowMonths": 60,
+            "disposition": "excluded",
+            "note": "Type A y Type B major, ventana de 5 años (pegaso_5); máximo 2 (pegaso_1)."
+          },
+          {
+            "type": "accident",
+            "maxCount": 1,
+            "windowMonths": null,
+            "disposition": "excluded",
+            "note": "Máximo 1 accidente (pegaso_1)."
+          },
+          {
+            "type": "dui_commercial",
+            "maxCount": 0,
+            "windowMonths": 60,
+            "disposition": "excluded",
+            "note": "Violaciones por drogas o alcohol: deben pasar 60 meses (5 años) para aceptarlo de nuevo (pegaso_3)."
+          }
+        ],
+        "notes": [
+          "Mínima experiencia de driver: 6 meses; hasta 6 meses puede aceptarse sujeto a revisión de underwriter y sobrecargos. Con menos de 2 años de CDL se revisa (pegaso_2).",
+          "En new ventures los drivers deben tener 2 años de CDL sin excepciones y ser mayores de 23 años (pegaso_2, pegaso_4).",
+          "Drivers con licencia de MX pueden considerarse con sobrecargo, con mínimo 2 años de experiencia (pegaso_2).",
+          "Drivers internacionales se aceptan; para ellos se pide auto reporte de accidentes y violaciones de tráfico (pegaso_1).",
+          "El owner debe tener licencia del estado donde está el negocio, a lo máximo estados adyacentes; owner con CDL de MX o licencia internacional se considera con sobrecargo (pegaso_2, pegaso_4).",
+          "No aceptan excluir al owner con CDL (pegaso_1).",
+          "Cuentas con múltiples strikes (limit losses, MVR issues, CAB alerts...) no se aceptan (pegaso_1).",
+          "La escuela de formación de conductores con una empresa certificada se considera como experiencia de 1 año, con copia del certificado (pegaso_6).",
+          "En box trucks clase 6,7 el driver debe tener licencia comercial mínimo clase B (pegaso_2)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "Driver Internacionales: Aceptan\n-CDL fuera del estado base: Aceptan, revisar guidelines\n-Mínima Experiencia de Driver: 6 meses - No New Venture / Revisar Guidelines\n-Owner Excluido con CDL: No Aceptan\n-Edad Mínima: 21 Años - No New Venture\n-Edad Máxima: 65 Años, Mayores revisar siguiente diapositiva\n-Violaciones Max menores: 3\n-Accidentes Max: 1\n-Violaciones Max Mayores: 2\n-Cuentas con multiples strikes (Limit Losses, MVR Issues, CAB alerts...): No Aceptan",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "El número de drivers debe ser igual que el número de unidades",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Drivers desde los 21 años de edad con 2 años de experiencia con CDL. Para new ventures los drivers deben ser mayores de 23 años.\n-Drivers de más de 65 años requerirán certificado médico.\n-Drivers con mínimo 2 años de CDL. Hasta 6 meses puede ser aceptado, sujeto a revisión de underwriter y sobrecargos aplicados.\n-Drivers con licencia de MX pueden ser considerados con sobrecargo, pero deben tener mínimo 2 años de experiencia\n-El Owner debe tener licencia del estado donde está el negocio, a lo máximo que sean estados adyacentes. Owners con MX CDL, se podría considerar con sobrecargo.\n-Nuevos negocios, se permite segundo driver sin vínculo familiar, siempre que SÓLO exista un driver activo por unidad. 20% de sobrecargo",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "ambiguityNote": "Aclaración de la agencia (2026-12-14): en new ventures no se acepta un conductor de 23 años; debe ser mayor de esa edad."
+          },
+          {
+            "file": "pegaso_3.png",
+            "slide": 3,
+            "section": "Inaceptable",
+            "rawText": "Drivers con violaciones por drogas o alcohol. (Debe haber pasado 60 meses (5 años) para aceptarlo de nuevo)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_4.png",
+            "slide": 4,
+            "section": "Aspectos que bajo ninguna circunstancia pueden ser reconsideradas",
+            "rawText": "Drivers menores de edad. (21 años)\n-Drivers con menos de 2 años de experiencia para New Ventures",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_4.png",
+            "slide": 4,
+            "section": "Aspectos inicialmente declinables",
+            "rawText": "Dueño con licencia internacional. (Obligatoriamente debe tener 2 años de experiencia)\n-Cantidad de drivers mayor a la cantidad de unidades.\n-Dueño y conductor sin relación familiar. (Para cuentas New Venture) de 20% sobrecargo\n-Open claims sin reserva. (Se debe adjuntar reporte policial para comprobar culpabilidad)\n-Póliza anterior cancelada por underwriting reasons. (La noticia debe especificar por qué se canceló)\n-Dueño con licencia de un estado diferente al base o que no esté adyacente.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_5.png",
+            "slide": 5,
+            "section": "Major Violations",
+            "rawText": "Major Violations:\nType - A Major (5 years)\n-Driving with a suspended license\n-Illegal Passing\n-Reckless or careless driving\n-20 MPH over posted speed limit\n-Running red light\n-Open container\n-Passing a school bus\n-Use of a cell phone (talking / texting) while driving a commercial vehicle\n\nType - B Major (5 years)\n-DUI/ DWI, drug or alcohol possession\n-Evading a police officer\n-Driving on the wrong side of the road\n-Failure to comply with implied consent law\n-Felony, Homicide, vehicular assault, or manslaughter involving a motor vehicle\n-Hit and run or leaving the scene of an accident\n-Racing, or speed contest\n-Possession of a controlled substance\n\nMinor Violations:\nAll other moving and non-moving violations of the motor vehicle code shall be deemed minor violations.\nSuspensiones en la licencia son consideradas violaciones menores.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "operationTypes": {
+        "list": {
+          "mode": "allow_list",
+          "accepted": [
+            "FOR_HIRE",
+            "OWNER_OPERATOR",
+            "LOCAL",
+            "INTERMEDIATE",
+            "LONG_HAUL",
+            "INTERSTATE",
+            "INTRASTATE",
+            "AUTO_HAULER",
+            "MIXERS",
+            "LIVESTOCK",
+            "GRAIN",
+            "SAND_GRAVEL",
+            "FRAC_SAND",
+            "CONSTRUCTION_DEBRIS",
+            "OILFIELD",
+            "TEAM_DRIVING"
+          ],
+          "excluded": [
+            "HAZMAT",
+            "MOBILE_HOME",
+            "US_MAIL",
+            "INTERMODAL",
+            "OVERSIZE_OVERWEIGHT",
+            "GARBAGE_WASTE",
+            "TOWING",
+            "REPOSSESSION",
+            "HOTSHOT",
+            "LOGGING"
+          ],
+          "caseByCase": [
+            "HOUSEHOLD_GOODS",
+            "PRIVATE_CARRIER"
+          ],
+          "otherLabels": [
+            "freight forwarder / broker authority con MC# separado"
+          ],
+          "note": "Private property solo se reconsidera si es DSG o Cement y la autoridad no es distinta a For Hire; además GL no aplica a private property. Household goods/door-to-door queda caso por caso por contradicción entre láminas. Freight forwarder o broker con MC# separado se considera con sobrecargo."
+        },
+        "notes": [
+          "Auto haulers aceptados, incluyendo el MTC (pegaso_2).",
+          "Owner operators aceptados (pegaso_2).",
+          "Team driving tiene sobrecargo de 170% (pegaso_6).",
+          "Riesgos que necesiten UIIA filing (intermodal container) no se aceptan (pegaso_3).",
+          "Private property no se reconsidera salvo DSG o Cement; cualquier autoridad distinta a For Hire también queda fuera (pegaso_4).",
+          "GL no aplica a Private Property o Exempt For Hire, Instalaciones, Towing, Hazmat ni Household Movers/Goods (pegaso_7)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Auto haulers. Incluyendo el MTC.\n-Mixers, Heavy Machinery, Asphalt Haulers, Livestock (cattle), Bees (Abejas)\n-Riesgos con autoridad freight forwarder o broker con un MC# separado pueden ser tenidos en cuenta con sobrecargo.\n-Owner operators.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_3.png",
+            "slide": 3,
+            "section": "Inaceptable",
+            "rawText": "Mobile homes o house movers.\n-US Mail\n-Operaciones logging.\n-Tow trucks.\n-Riesgos que necesiten el UIIA filing. (Intermodal Container)\n-Remolques dobles o triples.\n-Oversize/Overweight.\n-Private property\n-Tanks Trucks\n-GL para Towing",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "ambiguityNote": "Aclaración de la agencia (2026-12-14): lumber es madera aserrada o procesada (tablas, vigas, productos madereros); transportar troncos en bruto es logging."
+          },
+          {
+            "file": "pegaso_4.png",
+            "slide": 4,
+            "section": "Aspectos que bajo ninguna circunstancia pueden ser reconsideradas",
+            "rawText": "Private Property (A no ser de que sea DSG, Cement) o cualquier autoridad diferente a Auth. For Hired.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_6.png",
+            "slide": 6,
+            "section": "Generalidades",
+            "rawText": "Team Driving tiene un sobrecargo de 170%",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_7.png",
+            "slide": 7,
+            "section": "Guideline para GLs - Riesgos Inaceptables para las GLs",
+            "rawText": "Guideline para GLs - Riesgos Inaceptables para las GLs\n1.Private Property o Exempt For Hire\n2.Instalaciones\n3.Towing\n4.Hazmat\n5.Household Movers - Household Goods",
+            "capturedAt": "2026-03-06",
+            "version": "02"
+          }
+        ]
+      },
+      "bor": {
+        "allowed": "excluded",
+        "midTermAllowed": true,
+        "counterBorBlocksResend": false,
+        "notes": [
+          "No se solicitarán ni se aceptarán BORs bajo ninguna circunstancia; queda eliminado el proceso de BOR para los productos de Pegaso (pegaso_7).",
+          "Si un cliente está siendo gestionado por uno de nuestros agentes, queda bloqueado y no se emite ni comparte cotización con otro agente (pegaso_7).",
+          "Los movimientos a medio término solo se permiten si la otra póliza no se cancela por underwriting o guidelines reasons; deben cumplir los mismos requisitos (pegaso_2)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_7.png",
+            "slide": 7,
+            "section": "No aceptación de BOR",
+            "rawText": "1.No aceptación de BOR: No se solicitarán ni se aceptarán BORs bajo ninguna circunstancia. (Queda eliminado el proceso de BOR para los productos de Pegaso).\n2.Objetivo del lineamiento: Esta medida se implementa para respetar la relación con cada una de nuestras agencias y garantizar transparencia en los procesos.\n3.Bloqueo de cliente: Si un cliente se encuentra siendo gestionado por uno de nuestros agentes, dicho cliente quedará bloqueado.\n4.Restricción de cotización: Mientras el cliente esté bloqueado, no se emitirá ni se compartirá cotización a ningún otro agente.",
+            "capturedAt": "2026-03-06",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Los movimientos a medio término sólo si la otra póliza no se cancela por underwriting o guidelines reasons con la compañía con la que están, deben cumplir los mismos requisitos.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "additionalAuthorities": {
+        "sameDayBinding": false,
+        "activationVia": "Reasegurador para 6+ unidades",
+        "notes": [
+          "No se hace same day binding (pegaso_1).",
+          "De 6 unidades en adelante se necesita aprobación del reasegurador; tardan mínimo 5 días hábiles (pegaso_1)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "A tener en cuenta",
+            "rawText": "No se hace same day binding.\n-6 unidades en adelante se necesita aprobación del reinsurer. (Tardan mínimo 5 días hábiles)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "lossHistory": {
+        "lossRatioMaxPct": 50,
+        "notes": [
+          "Más del 50% de loss ratio no es aceptable (pegaso_1)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "Pérdidas: Más del 50% de loss ratio No Aceptable",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "submission": {
+        "documents": [
+          "Solicitud de loss runs al correo lossruns.pegaso@nexusriskmarket.com",
+          "Target rate",
+          "Documentos de binder al momento de recibir FQ",
+          "Para drivers con licencia internacional: auto reporte de accidentes y violaciones de tráfico",
+          "New Ventures: Work History (New Venture Profile) o inspección vehículo/driver o informe PSP",
+          "Para tráilers con Reefer Breakdown: inspección de carrocería y control de temperatura",
+          "Copia del certificado de la escuela de formación de conductores, si aplica",
+          "Para retiro de unidades: explicación y documentación aprobada (facturas de venta, Lease Agreement terminations, etc.)"
+        ],
+        "estimatesRequired": [
+          "Target rate"
+        ],
+        "leadTimeDays": 15,
+        "notes": [
+          "Para fleet accounts (5 o más unidades) la submission debe enviarse mínimo 15 días antes de la fecha de efectividad (pegaso_6).",
+          "Submissions con General Freight deben desglosar los productos que transporta (pegaso_6).",
+          "El DOT debe estar activo (pegaso_6)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Documentos para Binder e Instructivo",
+            "rawText": "Documentos para Binder e Instructivo:\n-Target rate\n-Documentos de binder al momento de recibir FQ.\n-Para drivers con licencia internacional: auto_reporte_de_accidentes_y_violaciones_de_tráfico.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Solicitud de Loss Runs",
+            "rawText": "Solicitud de Loss Runs\n-Enviar una solicitud al correo lossruns.pegaso@nexusriskmarket.com",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_6.png",
+            "slide": 6,
+            "section": "Generalidades",
+            "rawText": "Para las fleet accounts (5 o más unidades) se debe enviar la submission minimamente 15 días antes de la fecha de efectividad.\n-El DOT debe estar activo.\n-Submissions que tengan General Freight debe desglosar los productos que transporta.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_6.png",
+            "slide": 6,
+            "section": "Generalidades",
+            "rawText": "Para tráilers que requieran Reefer Breakdown se necesitará una inspección de la carrocería y del control de la temperatura.\n-La escuela de formación de conductores con una empresa certificada se considerará como experiencia de 1 año (se requiere copia del certificado)\n-Endosos en los que se retiren unidades deberán aportar una explicación y documentación aprobada (facturas de venta, Lease Agreement terminations, etc)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "pricing": {
+        "rateTable": [
+          {
+            "unitsMin": 1,
+            "unitsMax": 3,
+            "premium": 500,
+            "note": "General Liability: tarifa por vehículo (Rate p/Vehicle)."
+          },
+          {
+            "unitsMin": 4,
+            "unitsMax": 4,
+            "premium": 700,
+            "note": "General Liability: tarifa por vehículo (Rate p/Vehicle)."
+          },
+          {
+            "unitsMin": 5,
+            "unitsMax": 6,
+            "premium": 1100,
+            "note": "General Liability: tarifa por vehículo (Rate p/Vehicle)."
+          },
+          {
+            "unitsMin": 7,
+            "unitsMax": 10,
+            "premium": 1700,
+            "note": "General Liability: tarifa por vehículo (Rate p/Vehicle)."
+          },
+          {
+            "unitsMin": 11,
+            "unitsMax": null,
+            "premium": 2500,
+            "note": "General Liability: tarifa por vehículo (Rate p/Vehicle)."
+          }
+        ],
+        "fees": [
+          {
+            "amount": 200,
+            "per": "policy",
+            "note": "Broker Fee para 1-10 vehículos."
+          },
+          {
+            "amount": 400,
+            "per": "policy",
+            "note": "Broker Fee para 11-24 vehículos."
+          },
+          {
+            "amount": 600,
+            "per": "policy",
+            "note": "Broker Fee para 25+ vehículos."
+          }
+        ],
+        "taxesNote": "AL 0.40%, AZ 4.00%, CA 4.00%, CO 4.00%, FL 5.40%, IL 4.00%, NV 4.00%, NM 4.00%, TX 2.00%.",
+        "discounts": [
+          {
+            "name": "Pago en full",
+            "pctMin": 10,
+            "pctMax": 10,
+            "conditions": [
+              "Siempre que al cliente no se le esté dando ya el máximo de descuentos."
+            ],
+            "note": "Descuento de 10% por pagos en full (pegaso_6)."
+          }
+        ],
+        "notes": [
+          "Los Capitalization fees son el 3% del premium neto (pegaso_6).",
+          "Las cifras son tasas/fees impresos, no primas promedio de la base.",
+          "La tabla de tarifas por vehículo es de General Liability (pegaso_6)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_6.png",
+            "slide": 6,
+            "section": "Generalidades y otros Precios",
+            "rawText": "Los Taxes que se cobran por estado son los siguientes: AL 0,40% AZ 4,00% CA 4,00% CO 4,00% FL 5,40% IL 4,00% NV 4,00% NM 4,00% TX 2,00%\nLos Broker Fees que se cobran dependiendo de la cantidad de unidades, son los siguientes:\n# of Vehicles / Policy Fee\n1 / 10 / 200\n11 / 24 / 400\n25+ / 600\nLos Capitalization fees son el 3% del premium neto.\nGeneral Liability\nVehicle Count / Rate p/Vehicle\n1 / 3 / $500.00\n4 / $700.00\n5 / 6 / $1,100.00\n7 / 10 / $1,700.00\n11 / $2,500.00",
+            "capturedAt": "2025-12-01",
+            "version": "02",
+            "ambiguityNote": "Aclaración de la agencia (2026-12-14): la única tabla de tarifas vigente en esta lámina es la de General Liability; la de Auto Liability se eliminó."
+          }
+        ]
+      },
+      "financing": {
+        "thirdParty": [
+          "IPFS",
+          "INFI"
+        ],
+        "faDownPaymentPct": 17.5,
+        "installments": 10,
+        "dpUpfront": true,
+        "notes": [
+          "IPFS: 17.5% de down payment y 10 installments (pegaso_6).",
+          "INFI: financiamientos desde 9.09% de down payment (pegaso_6)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_6.png",
+            "slide": 6,
+            "section": "Generalidades",
+            "rawText": "Se puede ofrecer financiamientos con un 17.5% de Down Payment y 10 installments a través de IPFS. También a través de INFI se pueden ofrecer financiamientos desde el 9.09% de DP.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "service": {
+        "responseTime": "24 - 48 hrs",
+        "contacts": [
+          {
+            "name": "Loss Runs",
+            "email": "lossruns.pegaso@nexusriskmarket.com",
+            "note": "Enviar solicitud de loss runs a este correo."
+          }
+        ],
+        "notes": [
+          "Tiempo de respuesta: 24 - 48 hrs (pegaso_1)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "Tiempo de Respuesta: 24 - 48 hrs",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Solicitud de Loss Runs",
+            "rawText": "Enviar una solicitud al correo lossruns.pegaso@nexusriskmarket.com",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "endorsements": {
+        "allowed": "accepted",
+        "rules": [
+          {
+            "type": "ADD_VEHICLE",
+            "disposition": "case_by_case",
+            "maxCount": 3,
+            "conditions": [
+              "Si es new venture no se pueden añadir más de 3 unidades durante la vigencia de la póliza."
+            ],
+            "note": "Límite de 3 unidades adicionales durante la vigencia para new ventures (pegaso_6)."
+          },
+          {
+            "type": "REMOVE_VEHICLE",
+            "disposition": "accepted",
+            "requiredDocuments": [
+              "Explicación",
+              "Facturas de venta",
+              "Lease Agreement terminations"
+            ],
+            "conditions": [
+              "El retiro de unidades requiere explicación y documentación aprobada."
+            ],
+            "note": "Endosos de retiro de unidades (pegaso_6)."
+          },
+          {
+            "type": "GENERAL",
+            "disposition": "accepted",
+            "conditions": [
+              "Movimientos a medio término solo si la otra póliza no se cancela por underwriting o guidelines reasons; deben cumplir los mismos requisitos."
+            ],
+            "note": "Regla general para movimientos a medio término (pegaso_2)."
+          }
+        ],
+        "cancellation": {
+          "allowed": "accepted",
+          "refundBasis": "unknown",
+          "note": "Las láminas no especifican la base de reembolso por cancelación."
+        },
+        "reinstatement": {
+          "allowed": "accepted",
+          "conditions": [
+            "La póliza solo se reinstalará 3 veces."
+          ],
+          "note": "Máximo 3 reinstalaciones (pegaso_6)."
+        },
+        "raw": [
+          {
+            "file": "pegaso_6.png",
+            "slide": 6,
+            "section": "Generalidades",
+            "rawText": "Si es new venture no se pueden añadir más de 3 unidades durante la vigencia de la póliza.\n-Endosos en los que se retiren unidades deberán aportar una explicación y documentación aprobada (facturas de venta, Lease Agreement terminations, etc)\n- La póliza solo se reinstalará 3 veces",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_2.png",
+            "slide": 2,
+            "section": "Aceptable",
+            "rawText": "Los movimientos a medio término sólo si la otra póliza no se cancela por underwriting o guidelines reasons con la compañía con la que están, deben cumplir los mismos requisitos.",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "additionalContracts": {
+        "items": [
+          {
+            "type": "ADDITIONAL_INSURED",
+            "label": "Additional insured",
+            "disposition": "accepted",
+            "issuance": "scheduled",
+            "blanketDisposition": "excluded",
+            "pricing": [
+              {
+                "amount": 50,
+                "per": "each",
+                "note": "Cuesta $50 por cada additional insured."
+              }
+            ],
+            "conditions": [
+              "No aceptan Blankets AI.",
+              "No se puede listar otra compañía que sean carriers como AI; si son afiliados/subsidiados deben listarse todos y se cobra por cada uno de estos los $50."
+            ],
+            "note": "Additional insured individual; blanket no aceptado (pegaso_6)."
+          },
+          {
+            "type": "WAIVER_OF_SUBROGATION",
+            "label": "Waiver of Subrogation",
+            "disposition": "accepted",
+            "issuance": "scheduled",
+            "blanketDisposition": "excluded",
+            "pricing": [
+              {
+                "amount": 150,
+                "per": "each",
+                "note": "Cargo de $150.00 por Waiver of Subrogation."
+              }
+            ],
+            "conditions": [
+              "Aplican las mismas condiciones que para los Additional Insured."
+            ],
+            "note": "WOS individual; blanket no aceptado (pegaso_6)."
+          },
+          {
+            "type": "UIIA",
+            "label": "UIIA filing",
+            "disposition": "excluded",
+            "note": "Riesgos que necesiten el UIIA filing (Intermodal Container) no se aceptan (pegaso_1, pegaso_3)."
+          }
+        ],
+        "notes": [
+          "No aceptan Blanket AI ni Blanket WOS.",
+          "UIIA no se ofrece."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_6.png",
+            "slide": 6,
+            "section": "Generalidades",
+            "rawText": "Additional insured cuesta $50. No aceptan Blankets AI, no se puede listar otra compañía que sean carriers como AI, si son afiliados/subsidiados deben listarse todos y se cobrará por cada uno de estos los $50.\n-Pueden hacer Waiver of Subrogation con un cargo de $150.00 Aplican las mismas condiciones que para los Additional Insured ↑↑↑↑",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Información General",
+            "rawText": "UIIA: NO Aceptan",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_3.png",
+            "slide": 3,
+            "section": "Inaceptable",
+            "rawText": "Riesgos que necesiten el UIIA filing. (Intermodal Container)",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      },
+      "crossMarketRules": [
+        {
+          "kind": "no_requote",
+          "target": "BOR",
+          "rule": "No se solicitarán ni se aceptarán BORs bajo ninguna circunstancia.",
+          "disposition": "excluded",
+          "note": "Queda eliminado el proceso de BOR para los productos de Pegaso (pegaso_7)."
+        },
+        {
+          "kind": "duplicate_entity",
+          "target": "Cliente gestionado por otro agente",
+          "rule": "Si un cliente se encuentra siendo gestionado por uno de nuestros agentes, dicho cliente quedará bloqueado.",
+          "disposition": "excluded",
+          "note": "Mientras el cliente esté bloqueado, no se emite ni se comparte cotización con ningún otro agente (pegaso_7)."
+        },
+        {
+          "kind": "system_check",
+          "target": "UIIA",
+          "rule": "Riesgos que necesiten el UIIA filing (Intermodal Container) no se aceptan.",
+          "disposition": "excluded",
+          "note": "UIIA excluido (pegaso_1, pegaso_3)."
+        }
+      ],
+      "others": {
+        "notes": [
+          "IFTAS: no requerido (pegaso_1).",
+          "No se hace same day binding (pegaso_1).",
+          "6 unidades en adelante requieren aprobación del reasegurador; mínimo 5 días hábiles (pegaso_1).",
+          "Nota de la lámina 1: casi todo lo que no es aceptable se puede considerar siempre y cuando el cliente esté dispuesto a pagar bastante por la póliza y el reasegurador lo apruebe.",
+          "El DOT debe estar activo (pegaso_6).",
+          "No se postean filings federales en operaciones clasificadas como 'exempt for Hire' (pegaso_6).",
+          "El equipo de ventas debe confirmar siempre: ¿hace IL→IL?, ¿tiene ICC Authority?, ¿requiere Form E? (pegaso_8).",
+          "Suspensiones de licencia son consideradas violaciones menores (pegaso_5).",
+          "Target rate y documentos de binder al momento de recibir FQ (pegaso_1)."
+        ],
+        "raw": [
+          {
+            "file": "pegaso_1.png",
+            "slide": 1,
+            "section": "Información General / A tener en cuenta / Nota",
+            "rawText": "IFTAS: NO Requerido\n-No se hace same day binding.\n-6 unidades en adelante se necesita aprobación del reinsurer. (Tardan mínimo 5 días hábiles)\n-No aceptan Trailer interchange Monoline, Siempre debe ser cotizado con el MTC.\nNota: Casi todo lo que no es aceptable, se puede considerar siempre y cuando el cliente esté dispuesto a pagar bastante por la póliza, y el reinsurer lo apruebe",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_3.png",
+            "slide": 3,
+            "section": "Inaceptable",
+            "rawText": "Inaceptable:\n-No se aceptan riesgos cargando materiales peligrosos (hazardous materials)\n-Mobile homes o house movers.\n-Autos chocados.\n-US Mail\n-Operaciones logging.\n-Carne congelada colgando (Hanging Meat)\n-Chatarra, scrap metals, garbage.\n-Tow trucks.\n-Box trucks, Pick-up trucks u operaciones Hot shot.\n-Riesgos que necesiten el UIIA filing. (Intermodal Container)\n-Remolques dobles o triples.\n-Oversize/Overweight.\n-Cualquier mercancía que requiera más de $1,000,000 de AL.\n-Con GAP de más de 30 días sobre su última póliza es inaceptable, se requiere al menos un año sin cobertura para volverlo a considerar. Excepciones pueden ser revisados con aprobación de Reinsurer.\n-Private property\n-No aceptan negocios con claims abiertos sin reserva, se debe adjuntar Police Report\n-Tanks Trucks\n-Botes\n-Cuentas con más de 75 unidades\n-Drivers con violaciones por drogas o alcohol. (Debe haber pasado 60 meses (5 años) para aceptarlo de nuevo)\n-GL para Towing",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_6.png",
+            "slide": 6,
+            "section": "Generalidades",
+            "rawText": "El DOT debe estar activo.\n-Submissions que tengan General Freight debe desglosar los productos que transporta.\n- La póliza solo se reinstalará 3 veces\n- No postean filings federales en operaciones clasificadas como \"exempt for Hire\".\n- Por pagos en full se puede dar un descuento de 10% siempre y cuando al cliente no se le esté dando ya el máximo de descuentos",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          },
+          {
+            "file": "pegaso_4.png",
+            "slide": 4,
+            "section": "Consideraciones y Requisitos Adicionales",
+            "rawText": "Aspectos inicialmente declinables pero que se pueden reconsiderar bajo aprobación del reasegurador con un sobrecargo de mínimamente, un 100%:\n- GAP en aseguranza por más de 30 días.\n- Dueño con licencia internacional. (Obligatoriamente debe tener 2 años de experiencia)\n- Cantidad de drivers mayor a la cantidad de unidades.\n- Dueño y conductor sin relación familiar. (Para cuentas New Venture) de 20% sobrecargo\n- Open claims sin reserva. (Se debe adjuntar reporte policial para comprobar culpabilidad)\n- Póliza anterior cancelada por underwriting reasons. (La noticia debe especificar por qué se canceló)\n- Dueño con licencia de un estado diferente al base o que no esté adyacente.\n- Vehículos que pesen menos de 19,500 libras.\n\nAspectos que bajo ninguna circunstancia pueden ser reconsideradas:\n- Private Property (A no ser de que sea DSG, Cement) o cualquier autoridad diferente a Auth. For Hired.\n- Hazmat.\n- Drivers menores de edad. (21 años)\n- Drivers con menos de 2 años de experiencia para New Ventures",
+            "capturedAt": "2025-12-01",
+            "version": "02"
+          }
+        ]
+      }
+    }
+  ],
+  "markets": [
+    {
+      "slug": "nexus-pegaso-rrg",
+      "displayName": "Pegaso RRG — Gold American Risks DBA Nexus Risk Management",
+      "mga": "nexus-risk-management",
+      "carrier": "pegaso-rrg",
+      "isDirect": false,
+      "program": {
+        "name": "Pegaso RRG"
+      },
+      "guidelineSets": [
+        "nexus-pegaso-rrg"
+      ],
+      "mgaGeneralSet": null,
+      "amBestRating": "Non-Rated",
+      "admittedStatus": "non_admitted",
+      "responseTime": "24 - 48 hrs",
+      "status": "active",
+      "capturedAt": "2025-12-01",
+      "sourceVersion": "02",
+      "prefilterVersion": 1,
+      "needsReview": true,
+      "reviewNotes": [
+        "Box truck / straight truck: lámina 2 los acepta clase 6,7 y lámina 3 los excluye. Quedan caso por caso.",
+        "Gap mayor a 30 días: lámina 2, 3 y 4 no coinciden; no se descarta duro.",
+        "Household goods/movers: lámina 2 acepta bodega-a-bodega no residencial; lámina 3 y 7 lo excluyen/limitan. Queda caso por caso y sin GL.",
+        "Illinois: IL→IL, ICC Authority o Form E obligan a carrier admitido; el RRG no aplica.",
+        "No hay primas promedio en la base; las tasas de la lámina 6 no son cotizaciones."
+      ],
+      "prefilter": {
+        "states": [
+          "TX",
+          "CA",
+          "AZ",
+          "CO",
+          "FL",
+          "NV",
+          "NM",
+          "AL",
+          "IL"
+        ],
+        "statesMode": "listed",
+        "excludedStates": [],
+        "yearsInBusiness": {
+          "min": 0,
+          "max": null,
+          "newBusiness": "accepted",
+          "noLapse": false,
+          "preferredMin": null
+        },
+        "units": {
+          "min": null,
+          "max": 75,
+          "trailersMax": null,
+          "maxWithTrailers": null
+        },
+        "operationRadius": {
+          "unlimitedAllowed": true,
+          "minMiles": null,
+          "maxMiles": null,
+          "localAllowed": true,
+          "intermediateAllowed": true,
+          "longHaulAllowed": true,
+          "intrastateAllowed": null,
+          "interstateRequired": false
+        },
+        "commodities": {
+          "allowAny": true,
+          "accepted": [
+            "GENERAL_FREIGHT",
+            "REEFER_GOODS",
+            "WATER",
+            "AMAZON_PACKAGES",
+            "SAND_GRAVEL",
+            "DIRT",
+            "FRAC_SAND",
+            "AGGREGATES",
+            "GRAIN",
+            "LIVESTOCK",
+            "ASPHALT",
+            "AGRICULTURAL",
+            "DEBRIS",
+            "AUTOS_NEW",
+            "AUTOS_USED",
+            "CEMENT",
+            "DSG",
+            "LUMBER"
+          ],
+          "excluded": [
+            "HAZMAT",
+            "EXPLOSIVES",
+            "CHEMICALS",
+            "MOBILE_HOMES",
+            "AUTOS_SCRAP",
+            "SCRAP_METAL",
+            "RECYCLE_METAL",
+            "GARBAGE_REFUSE",
+            "OVERSIZE_OVERWEIGHT",
+            "BOATS",
+            "TIMBER_LOGS"
+          ],
+          "caseByCase": [
+            "HOUSEHOLD_GOODS"
+          ],
+          "note": "Lista preferida, no cerrada. Hanging meat y autos chocados excluidos; household goods bodega-a-bodega caso por caso; cualquier mercancía que requiera >$1,000,000 de AL no se acepta."
+        },
+        "operationTypes": {
+          "allowAny": true,
+          "accepted": [
+            "FOR_HIRE",
+            "OWNER_OPERATOR",
+            "LOCAL",
+            "INTERMEDIATE",
+            "LONG_HAUL",
+            "INTERSTATE",
+            "INTRASTATE",
+            "AUTO_HAULER",
+            "MIXERS",
+            "LIVESTOCK",
+            "GRAIN",
+            "SAND_GRAVEL",
+            "FRAC_SAND",
+            "CONSTRUCTION_DEBRIS",
+            "OILFIELD",
+            "TEAM_DRIVING"
+          ],
+          "excluded": [
+            "HAZMAT",
+            "MOBILE_HOME",
+            "US_MAIL",
+            "INTERMODAL",
+            "OVERSIZE_OVERWEIGHT",
+            "GARBAGE_WASTE",
+            "TOWING",
+            "REPOSSESSION",
+            "HOTSHOT",
+            "LOGGING"
+          ],
+          "caseByCase": [
+            "HOUSEHOLD_GOODS",
+            "PRIVATE_CARRIER"
+          ],
+          "note": "Private property queda excluida salvo DSG/Cement y sin autoridad distinta a For Hire; household goods caso por caso. Auto haulers y owner operators aceptados; team driving con sobrecargo 170%."
+        },
+        "unitTypes": {
+          "allowAny": true,
+          "accepted": [
+            "TRACTOR",
+            "MIXER"
+          ],
+          "excluded": [
+            "PICKUP",
+            "HOTSHOT_RIG",
+            "TOW_FLATBED",
+            "TOW_ROLLBACK",
+            "TOW_HOOK_CHAIN",
+            "TOW_TILT_BED",
+            "WRECKER",
+            "MOBILE_HOME_TOTTER",
+            "TANKER",
+            "DOUBLES_TRIPLES",
+            "TRIPLE_TRACTOR_TRAILER"
+          ],
+          "caseByCase": [
+            "BOX_TRUCK",
+            "STRAIGHT_TRUCK"
+          ],
+          "note": "Truck/tractors clase 6 en adelante. Box/straight truck caso por caso por contradicción entre láminas 2 y 3. Pickups, hot shot, grúas, casas móviles, tank trucks y dobles/triples excluidos."
+        },
+        "trailerTypes": {
+          "allowAny": true,
+          "accepted": [
+            "TRAILER",
+            "DRY_VAN",
+            "REEFER",
+            "FLATBED",
+            "HOPPER_BOTTOM",
+            "PNEUMATIC_TRAILER",
+            "BELLY_DUMP"
+          ],
+          "excluded": [
+            "DOUBLES_TRIPLES",
+            "TRIPLE_TRACTOR_TRAILER",
+            "TANKER"
+          ],
+          "caseByCase": [],
+          "note": "Reefer con Reefer Breakdown requiere inspección de carrocería y control de temperatura."
+        },
+        "vehicleAge": {
+          "maxYears": 35,
+          "minModelYear": null,
+          "reviewOverYears": 20
+        },
+        "gvwLbs": {
+          "min": null,
+          "max": null
+        },
+        "annualMileagePerUnitMax": null,
+        "lossHistory": {
+          "lossRatioMaxPct": 50,
+          "noLossesYears": null
+        },
+        "coverages": {
+          "offered": [
+            "AL",
+            "GL",
+            "UM_UIM",
+            "PIP",
+            "MTC",
+            "TI",
+            "MEDPAY"
+          ],
+          "notOffered": [],
+          "monolineAllowed": null,
+          "monolineNotAllowed": [
+            "TI"
+          ],
+          "requiresWith": [
+            {
+              "coverage": "TI",
+              "needs": "MTC"
+            }
+          ]
+        },
+        "additionalContracts": {
+          "offered": [
+            "ADDITIONAL_INSURED",
+            "WAIVER_OF_SUBROGATION"
+          ],
+          "blanketOffered": [],
+          "blanketNotOffered": [
+            "ADDITIONAL_INSURED",
+            "WAIVER_OF_SUBROGATION"
+          ],
+          "notOffered": [
+            "UIIA"
+          ]
+        },
+        "drivers": {
+          "minAge": 21,
+          "maxAge": null,
+          "reviewUnderAge": null,
+          "reviewOverAge": 65,
+          "reviewUnderCdlYears": 2,
+          "minCdlYears": 0.5,
+          "usLicenseRequired": false,
+          "baseStateLicenseRequired": false,
+          "mexican": "case_by_case",
+          "maxMexicanPct": null,
+          "mexicanStates": [],
+          "mexicanNoCoverageStates": [],
+          "international": "accepted",
+          "maxInternationalPct": null,
+          "outOfStateLicense": "accepted",
+          "ownerMustDrive": false,
+          "ownerExcludable": "excluded",
+          "maxMinor36m": 3,
+          "maxMajor36m": 2,
+          "maxAccidents36m": 1,
+          "maxAlerts": null,
+          "unsafeAlertDecline": false,
+          "issScoreMax": null
+        },
+        "stateRules": [
+          {
+            "states": [
+              "IL"
+            ],
+            "note": "Si hace IL→IL, tiene ICC Authority o requiere Form E, el paper no admitido/RRG no aplica y la póliza debe emitirse con carrier admitido en Illinois (pegaso_8)."
+          }
+        ],
+        "reviewFlags": [
+          "new_venture_1_a_4_unidades",
+          "new_venture_drivers_2_anos_cdl_sin_excepciones",
+          "new_venture_drivers_mayores_de_23",
+          "new_venture_work_history_o_inspeccion_o_psp",
+          "new_venture_max_3_unidades_adicionales_en_vigencia",
+          "gap_mas_30_dias_reconsiderable_100pct_o_6_meses_como_nuevo_negocio",
+          "drivers_mas_que_unidades_reconsiderable_100pct",
+          "owner_licencia_internacional_reconsiderable_100pct",
+          "owner_licencia_fuera_del_estado_o_no_adyacente_reconsiderable_100pct",
+          "vehiculos_menos_19500_lbs_reconsiderable_100pct",
+          "poliza_cancelada_por_underwriting_reconsiderable_100pct",
+          "open_claims_sin_reserva_reporte_policial",
+          "multiple_strikes_losses_mvr_cab_alerts_no_aceptan",
+          "dui_drogas_alcohol_60_meses",
+          "team_driving_sobrecargo_170pct",
+          "household_goods_contradiccion_laminas_2_3_y_7",
+          "box_truck_contradiccion_laminas_2_y_3",
+          "il_icc_authority_form_e_confirmar",
+          "general_freight_desglose_productos",
+          "exempt_for_hire_sin_filings_federales",
+          "reefer_breakdown_inspeccion_carroceria_temperatura",
+          "escuela_de_conductores_1_ano_experiencia",
+          "loss_runs_a_lossruns_pegaso_nexusriskmarket_com",
+          "no_hay_precios_promedio_en_la_base",
+          "mexican_license_sobrecargo_2_anos_experiencia",
+          "internacional_auto_reporte_accidentes_violaciones"
+        ],
+        "conditionalRules": [
+          {
+            "underYears": 1,
+            "unitsOver": 4,
+            "effect": "excluded",
+            "note": "Pegaso (pegaso_2): nuevos negocios de 1 a 4 unidades; más de 4 no es aceptable."
+          },
+          {
+            "underYears": 1,
+            "cdlYearsUnder": 2,
+            "effect": "excluded",
+            "note": "Pegaso (pegaso_2, pegaso_4): drivers de new ventures con 2 años de CDL sin excepciones."
+          },
+          {
+            "underYears": 1,
+            "driverAgeUnder": 24,
+            "effect": "excluded",
+            "note": "Pegaso (pegaso_2): en new ventures los drivers deben ser mayores de 23 años."
+          },
+          {
+            "unitsOverDrivers": true,
+            "effect": "excluded",
+            "note": "Pegaso (pegaso_1): el número de drivers debe ser igual al número de unidades; más unidades que drivers no se acepta."
+          },
+          {
+            "states": [
+              "IL"
+            ],
+            "interstate": false,
+            "effect": "excluded",
+            "note": "Pegaso (pegaso_8): si hace IL→IL, tiene ICC Authority o requiere Form E, el paper no admitido/RRG no aplica."
+          },
+          {
+            "operationTypes": [
+              "PRIVATE_CARRIER"
+            ],
+            "unless": {
+              "commodities": [
+                "DSG",
+                "CEMENT"
+              ]
+            },
+            "effect": "excluded",
+            "note": "Pegaso (pegaso_4): Private Property no se reconsidera salvo que sea DSG (tierra, arena y grava) o Cement."
+          },
+          {
+            "operationTypes": [
+              "PRIVATE_CARRIER"
+            ],
+            "removesCoverages": [
+              "GL"
+            ],
+            "effect": "case_by_case",
+            "note": "Pegaso GL (pegaso_7): Private Property es riesgo inaceptable para GL."
+          },
+          {
+            "operationTypes": [
+              "HOUSEHOLD_GOODS"
+            ],
+            "commodities": [
+              "HOUSEHOLD_GOODS"
+            ],
+            "removesCoverages": [
+              "GL"
+            ],
+            "effect": "case_by_case",
+            "note": "Pegaso GL (pegaso_7): Household Movers / Household Goods es riesgo inaceptable para GL."
+          },
+          {
+            "lossRatioOver": 50,
+            "effect": "excluded",
+            "note": "Pegaso (pegaso_1): más del 50% de loss ratio no es aceptable."
+          },
+          {
+            "unitsOver": 5,
+            "effect": "case_by_case",
+            "note": "Pegaso (pegaso_1): de 6 unidades en adelante se necesita aprobación del reasegurador (mínimo 5 días hábiles)."
+          },
+          {
+            "unitTypes": [
+              "BOX_TRUCK"
+            ],
+            "licenseClassBelow": "B",
+            "effect": "excluded",
+            "note": "Pegaso (pegaso_2): en box trucks el driver debe tener licencia comercial mínimo clase B."
+          },
+          {
+            "coverageLapse": true,
+            "effect": "case_by_case",
+            "note": "Pegaso (pegaso_2, 3, 4): gap de hasta 30 días se acepta; con más, solo con aprobación del reasegurador y sobrecargo mínimo de 100%. Confirmar cuántos días fue."
+          },
+          {
+            "gvwUnder": 19500,
+            "effect": "case_by_case",
+            "note": "Pegaso (pegaso_4): unidades de menos de 19,500 lbs solo con aprobación del reasegurador y sobrecargo mínimo de 100%."
+          },
+          {
+            "driversOverUnits": true,
+            "effect": "case_by_case",
+            "note": "Pegaso (pegaso_4): más drivers que unidades solo con aprobación del reasegurador y sobrecargo mínimo de 100%."
+          },
+          {
+            "drugAlcoholUnderMonths": 60,
+            "effect": "excluded",
+            "note": "Pegaso (pegaso_3): violaciones por drogas o alcohol deben tener 60 meses (5 años) o más."
+          }
+        ]
+      }
+    }
+  ]
+}
