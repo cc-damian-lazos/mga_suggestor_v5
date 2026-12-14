@@ -243,11 +243,12 @@ Se aplicaron las secciones 1 a 3 de esta auditoría que seguían pendientes. Cad
 
 | Tema | Cómo quedó |
 |---|---|
-| Canal AmWINS, "new venture" | Menos de 2 años (`amwins_6`: "0-2 años"): solo tractor, más de 500 millas, sin auto hauler ni dump |
-| NICO, licencias internacionales | `amwins_1`: "solo uno de 4 o 5 drivers" → máximo 25% |
+| New venture | **Confirmado (2026-12-14)**: cero años completos. Canal: solo tractor y más de 500 millas aplican con menos de 1 año |
+| NICO, licencias internacionales | **Confirmado (2026-12-14)**: máximo 25% |
+| Northland AmWINS, dumps en OK, NM, TX y AR | **Confirmado (2026-12-14)**: sin pérdidas ni lapsos 36 meses, drivers 25+, clase B mínimo |
 | Northland AmWINS, dumps fuera de OK, NM, AR y TX | "revisar" |
 | Northland small fleet, pickups en TX, WA, FL, GA, NJ | "revisar" (`rps_16` contra `rps_2`) |
-| "Straight trucks" y box trucks (IAT, Berkley SBS) | **Confirmado**: un box truck cuenta como straight truck. IAT los descarta, Berkley SBS los acepta |
+| "Straight trucks" y box trucks | **Confirmado (2026-12-14)**: son sinónimos en todos los markets y dan el mismo resultado |
 
 Siguen sin cargarse: opciones de la sección 4 (no existen como market) y los datos de la sección 5
 (límite pedido, alertas CAB, datos solo del owner).

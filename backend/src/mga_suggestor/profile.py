@@ -36,6 +36,8 @@ class PerfilConductores(_Base):
     youngestAge: int | None = Field(None, ge=14, le=100, description="Edad del conductor más joven")
     oldestAge: int | None = Field(None, ge=14, le=100, description="Edad del conductor de mayor edad")
     minCdlYears: float | None = Field(None, ge=0, description="Años con CDL del conductor con menos experiencia")
+    lowestLicenseClass: Literal["A", "B", "C"] | None = Field(
+        None, description="Clase de licencia comercial más baja entre los conductores (A es la más alta)")
     mexicanLicense: bool | None = Field(None, description="¿Algún conductor con licencia mexicana?")
     mexicanLicensePct: float | None = Field(None, ge=0, le=100, description="% de conductores con licencia mexicana")
     internationalLicense: bool | None = Field(None, description="¿Algún conductor con licencia internacional (no MX, no US)?")
@@ -60,7 +62,7 @@ class PerfilRiesgo(_Base):
     # experiencia
     yearsInBusiness: float | None = Field(None, ge=0, description="Años operando (bajo su autoridad)")
     newVenture: bool | None = Field(
-        None, description="¿Es new venture? Si no se indica, se asume new venture cuando yearsInBusiness < 1")
+        None, description="¿Es new venture (nuevo negocio, cero años completos)? Si se dan los años, mandan los años")
     coverageLapse: bool | None = Field(None, description="¿Tuvo lapso (periodo sin seguro) reciente?")
 
     # tamaño
@@ -97,11 +99,10 @@ class PerfilRiesgo(_Base):
     drivers: PerfilConductores | None = None
 
     def is_new_venture(self) -> bool | None:
-        if self.newVenture is not None:
-            return self.newVenture
+        """New venture = nuevo negocio = cero años completos. Si se saben los años, mandan sobre la casilla."""
         if self.yearsInBusiness is not None:
             return self.yearsInBusiness < 1
-        return None
+        return self.newVenture
 
     def missing_critical(self) -> list[str]:
         """Datos mínimos para una primera búsqueda útil que el vendedor aún no dio."""

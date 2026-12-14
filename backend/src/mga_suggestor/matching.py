@@ -314,6 +314,7 @@ _NUMERICAS = (
     ("majorOver", lambda p: p.drivers and p.drivers.maxMajorViolations36m, "mayor", "violaciones mayores"),
     ("accidentsOver", lambda p: p.drivers and p.drivers.maxAccidents36m, "mayor", "accidentes"),
     ("modelYearBefore", lambda p: p.oldestModelYear, "menor", "año-modelo de la unidad más vieja"),
+    ("lossFreeYearsUnder", lambda p: p.yearsWithoutLosses, "menor", "años sin pérdidas"),
 )
 
 
@@ -345,6 +346,9 @@ def _condiciones(r: dict, p: PerfilRiesgo, today: date) -> list[tuple[str, bool 
     if r.get("vehicleAgeOver") is not None:
         y = p.oldestModelYear
         out.append(("año-modelo de la unidad más vieja", None if y is None else today.year - y > r["vehicleAgeOver"]))
+    if r.get("licenseClassBelow"):
+        x = p.drivers.lowestLicenseClass if p.drivers else None   # A es la más alta: "C" queda por debajo de "B"
+        out.append(("clase de licencia", None if x is None else x > r["licenseClassBelow"]))
     if r.get("unitsOverDrivers"):
         n = p.drivers.count if p.drivers else None
         out.append(("número de unidades y de conductores",
@@ -594,6 +598,22 @@ def _conductores(pf, p: PerfilRiesgo, H: _H) -> None:
 
 # ---------------------------------------------------------------- silencios
 
+# Nombres distintos para el mismo vehículo (confirmado por la agencia): deben dar el mismo resultado.
+_UNIDADES_SINONIMAS = {"BOX_TRUCK": "STRAIGHT_TRUCK"}
+
+
+def _unificar_unidades(x, clave: str = ""):
+    """Copia de la ficha con un solo nombre por vehículo en todas sus listas `unitTypes`."""
+    if isinstance(x, dict):
+        dentro_de_unidades = clave == "unitTypes"
+        return {k: _unificar_unidades(v, clave if dentro_de_unidades else k) for k, v in x.items()}
+    if isinstance(x, list):
+        if clave == "unitTypes":
+            return list(dict.fromkeys(_UNIDADES_SINONIMAS.get(v, v) for v in x))
+        return [_unificar_unidades(v, clave) for v in x]
+    return x
+
+
 def _rasgo(op="", carga="", unidad="", trailer="") -> dict[str, set[str]]:
     return {"operationTypes": set(op.split()), "commodities": set(carga.split()),
             "unitTypes": set(unidad.split()), "trailerTypes": set(trailer.split())}
@@ -617,7 +637,7 @@ _RASGOS = {
     "basura / escombros": _rasgo(op="GARBAGE_WASTE CONSTRUCTION_DEBRIS", carga="GARBAGE_REFUSE DEBRIS"),
     "oilfield": _rasgo(op="OILFIELD FRACKING"),
     "reparto / última milla": _rasgo(op="AMAZON_DELIVERY LAST_MILE COURIER APP_BASED", carga="AMAZON_PACKAGES"),
-    "box trucks": _rasgo(unidad="BOX_TRUCK"),
+    "box / straight trucks": _rasgo(unidad="STRAIGHT_TRUCK"),
     "pickups": _rasgo(unidad="PICKUP DUALLY"),
     "cargo vans": _rasgo(unidad="CARGO_VAN"),
     "RVs": _rasgo(op="RV_TRAVEL_TRAILER", carga="RV_TRAVEL_TRAILER"),
@@ -670,7 +690,8 @@ def _silencios(pf, p: PerfilRiesgo, H: _H) -> None:
 
 def evaluar(market: dict[str, Any], perfil: PerfilRiesgo, carrier_licensed_states: list[str] | None = None,
             today: date | None = None) -> Evaluacion:
-    pf = market.get("prefilter") or {}
+    pf = _unificar_unidades(market.get("prefilter") or {})
+    perfil = perfil.model_copy(update=_unificar_unidades({"unitTypes": list(perfil.unitTypes)}))
     today = today or date.today()
     variantes = [v for v in pf.get("stateVariants") or [] if perfil.state in (v.get("states") or [])]
     for v in variantes:

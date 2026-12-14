@@ -50,7 +50,9 @@ def test_missing_critical_and_new_venture():
     assert len(p.missing_critical()) == 4
     assert p.is_new_venture() is None
     assert PerfilRiesgo(state="TX", yearsInBusiness=0.5).is_new_venture() is True
-    assert PerfilRiesgo(state="TX", yearsInBusiness=0.5, newVenture=False).is_new_venture() is False
+    # los años mandan: con meses de experiencia sigue siendo nuevo negocio, diga lo que diga la casilla
+    assert PerfilRiesgo(state="TX", yearsInBusiness=0.5, newVenture=False).is_new_venture() is True
+    assert PerfilRiesgo(state="TX", yearsInBusiness=1.5, newVenture=True).is_new_venture() is False
 
 
 # ---------------------------------------------------------------- evaluador

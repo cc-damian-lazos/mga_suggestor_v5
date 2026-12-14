@@ -54,6 +54,10 @@ Capas, de general a específica, en `markets[].guidelineSets`:
 
 ## 4. Precedencia
 
+**Regla principal:** las definiciones de la agencia son la **norma estándar del mercado** (p. ej. qué es un new
+venture). Si los guidelines de una compañía aclaran algo distinto, así es como ella está dispuesta a considerarlo:
+**prevalece su texto**, solo para esa compañía.
+
 1. **Lo específico puede anteponerse a lo general**, solo si el texto del appointment, carrier o programa
    lo dice. Ejemplo: la MGA dice una cosa y la lámina de Nirvana dice otra → manda la de Nirvana.
 2. **Lo que el market no menciona de las reglas generales, se hereda.** El silencio no es una excepción.
@@ -91,6 +95,10 @@ Capas, de general a específica, en `markets[].guidelineSets`:
 | "Dumps: driver mínimo 25 años" | `conditionalRules` con `driverAgeUnder` + operación |
 | "Pickups de máximo 6 años" / "modelo 2010 o más nuevo" | `conditionalRules` con `vehicleAgeOver` / `modelYearBefore` |
 | "New ventures: máximo 1 violación mayor" | `conditionalRules` con `underYears` + `majorOver` |
+| "New ventures..." sin decir años | `conditionalRules` con `underYears: 1` |
+| "Sin pérdidas en los últimos 36 meses" (para una operación) | `conditionalRules` con `lossFreeYearsUnder: 3` + operación |
+| "Licencia mínimo clase B" | `conditionalRules` con `licenseClassBelow: "B"` |
+| "Sin lapso de cobertura" (para todo el market) | `yearsInBusiness.noLapse` |
 | "Drivers de 21–22 someter a consideración" | `drivers.minAge` + `reviewUnderAge` (igual `reviewOverAge`, `reviewUnderCdlYears`) |
 | "Solo NTL/APD pueden ser new venture" | `conditionalRules` con `coveragesBeyond` |
 | "No es posible cotizar Monoline Trailer Interchange" | `coverages.monolineNotAllowed` |
@@ -107,8 +115,10 @@ Equivalencias y trampas:
 - **MTC y cargo** son la misma cobertura. **Cargo van** es un vehículo, no una cobertura.
 - Un **tipo de trailer** (dry van, reefer, flatbed) no es un tipo de unidad. Si el market los lista, la
   unidad que los jala (`TRACTOR`) también va en `unitTypes.accepted`.
-- Un **box truck cuenta como straight truck** (confirmado por la agencia para IAT y Berkley SBS): si el texto acepta o
-  excluye straight trucks, anota también `BOX_TRUCK`, salvo que el mismo texto trate los box trucks aparte.
+- **Box truck y straight truck son sinónimos** (confirmado por la agencia, para todos los markets): tienen que dar
+  siempre el mismo resultado. El buscador los trata como un solo vehículo (`_UNIDADES_SINONIMAS` en `matching.py`),
+  así que basta anotar la palabra que use el texto. No los pongas uno en `accepted` y el otro en `excluded`: si una
+  lámina dice "en este programa sí se aceptan box trucks", quita también `STRAIGHT_TRUCK` de `excluded`.
 - Un tope escrito bajo una operación (dumps) es de esa operación, no del market entero.
 
 ## 6. Qué descarta, qué queda para revisar y qué es "alternativo"
@@ -136,9 +146,18 @@ Equivalencias y trampas:
 
 **Rasgos sensibles** (`_RASGOS` en `backend/src/mga_suggestor/matching.py`): hotshot, dumps, auto hauler,
 mudanzas, hazmat y combustible, pasajeros, grúas, ganado, logging, sobredimensionada, casas móviles,
-basura, oilfield, última milla, box trucks, pickups, cargo vans, RVs. Para que un market sea opción para
-un cliente con uno de estos rasgos, su ficha tiene que **mencionarlo** (aceptado, excluido o caso por
-caso). Si el texto dice que lo toma, anótalo en `accepted`.
+basura, oilfield, última milla, box / straight trucks, pickups, cargo vans, RVs. Para que un market sea opción
+para un cliente con uno de estos rasgos, su ficha tiene que **mencionarlo** (aceptado, excluido o caso por
+caso). Si el texto dice que lo toma, anótalo en `accepted`. Esto vale también cuando el guideline no menciona
+**ningún** tipo de unidad.
+
+Especificaciones por vehículo:
+
+| Vehículo | Si el guideline no lo menciona |
+|---|---|
+| Tractor | El market sigue siendo opción (es la unidad normal de trucking) |
+| Box truck / straight truck | "alternativo" |
+| Pickup, dually, cargo van, hotshot, dump, grúa, bus | "alternativo" |
 
 ### `requiresAny`
 
@@ -153,7 +172,8 @@ caso). Si el texto dice que lo toma, anótalo en `accepted`.
   "note": "AmWINS (general): FL y LA exigen operación interestatal" }
 ```
 
-Condiciones (se unen con **Y**): `states`, `underYears`, `unitsUnder`, `unitsOver`, `unitsOverDrivers`,
+Condiciones (se unen con **Y**): `states`, `underYears`, `lossFreeYearsUnder`, `licenseClassBelow`,
+`unitsUnder`, `unitsOver`, `unitsOverDrivers`,
 `lossRatioOver`, `radiusMilesOver`, `radiusMilesUnder`, `interstate`, `limitedRadius`, `ownerDrives`,
 `ownerExcluded`, `driverAgeUnder`, `cdlYearsUnder`, `minorOver`, `majorOver`, `accidentsOver`,
 `vehicleAgeOver`, `modelYearBefore`, `coveragesBeyond`. Las listas `unitTypes`, `trailerTypes`,
@@ -181,9 +201,14 @@ Generales:
 
 - Si los guidelines no aclaran algo que podría descartar al cliente, no se presenta como opción.
 - Una restricción escrita "para new ventures" solo afecta a new ventures.
+- **New venture y nuevo negocio son sinónimos: cero años completos de experiencia.** Un cliente con meses de
+  experiencia todavía es nuevo negocio. Si el perfil trae años, mandan sobre la casilla `newVenture`.
+  Es la norma estándar (sección 4). **RPS** la define distinto, "menos de 2 años" (`rps_1`), y sus reglas usan
+  `underYears: 2`. Igual con los rangos que Canal escribe para una regla (`amwins_6`: "1 año o menos" y "0-2 años").
 - Ante un filtro dudoso, sugerir comparar con los guidelines o consultar a un Analista de QC.
 - La respuesta al vendedor lleva: resumen del cliente, compañías que sí pueden cotizar, con quién empezar
-  (cuando haya precios promedio en la base; hoy no se inventan) y cuántos alternativos hay.
+  (primero quien cubre todas las coberturas pedidas y tiene menos condiciones pendientes; todavía no hay precios
+  promedio en la base y no se inventan) y cuántos alternativos hay.
 - La agencia solo vende en los estados de `agencia.json`.
 
 Específicas (no generalizar sin preguntar):
@@ -192,7 +217,7 @@ Específicas (no generalizar sin preguntar):
 |---|---|
 | RPS general | Los new ventures se aceptan bajo revisión (`rps_13`, `rps_14`), salvo los carriers que exigen años |
 | Canal AmWINS | Con 1 año o menos no hay hotshot, auto hauler ni pickups; pickups sin esas operaciones: 3+ años |
-| Canal AmWINS | Box trucks: no se aceptan (no tienen sección propia, como sí las pickups y dumps) |
+| Canal AmWINS | Box trucks y straight trucks: no se aceptan (no tienen sección propia, como sí las pickups y dumps) |
 | Canal AmWINS | Los requisitos de `amwins_7` son solo para dumps. "Arkansas (AK)" es Arkansas (AR) |
 | Nirvana AmWINS | Solo flotas de 11+ unidades |
 | Parkwood | "New Ventures 0–36 meses" es una regla para new ventures, no el límite del programa |
@@ -200,6 +225,10 @@ Específicas (no generalizar sin preguntar):
 | Progressive | 100 millas define a un expediter; no es requisito de flotas |
 | NICO RPS TX | `rps_5` solo indica dónde es competitivo |
 | NICO AmWINS | Cargo vans: solo NICO; en los demás carriers de AmWINS, "revisar" |
+| NICO AmWINS | Licencias internacionales: máximo 25 % ("solo uno de 4 o 5 drivers") |
+| Northland AmWINS | Dumps en OK, NM, TX y AR: sin pérdidas ni lapsos en 36 meses, drivers de 25+ y licencia mínimo clase B |
+| Northland AmWINS | Dumps fuera de OK, NM, TX y AR: "revisar" (aceptado por ahora, 2026-12-14) |
+| Northland small fleet RPS | Pickups en TX, WA, FL, GA y NJ: "revisar" (`rps_16` contra `rps_2`; aceptado por ahora, 2026-12-14) |
 
 ## 8. Estados
 
@@ -233,7 +262,7 @@ Específicas (no generalizar sin preguntar):
    .venv/bin/mga-load --dry-run
    ```
 7. Probar al menos un cliente que **deba pasar** y uno que **deba ser rechazado** por cada regla nueva
-   (`tests/test_casos.py`).
+   (una fila por regla en `tests/test_reglas_texto.py`).
 8. Cargar y probar:
    ```bash
    .venv/bin/mga-load

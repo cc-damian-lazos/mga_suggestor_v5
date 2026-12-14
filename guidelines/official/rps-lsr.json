@@ -628,7 +628,7 @@
         "raw": [
           { "file": "rps_8.png", "slide": 8, "section": "A tener en cuenta", "rawText": "-Negocios con experiencia y que tengan entre 1-15 unidades." },
           { "file": "rps_8.png", "slide": 8, "section": "A tener en cuenta", "rawText": "-Todas las unidades deben ser propias del negocios y operar en los Estados Unidos.\n-Trucks del año 2000 o más nuevos." },
-          { "file": "rps_15.png", "slide": 15, "section": "En este programa sí se aceptan", "rawText": "Box Trucks\nIntermodal (solo en Texas)" }
+          { "file": "rps_15.png", "slide": 15, "section": "En este programa sí se aceptan", "rawText": "Box Trucks\nIntermodal (solo en Texas)", "ambiguityNote": "Aclaración de la agencia (2026-12-14): box truck y straight truck son lo mismo; este programa acepta ambos." }
         ]
       },
       "drivers": { "minCdlYears": 2, "notes": ["Todos los drivers mínimo 2 años de experiencia con CDL y 2 años en el negocio"], "raw": [ { "file": "rps_8.png", "slide": 8, "section": "A tener en cuenta", "rawText": "-Todos los drivers deben tener mínimo 2 años de experiencia con CDL y 2 años en el negocio" } ] },
@@ -2317,7 +2317,7 @@
         "operationRadius": { "unlimitedAllowed": false, "minMiles": null, "maxMiles": null, "localAllowed": null, "intermediateAllowed": null, "longHaulAllowed": null, "intrastateAllowed": false, "interstateRequired": false },
         "commodities": { "allowAny": true, "accepted": [], "excluded": ["LIVESTOCK", "HAZMAT", "MOBILE_HOMES", "OVERSIZE_OVERWEIGHT"], "caseByCase": [], "note": "Hereda las exclusiones de Canal (rps_15)" },
         "operationTypes": { "allowAny": true, "accepted": ["INTERMODAL"], "excluded": ["HOTSHOT", "DUMP", "AUTO_HAULER", "TANKER", "MOBILE_HOME", "OVERSIZE_OVERWEIGHT", "LIVESTOCK", "HAZMAT"], "caseByCase": [], "note": "Hereda las exclusiones de Canal salvo lo que Test Drive sí acepta: Box Trucks e Intermodal (Intermodal solo en TX)" },
-        "unitTypes": { "allowAny": true, "accepted": ["BOX_TRUCK"], "excluded": ["STRAIGHT_TRUCK", "HOTSHOT_RIG", "DUMP_TRUCK", "TANKER", "MOBILE_HOME_TOTTER"], "caseByCase": [], "note": "Test Drive acepta Box Trucks; Intermodal solo TX" },
+        "unitTypes": { "allowAny": true, "accepted": ["BOX_TRUCK", "STRAIGHT_TRUCK"], "excluded": ["HOTSHOT_RIG", "DUMP_TRUCK", "TANKER", "MOBILE_HOME_TOTTER"], "caseByCase": [], "note": "Test Drive acepta Box Trucks; Intermodal solo TX" },
         "trailerTypes": { "allowAny": true, "accepted": [], "excluded": [], "caseByCase": [], "note": "" },
         "vehicleAge": { "maxYears": null, "minModelYear": 2000 },
         "gvwLbs": { "min": null, "max": null },

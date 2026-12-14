@@ -2245,6 +2245,23 @@
                   "null"
                 ]
               },
+              "lossFreeYearsUnder": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "licenseClassBelow": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "A",
+                  "B",
+                  null
+                ]
+              },
               "unitsOverDrivers": {
                 "type": [
                   "boolean",

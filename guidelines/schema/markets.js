@@ -62,6 +62,8 @@ const PfConditionalRuleSchema = new Schema({
   lossRatioOver: { type: Number },     // loss ratio mayor que N %
   radiusMilesOver: { type: Number },   // opera a más de N millas
   radiusMilesUnder: { type: Number },  // opera a menos de N millas
+  lossFreeYearsUnder: { type: Number }, // menos de N años seguidos sin pérdidas
+  licenseClassBelow: { type: String, enum: ['A', 'B'] }, // algún conductor con licencia inferior a esta clase
   unitsOverDrivers: { type: Boolean }, // más unidades de potencia que conductores
   driverAgeUnder: { type: Number },    // el conductor más joven tiene menos de N años
   cdlYearsUnder: { type: Number },     // algún conductor con menos de N años de CDL

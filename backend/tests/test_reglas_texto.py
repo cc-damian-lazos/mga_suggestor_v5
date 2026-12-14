@@ -87,6 +87,16 @@ CASOS = [
     ('nico 60% mexicanos', 'amwins-nico', 'descartado', {'state': 'TX', 'drivers': {'mexicanLicense': True, 'mexicanLicensePct': 60}}),
     ('progressive solo TI', 'progressive-direct', 'descartado', {'state': 'TX', 'requestedCoverages': ['TI']}),
     ('progressive 3 unidades 2 drivers', 'progressive-direct', 'descartado', {'state': 'TX', 'powerUnits': 3, 'drivers': {'count': 2}}),
+    ('canal straight = box truck', 'amwins-canal', 'descartado', {'state': 'TX', 'unitTypes': ['STRAIGHT_TRUCK']}),
+    ('test drive acepta straight', 'rps-canal-test-drive', 'elegible|revisar', {'state': 'TX', 'unitTypes': ['STRAIGHT_TRUCK'], 'yearsInBusiness': 1, 'powerUnits': 1}),
+    ('canal 1 año ya no es new venture', 'amwins-canal', 'elegible|revisar', {'state': 'TX', 'unitTypes': ['TRACTOR'], 'yearsInBusiness': 1, 'powerUnits': 1, 'radius': 'UNLIMITED', 'radiusMiles': 300, 'interstate': True}),
+    ('canal 6 meses sí es new venture', 'amwins-canal', 'descartado', {'state': 'TX', 'unitTypes': ['TRACTOR'], 'yearsInBusiness': 0.5, 'powerUnits': 1, 'radius': 'UNLIMITED', 'radiusMiles': 300, 'interstate': True}),
+    ('dump limpio en TX', 'amwins-northland', 'elegible|revisar', {'state': 'TX', 'operationTypes': ['DUMP'], 'unitTypes': ['DUMP_TRUCK'], 'yearsInBusiness': 8, 'powerUnits': 2, 'yearsWithoutLosses': 3, 'coverageLapse': False, 'drivers': {'youngestAge': 30, 'lowestLicenseClass': 'B'}}),
+    ('dump con pérdidas en 36m', 'amwins-northland', 'descartado', {'state': 'OK', 'operationTypes': ['DUMP'], 'unitTypes': ['DUMP_TRUCK'], 'yearsInBusiness': 8, 'powerUnits': 2, 'yearsWithoutLosses': 2}),
+    ('dump con lapso', 'amwins-northland', 'descartado', {'state': 'NM', 'operationTypes': ['DUMP'], 'unitTypes': ['DUMP_TRUCK'], 'yearsInBusiness': 8, 'powerUnits': 2, 'coverageLapse': True}),
+    ('dump licencia clase C', 'amwins-northland', 'descartado', {'state': 'AR', 'operationTypes': ['DUMP'], 'unitTypes': ['DUMP_TRUCK'], 'yearsInBusiness': 8, 'powerUnits': 2, 'drivers': {'lowestLicenseClass': 'C'}}),
+    ('dump fuera de los 4 estados', 'amwins-northland', 'revisar|alternativo', {'state': 'OH', 'operationTypes': ['DUMP'], 'unitTypes': ['DUMP_TRUCK'], 'yearsInBusiness': 8, 'powerUnits': 2, 'yearsWithoutLosses': 1}),
+    ('rps: con 1 año sigue siendo new venture (rps_1)', 'rps-travelers', 'descartado', {'state': 'TX', 'unitTypes': ['HOTSHOT_RIG'], 'yearsInBusiness': 1}),
 ]
 
 
@@ -94,3 +104,16 @@ CASOS = [
 def test_regla_del_texto(cat, nombre, market, esperado, perfil):
     base = dict(yearsInBusiness=5, powerUnits=3)
     assert _estado(cat, market, **{**base, **perfil}) in esperado.split("|")
+
+
+@pytest.mark.parametrize("extra", [
+    {}, {"yearsInBusiness": 0}, {"commodities": ["GENERAL_FREIGHT"], "requestedCoverages": ["AL", "MTC"]},
+    {"operationTypes": ["AMAZON_DELIVERY"], "radius": "LOCAL", "interstate": False},
+], ids=["solo vehículo", "new venture", "carga y coberturas", "reparto local"])
+def test_box_truck_y_straight_truck_dan_lo_mismo(cat, extra):
+    """Son sinónimos: ningún market puede responder distinto según cómo lo nombre el vendedor."""
+    base = {"yearsInBusiness": 5, "powerUnits": 1, **extra}
+    for state in ("TX", "CA", "FL", "GA", "OH"):
+        for slug in [m["slug"] for m in cat.markets]:
+            a, b = (_estado(cat, slug, state=state, unitTypes=[u], **base) for u in ("BOX_TRUCK", "STRAIGHT_TRUCK"))
+            assert a == b, f"{slug} en {state}: box={a}, straight={b}"

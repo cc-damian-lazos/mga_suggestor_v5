@@ -421,6 +421,8 @@ Todo documento que la póliza entrega **a favor de otro**: Additional Insured, W
 | `conditionalRules[].unitsOver` / `lossRatioOver` / `radiusMilesOver` | La regla aplica si el cliente supera ese número |
 | `conditionalRules[].unless` | La regla no aplica si el cliente coincide con esas señales |
 | `conditionalRules[]` condiciones nuevas | `unitsOverDrivers`, `driverAgeUnder`, `cdlYearsUnder`, `minorOver`, `majorOver`, `accidentsOver`, `vehicleAgeOver`, `modelYearBefore`, `radiusMilesUnder`, `ownerExcluded`, `coveragesBeyond`; `unless.trailerTypes` |
+| `conditionalRules[].lossFreeYearsUnder` | La regla aplica si el cliente lleva menos de N años seguidos sin pérdidas |
+| `conditionalRules[].licenseClassBelow` | La regla aplica si algún conductor tiene licencia inferior a la clase indicada (perfil: `drivers.lowestLicenseClass`) |
 | `drivers.reviewUnderAge` / `reviewOverAge` / `reviewUnderCdlYears` | Fuera de ese umbral lo revisa el underwriter |
 | `coverages.monolineNotAllowed` | Coberturas que no se venden solas |
 | `stateVariants[]` | Láminas con distinta lista de estados: en `states` se reemplazan los campos de `replace`, y lo listado en `notDocumented` deja al market como alternativo |
